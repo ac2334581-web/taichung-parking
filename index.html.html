@@ -1,0 +1,4018 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台中停車好找 - 快速尋找與比較周邊停車場</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-xl shadow-md shadow-blue-500/20 shrink-0">
+          🅿️
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">台中停車好找</h1>
+          <p class="text-xs text-slate-500">比較周邊停車場距離、車種與費率</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="lastUpdateBadge" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+          ⏱️ 尚未查詢
+        </span>
+        <button id="guideBtn" type="button" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">
+          ℹ️ 使用說明
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- System Boundary & Notice Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">📋 系統功能說明與使用須知</h3>
+        <button id="closeGuideBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
+        <p><strong class="text-slate-800">服務範圍：</strong>涵蓋台中市各行政區、大型醫院、百貨、熱門夜市、火車站與景點周邊停車場及<strong>路邊汽車／機車停車格</strong>，支援快捷與 <strong>100 公尺 ～ 10 公里自訂距離</strong>、收藏、停車費試算與 <strong>Google 導航直接帶入路線</strong>。</p>
+        <p><strong class="text-slate-800">資訊呈現：</strong>保留所有周邊停車場並清楚標註支援車種（汽車／機車／車種資訊未提供），不隨意隱藏場站。</p>
+        <p><strong class="text-slate-800">離線快取機制：</strong>每次搜尋自動記錄快取與時間；若遇網路或圖資服務中斷，將自動切換至上一次成功取得的資料。</p>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 space-y-1">
+          <div class="font-bold">⚠️ 系統邊界與注意事項：</div>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li>目前提供停車場位置、道路估算距離及費率比較，<strong>不保證當下仍有空位</strong>。</li>
+            <li>本系統<strong>不提供停車位預約功能</strong>。</li>
+            <li>若場站未公開收費標準，將標示「費率待確認」（絕不誤植為 0 元），實際費率與地址請以現場公告為準。</li>
+          </ul>
+        </div>
+      </div>
+      <button id="confirmGuideBtn" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-xl transition-colors">
+        我了解了
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-2xl w-full mx-auto px-4 py-4 flex-1 space-y-4">
+
+    <!-- Top Mode Tabs: Search vs My Favorites -->
+    <nav class="grid grid-cols-2 bg-white p-1 rounded-2xl border border-slate-200 shadow-sm gap-1" id="mainModeTabs" aria-label="主要功能切換">
+      <button type="button" id="tabSearchModeBtn" data-mode="search" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-sm transition-all flex items-center justify-center gap-1.5">
+        <span>🔍</span>
+        <span>搜尋停車場</span>
+      </button>
+      <button type="button" id="tabFavoritesModeBtn" data-mode="favorites" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-amber-50 hover:text-amber-800 transition-all flex items-center justify-center gap-1.5">
+        <span>⭐</span>
+        <span>我的最愛</span>
+        <span id="navFavCountBadge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">0</span>
+      </button>
+    </nav>
+
+    <!-- Search View Wrapper -->
+    <div id="searchViewContainer" class="space-y-4">
+
+    <!-- Search Section -->
+    <section class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span>📍 你要去哪裡？</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">輸入台中地點名稱、地標或完整地址（例：逢甲夜市、台中市西屯區文華路）</p>
+        </div>
+
+      </div>
+
+      <div class="flex gap-2">
+        <div class="relative flex-1">
+          <input id="destinationInput" type="text" placeholder="輸入地點名稱或完整地址…" autocomplete="off" class="w-full bg-slate-50 border border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 rounded-xl pl-4 pr-9 py-3 text-sm outline-none transition-all">
+          <button id="clearInputBtn" type="button" title="清除輸入" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold p-1">✕</button>
+        </div>
+        <button id="searchBtn" type="button" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold text-sm transition-colors whitespace-nowrap shadow-md shadow-blue-600/20 active:scale-95">
+          搜尋地點
+        </button>
+      </div>
+
+      <!-- Collapsible Quick Choice Hotspots (All Taichung Night Markets & Popular Attractions) -->
+      <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl overflow-hidden transition-all">
+        <!-- Collapsible Header Bar -->
+        <button type="button" id="toggleHotspotsBtn" aria-expanded="false" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-100/80 transition-colors">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-xs font-bold text-slate-700 truncate">🔥 全台中醫院、百貨、夜市、火車站與景點一鍵搜尋</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">115 處</span>
+          </div>
+          <span id="toggleHotspotsLabel" class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 shrink-0">
+            <span>展開選單</span>
+            <svg id="toggleHotspotsArrow" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Collapsible Content Body (Default Collapsed on Mobile/Desktop so filter controls below stay visible) -->
+        <div id="hotspotsCollapsibleBody" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 bg-white space-y-2.5">
+          <!-- Category Tabs (Single-line compact buttons) -->
+          <div class="grid grid-cols-3 sm:grid-cols-6 bg-slate-100 p-0.5 rounded-lg text-[10px] font-bold gap-0.5" id="hotspotCategoryTabs">
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md bg-white text-blue-600 shadow-xs transition-all whitespace-nowrap" data-cat="all">全部 (115)</button>
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="hospital">🏥 醫院 (19)</button>
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="mall">🏬 百貨 (12)</button>
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="nightmarket">🏮 夜市 (47)</button>
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="station">🚆 車站 (23)</button>
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="attraction">🏞️ 景點 (14)</button>
+          </div>
+
+          <!-- Sub-filter by region & quick keyword -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <select id="hotspotRegionFilter" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 outline-none focus:border-blue-500">
+              <option value="all">📍 全部區域（山・海・屯・市區）</option>
+              <option value="city">🏙️ 市區（西屯/北/中/東/南/西/北屯/南屯）</option>
+              <option value="mountain">⛰️ 山線（豐原/大雅/潭子/后里/東勢/新社/外埔）</option>
+              <option value="tun">🏘️ 屯區（太平/大里/霧峰/烏日）</option>
+              <option value="coast">🌊 海線（沙鹿/龍井/梧棲/清水/大甲/大肚）</option>
+            </select>
+            <input id="hotspotQuickFilterInput" type="text" placeholder="🔍 篩選名稱、車站或星期（例：大甲、山線、週六）" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-blue-500 focus:bg-white">
+          </div>
+
+          <!-- Tag Pills Container -->
+          <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1" id="quickTagsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Place Choices Box -->
+      <div id="placeCandidates" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2"></div>
+
+      <!-- Filter & Sort Controls -->
+      <div class="pt-3 border-t border-slate-100 space-y-3">
+        <!-- Row 1: Radius Filter with Custom Distance -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold text-slate-700">1. 搜尋範圍與遠近篩選</label>
+            <div class="flex items-center gap-1.5">
+              <span id="proximityStatusBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full border"></span>
+              <span id="currentRadiusBadge" class="text-[11px] font-bold text-blue-600 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">
+                目前：1 公里
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 bg-slate-100 p-1 rounded-xl text-xs font-semibold gap-1" id="radiusOptions">
+            <button type="button" class="py-1.5 text-center rounded-lg transition-all text-slate-600" data-radius="500">500m</button>
+            <button type="button" class="py-1.5 text-center rounded-lg bg-white text-blue-600 shadow-sm transition-all" data-radius="1000">1 公里</button>
+            <button type="button" class="py-1.5 text-center rounded-lg transition-all text-slate-600" data-radius="3000">3 公里</button>
+            <button type="button" id="customRadiusToggleBtn" class="py-1.5 text-center rounded-lg transition-all text-slate-600" data-radius="custom">✏️ 自訂</button>
+          </div>
+
+          <!-- Custom Radius Input & Slider Panel -->
+          <div id="customRadiusPanel" class="hidden bg-blue-50/60 border border-blue-200/80 rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center flex-1 min-w-[160px] bg-white border border-slate-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 rounded-lg overflow-hidden">
+                <input
+                  id="customRadiusInput"
+                  type="number"
+                  inputmode="decimal"
+                  min="100"
+                  max="10000"
+                  step="100"
+                  value="1500"
+                  placeholder="輸入距離"
+                  class="w-full px-3 py-1.5 text-xs font-bold text-slate-800 outline-none"
+                >
+                <select id="customRadiusUnit" class="bg-slate-50 border-l border-slate-200 px-2 py-1.5 text-xs font-bold text-slate-700 outline-none cursor-pointer">
+                  <option value="m" selected>公尺 (m)</option>
+                  <option value="km">公里 (km)</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                id="applyCustomRadiusBtn"
+                class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-xs transition-colors active:scale-95 whitespace-nowrap"
+              >
+                套用距離
+              </button>
+            </div>
+
+            <!-- Range Slider -->
+            <div class="space-y-1">
+              <input
+                id="customRadiusSlider"
+                type="range"
+                min="100"
+                max="10000"
+                step="100"
+                value="1500"
+                class="w-full accent-blue-600 cursor-pointer h-1.5 bg-blue-200 rounded-lg"
+              >
+              <div class="flex justify-between text-[10px] font-medium text-slate-500">
+                <span>100m</span>
+                <span>2.5 km</span>
+                <span>5 km</span>
+                <span>7.5 km</span>
+                <span>10 km</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Vehicle & Sort Mode -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-700 block">2. 偏好車種標示</label>
+            <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold gap-1" id="vehicleOptions">
+              <button type="button" class="flex-1 py-1.5 text-center rounded-lg bg-white text-blue-600 shadow-sm transition-all" data-vehicle="all">全部</button>
+              <button type="button" class="flex-1 py-1.5 text-center rounded-lg transition-all text-slate-600" data-vehicle="car">🚗 汽車</button>
+              <button type="button" class="flex-1 py-1.5 text-center rounded-lg transition-all text-slate-600" data-vehicle="motorcycle">🛵 機車</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-700 block">3. 排序方式（距離 / 價格 / CP值）</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 bg-slate-100 p-1 rounded-xl text-[11px] font-semibold gap-1" id="sortOptions">
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg bg-white text-blue-600 shadow-sm transition-all whitespace-nowrap" data-sort="distance">📏 距離近→遠</button>
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg transition-all text-slate-600 whitespace-nowrap" data-sort="distance_desc">🔭 距離遠→近</button>
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg transition-all text-slate-600 whitespace-nowrap" data-sort="cp_value" title="綜合距離與預估/單位費率，推薦最划算又好走的車位">🏆 綜合CP值</button>
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg transition-all text-slate-600 whitespace-nowrap" data-sort="price_auto" title="依選擇車種與預計停放時數，由便宜到貴排序">💰 金額低→高</button>
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg transition-all text-slate-600 whitespace-nowrap" data-sort="weekday_price">📅 平日低→高</button>
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg transition-all text-slate-600 whitespace-nowrap" data-sort="holiday_price">🎉 假日低→高</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Quick Tag Filters & Fee Estimator -->
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="filterFavOnlyBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-amber-50 hover:border-amber-300 transition-colors">
+              ⭐ 只看已收藏 (<span id="favCountBadge">0</span>)
+            </button>
+            <button type="button" id="filterFreeOnlyBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:border-emerald-300 transition-colors">
+              🆓 免費 / 折抵優先
+            </button>
+            <button type="button" id="filterStreetCarBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-sky-50 hover:border-sky-300 transition-colors">
+              🚗 路邊汽車格
+            </button>
+            <button type="button" id="filterStreetMotoBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-teal-50 hover:border-teal-300 transition-colors">
+              🛵 路邊機車格
+            </button>
+            <button type="button" id="filterNearDistBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-blue-50 hover:border-blue-300 transition-colors" title="篩選 500 公尺內較近停車場，適合趕時間">
+              ⚡ 距離近（≤500m）
+            </button>
+            <button type="button" id="filterFarDistBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-indigo-50 hover:border-indigo-300 transition-colors" title="篩選超過 500 公尺停車場，適合外圍好停／避開壅塞">
+              🔭 距離遠（&gt;500m）
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <span class="font-bold text-slate-600">🧮 預計停：</span>
+            <select id="stayHoursSelect" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 font-bold text-slate-700 outline-none focus:border-blue-500">
+              <option value="0">不試算</option>
+              <option value="1">1 小時</option>
+              <option value="2" selected>2 小時</option>
+              <option value="3">3 小時</option>
+              <option value="4">4 小時</option>
+              <option value="6">6 小時</option>
+              <option value="8">8 小時</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Alert Box -->
+    <div id="statusAlert" class="hidden p-3.5 rounded-xl text-xs font-medium border leading-relaxed"></div>
+
+    <!-- Parking List Results Section -->
+    <section id="resultsSection" class="hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base font-extrabold text-slate-900" id="resultTitle">附近停車場資訊</h3>
+            <button type="button" id="bookmarkCurrentPlaceBtn" class="text-xs font-bold px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-600 hover:bg-amber-50 hover:border-amber-300 transition-colors">
+              ☆ 收藏此地點
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5" id="resultSubtitle"></p>
+        </div>
+        <div class="flex flex-col items-end gap-1">
+          <span class="text-xs font-bold px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full border border-blue-100" id="resultCount">0 筆資料</span>
+          <span class="text-[11px] text-slate-400" id="resultTimestamp"></span>
+        </div>
+      </div>
+
+      <!-- Data completeness & vehicle notice bar -->
+      <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2">
+        <span>💡 依系統規則：保留全部場站不隱藏、資料不完整者自動排於後方</span>
+        <span id="distanceMethodTag" class="font-semibold text-blue-600">📏 路徑距離估算中</span>
+      </div>
+
+      <!-- Parking Cards Container -->
+      <div id="parkingList" class="space-y-3"></div>
+    </section>
+
+    </div>
+    <!-- End Search View Wrapper -->
+
+    <!-- My Favorites Tab View -->
+    <section id="favoritesViewContainer" class="hidden space-y-4">
+      <!-- Part A: Favorite Places / Destinations -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📍 我的最愛地點（常去目的地）</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">新增常去的台中地點、地標或地址，點擊即可直接搜尋周邊停車場或一鍵導航</p>
+          </div>
+          <span id="favPlaceTotalBadge" class="text-xs font-bold px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-200">0 個地點</span>
+        </div>
+
+        <!-- Add Place Form -->
+        <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 space-y-2.5">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <input id="favPlaceInput" type="text" placeholder="輸入想收藏的地點名稱或地址（例：逢甲夜市、勤美誠品、台中火車站）" autocomplete="off" class="w-full bg-white border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-xl pl-3.5 pr-8 py-2.5 text-xs outline-none transition-all">
+              <button id="clearFavPlaceInputBtn" type="button" title="清除輸入" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold p-1">✕</button>
+            </div>
+            <button id="addFavPlaceBtn" type="button" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs transition-colors whitespace-nowrap shadow-xs active:scale-95">
+              ➕ 加入地點
+            </button>
+          </div>
+
+          <!-- Quick preset selector for adding favorite places -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-slate-500">快速加入熱門地點：</span>
+            <select id="quickFavHotspotSelect" class="flex-1 min-w-[180px] bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500">
+              <option value="">-- 從 115 處台中熱門夜市／車站／景點選擇 --</option>
+            </select>
+            <button id="addPresetFavPlaceBtn" type="button" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition-colors whitespace-nowrap active:scale-95">
+              ⭐ 加入
+            </button>
+          </div>
+
+          <!-- Candidate selection when multiple places match -->
+          <div id="favPlaceCandidates" class="hidden bg-white border border-blue-200 rounded-xl p-2.5 space-y-1.5"></div>
+          <!-- Feedback message -->
+          <div id="favPlaceStatusMsg" class="hidden text-xs font-medium px-3 py-2 rounded-lg border"></div>
+        </div>
+
+        <!-- Saved Places List -->
+        <div id="favoritePlacesListContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Part B: Favorite Parking Lots & Street Bays -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span>⭐ 我的最愛停車場與路邊格</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">集中管理您收藏的停車場與路邊格位，支援一鍵導航、座標定位與移除收藏</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="favTabTotalBadge" class="text-xs font-bold px-2.5 py-1 bg-amber-50 text-amber-800 rounded-full border border-amber-200">0 處車位</span>
+            <button type="button" id="clearAllFavBtn" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors">
+              🗑️ 清空車位
+            </button>
+          </div>
+        </div>
+
+        <!-- Favorites Filter & Sort Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
+          <div class="flex flex-wrap items-center gap-1.5" id="favTypeFilterGroup">
+            <button type="button" data-fav-filter="all" class="fav-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-600 border border-blue-200 shadow-2xs transition-all">全部</button>
+            <button type="button" data-fav-filter="car" class="fav-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-sky-50 border border-slate-200 transition-all">🚗 汽車／路邊汽車格</button>
+            <button type="button" data-fav-filter="motorcycle" class="fav-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-teal-50 border border-slate-200 transition-all">🛵 機車／路邊機車格</button>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <span class="font-bold text-slate-600">🧮 預計停：</span>
+            <select id="favStayHoursSelect" class="bg-white border border-slate-200 rounded-lg px-2 py-1 font-bold text-slate-700 outline-none focus:border-blue-500">
+              <option value="0">不試算</option>
+              <option value="1">1 小時</option>
+              <option value="2" selected>2 小時</option>
+              <option value="3">3 小時</option>
+              <option value="4">4 小時</option>
+              <option value="6">6 小時</option>
+              <option value="8">8 小時</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Favorites Cards Container -->
+        <div id="favoritesListContainer" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-xs text-slate-400 py-6 px-4 space-y-1">
+    <p>台中停車好找 &copy; 2026 | 資料融合政府/在地資料庫、OpenStreetMap 與 OSRM 路徑距離估算</p>
+    <p class="text-[11px]">※ 實際剩餘車位、營業時間與最新收費費率請以停車場現場公告為準</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. System State & Configuration
+    // ==========================================
+    let selectedRadius = 1000;      // meters (500 | 1000 | 3000 | custom 100~10000)
+    let selectedVehicle = 'all';    // 'all' | 'car' | 'motorcycle'
+    let selectedSort = 'distance';  // 'distance' | 'weekday_price' | 'holiday_price'
+    let distanceProximity = 'all';  // 'all' | 'near' (<= 500m 趕時間/近點) | 'far' (> 500m 較遠/外圍)
+    const NEAR_THRESHOLD_METERS = 500;
+    let filterFavOnly = false;
+    let filterFreeDiscountOnly = false;
+    let filterStreetCarOnly = false;
+    let filterStreetMotoOnly = false;
+    let stayHours = 2;
+    let currentTarget = null;
+    let isSearching = false;
+
+    const MIN_CUSTOM_RADIUS = 100;
+    const MAX_CUSTOM_RADIUS = 10000;
+    const FAV_KEY = 'taichung_parking_favorites_v1';
+    const FAV_PLACES_KEY = 'taichung_favorite_places_v1';
+    const CACHE_KEY = 'taichung_parking_cache_v12';
+    const CACHE_EXPIRE_MS = 24 * 60 * 60 * 1000; // 24 hours expiration threshold
+    const API_TIMEOUT_MS = 8000;                 // 8s timeout per spec
+
+    const $ = id => document.getElementById(id);
+
+    // Verified Preset Hotspots (Taichung City - All Night Markets, Attractions & All 23 TRA Train Stations)
+    const HOTSPOTS = [
+      // === 台中大型醫療院所 (醫學中心、區域醫院與核心地區醫院，共 19 處) ===
+      { name: '中國醫藥大學附設醫院', category: 'hospital', area: '北區', lat: 24.1566, lon: 120.6805, district: '台中市北區育德路2號', note: '醫學中心/一級痛點' },
+      { name: '臺中榮民總醫院', category: 'hospital', area: '西屯區', lat: 24.1843, lon: 120.6046, district: '台中市西屯區臺灣大道四段1650號', note: '醫學中心/一級痛點' },
+      { name: '中山醫學大學附設醫院', category: 'hospital', area: '南區', lat: 24.1221, lon: 120.6512, district: '台中市南區建國北路一段110號', note: '醫學中心/一級痛點' },
+      { name: '林新醫院', category: 'hospital', area: '南屯區', lat: 24.1517, lon: 120.6353, district: '台中市南屯區惠中路三段36號', note: '區域醫院/一級痛點' },
+      { name: '衛生福利部臺中醫院', category: 'hospital', area: '西區', lat: 24.1419, lon: 120.6752, district: '台中市西區三民路一段199號', note: '區域醫院/一級痛點' },
+      { name: '大里仁愛醫院', category: 'hospital', area: '大里區', lat: 24.1135, lon: 120.6828, district: '台中市大里區東榮路483號', note: '區域醫院' },
+      { name: '台中慈濟醫院', category: 'hospital', area: '潭子區', lat: 24.1973, lon: 120.7208, district: '台中市潭子區豐興路一段88號', note: '區域醫院' },
+      { name: '澄清綜合醫院(中港分院)', category: 'hospital', area: '西屯區', lat: 24.1795, lon: 120.6168, district: '台中市西屯區臺灣大道四段966號', note: '區域醫院' },
+      { name: '國軍臺中總醫院', category: 'hospital', area: '太平區', lat: 24.1492, lon: 120.7318, district: '台中市太平區中山路二段348號', note: '區域醫院' },
+      { name: '澄清綜合醫院(平等院區)', category: 'hospital', area: '中區', lat: 24.1425, lon: 120.6796, district: '台中市中區平等街139號', note: '區域醫院' },
+      { name: '亞洲大學附屬醫院', category: 'hospital', area: '霧峰區', lat: 24.0487, lon: 120.6865, district: '台中市霧峰區福新路222號', note: '區域醫院' },
+      { name: '烏日林新醫院', category: 'hospital', area: '烏日區', lat: 24.1068, lon: 120.6186, district: '台中市烏日區榮和路168號', note: '大型地區醫院' },
+      { name: '長安醫院', category: 'hospital', area: '太平區', lat: 24.1449, lon: 120.7145, district: '台中市太平區永平路一段9號', note: '大型地區醫院' },
+      { name: '童綜合醫院(梧棲院區)', category: 'hospital', area: '梧棲區', lat: 24.2478, lon: 120.5422, district: '台中市梧棲區臺灣大道八段699號', note: '海線區域醫院' },
+      { name: '光田綜合醫院(向上院區)', category: 'hospital', area: '沙鹿區', lat: 24.2128, lon: 120.5698, district: '台中市沙鹿區向上路七段127號', note: '海線新院區' },
+      { name: '光田綜合醫院(沙鹿院區)', category: 'hospital', area: '沙鹿區', lat: 24.2361, lon: 120.5601, district: '台中市沙鹿區沙田路117號', note: '海線區域醫院' },
+      { name: '衛生福利部豐原醫院', category: 'hospital', area: '豐原區', lat: 24.2472, lon: 120.7285, district: '台中市豐原區安康路100號', note: '山線區域醫院' },
+      { name: '光田綜合醫院(大甲院區)', category: 'hospital', area: '大甲區', lat: 24.3492, lon: 120.6254, district: '台中市大甲區經國路321號', note: '海線區域醫院' },
+      { name: '大甲李綜合醫院', category: 'hospital', area: '大甲區', lat: 24.3442, lon: 120.6218, district: '台中市大甲區八德街2號', note: '海線區域醫院' },
+
+      // === 熱門夜市：市區（西屯、北區、中區、東區、南區、西區、北屯、南屯）===
+      { name: '逢甲夜市', category: 'nightmarket', area: '西屯區', lat: 24.1802, lon: 120.6451, district: "台中市西屯區文華路", note: '每日營業' },
+      { name: '一中街夜市', category: 'nightmarket', area: '北區', lat: 24.1496, lon: 120.6849, district: "台中市北區一中街", note: '每日營業' },
+      { name: '中華路夜市', category: 'nightmarket', area: '中區', lat: 24.1436, lon: 120.6776, district: "台中市中區中華路一段", note: '每日營業' },
+      { name: '旱溪夜市', category: 'nightmarket', area: '東區', lat: 24.1325, lon: 120.7004, district: "台中市東區旱溪東路一段", note: '週二、四、五、六' },
+      { name: '忠孝路觀光夜市', category: 'nightmarket', area: '南區', lat: 24.129, lon: 120.6819, district: "台中市南區忠孝路", note: '每日營業' },
+      { name: '大慶夜市', category: 'nightmarket', area: '南區', lat: 24.1225, lon: 120.6548, district: "台中市南區建國南路一段208號", note: '週三、五、六、日' },
+      { name: '中美街夜市', category: 'nightmarket', area: '西區', lat: 24.1488, lon: 120.6606, district: "台中市西區中美街", note: '每日營業' },
+      { name: '捷運總站夜市', category: 'nightmarket', area: '北屯區', lat: 24.1846, lon: 120.7068, district: "台中市北屯區敦富路", note: '週一、三、五、六、日' },
+      { name: '昌平夜市', category: 'nightmarket', area: '北屯區', lat: 24.1712, lon: 120.6869, district: "台中市北屯區昌平路一段", note: '每日營業' },
+      { name: '大坑九號夜市', category: 'nightmarket', area: '北屯區', lat: 24.1774, lon: 120.7318, district: "台中市北屯區東山路一段383巷", note: '週五、六、日' },
+      { name: '四張犁夜市', category: 'nightmarket', area: '北屯區', lat: 24.1918, lon: 120.6822, district: "台中市北屯區豐樂二街", note: '週日營業' },
+      { name: '水湳市場晚市', category: 'nightmarket', area: '北屯區', lat: 24.1815, lon: 120.6698, district: "台中市北屯區大鵬路", note: '每日營業' },
+      { name: '漁人町日本星光市集', category: 'nightmarket', area: '南屯區', lat: 24.1453, lon: 120.6276, district: "台中市南屯區環中路四段2號", note: '週四至週日' },
+
+      // === 熱門夜市：山線（豐原、大雅、潭子、后里、東勢、新社、外埔）===
+      { name: '廟東夜市', category: 'nightmarket', area: '豐原區', lat: 24.2525, lon: 120.7186, district: "台中市豐原區中正路167巷", note: '每日營業' },
+      { name: '葫蘆墩觀光夜市', category: 'nightmarket', area: '豐原區', lat: 24.2568, lon: 120.7289, district: "台中市豐原區豐東路向陽路口", note: '週三、五、六、日' },
+      { name: '八方國際觀光夜市', category: 'nightmarket', area: '豐原區', lat: 24.2428, lon: 120.7142, district: "台中市豐原區豐原大道一段165號", note: '週三、五、六、日' },
+      { name: '大雅觀光夜市(雅潭)', category: 'nightmarket', area: '大雅區', lat: 24.2218, lon: 120.6545, district: "台中市大雅區雅潭路四段", note: '週三、五、六、日' },
+      { name: '潭子勝利夜市', category: 'nightmarket', area: '潭子區', lat: 24.2138, lon: 120.7021, district: "台中市潭子區雅潭路一段", note: '週一、四、六' },
+      { name: '頭家厝夜市', category: 'nightmarket', area: '潭子區', lat: 24.1968, lon: 120.7028, district: "台中市潭子區得天街", note: '週二、五' },
+      { name: '后里夜市', category: 'nightmarket', area: '后里區', lat: 24.3082, lon: 120.7144, district: "台中市后里區甲后路329巷", note: '週一、五' },
+      { name: '東勢夜市', category: 'nightmarket', area: '東勢區', lat: 24.2585, lon: 120.8278, district: "台中市東勢區第五橫街", note: '週六營業' },
+      { name: '新社夜市', category: 'nightmarket', area: '新社區', lat: 24.2348, lon: 120.8088, district: "台中市新社區興安路", note: '週三營業' },
+      { name: '外埔夜市', category: 'nightmarket', area: '外埔區', lat: 24.3318, lon: 120.6538, district: "台中市外埔區六分路", note: '週日營業' },
+
+      // === 熱門夜市：屯區（太平、大里、霧峰、烏日）===
+      { name: '太平長億夜市', category: 'nightmarket', area: '太平區', lat: 24.1228, lon: 120.7168, district: "台中市太平區長億路1號", note: '每日營業' },
+      { name: '太平東平夜市', category: 'nightmarket', area: '太平區', lat: 24.1369, lon: 120.7154, district: "台中市太平區東平路501號", note: '週一、三、六' },
+      { name: '太平二城夜市', category: 'nightmarket', area: '太平區', lat: 24.1488, lon: 120.7228, district: "台中市太平區中山路三段", note: '週四營業' },
+      { name: '大里勝利夜市', category: 'nightmarket', area: '大里區', lat: 24.1068, lon: 120.6908, district: "台中市大里區德芳南二街", note: '週一、四' },
+      { name: '大里塗城夜市', category: 'nightmarket', area: '大里區', lat: 24.0888, lon: 120.7018, district: "台中市大里區塗城路", note: '週三、六' },
+      { name: '霧峰大東家夜市', category: 'nightmarket', area: '霧峰區', lat: 24.063, lon: 120.6988, district: "台中市霧峰區德泰街37號", note: '週二、五' },
+      { name: '霧峰樹人商圈夜市', category: 'nightmarket', area: '霧峰區', lat: 24.0658, lon: 120.6958, district: "台中市霧峰區樹仁路", note: '每日營業' },
+      { name: '四德週四夜市', category: 'nightmarket', area: '霧峰區', lat: 24.0688, lon: 120.6688, district: "台中市霧峰區四德路", note: '週四營業' },
+      { name: '烏日觀光夜市', category: 'nightmarket', area: '烏日區', lat: 24.1085, lon: 120.6258, district: "台中市烏日區光日路", note: '週二、四、六' },
+      { name: '溪南夜市', category: 'nightmarket', area: '烏日區', lat: 24.0648, lon: 120.6428, district: "台中市烏日區溪南路一段", note: '週二、五' },
+
+      // === 熱門夜市：海線（沙鹿、龍井、梧棲、清水、大甲、大肚）===
+      { name: '東海別墅夜市', category: 'nightmarket', area: '龍井區', lat: 24.1818, lon: 120.5931, district: "台中市龍井區新興路", note: '每日營業' },
+      { name: '龍井自強夜市', category: 'nightmarket', area: '龍井區', lat: 24.1728, lon: 120.5788, district: "台中市龍井區向上路六段", note: '週三、六' },
+      { name: '龍津星期一夜市', category: 'nightmarket', area: '龍井區', lat: 24.2058, lon: 120.5258, district: "台中市龍井區中央路一段", note: '週一營業' },
+      { name: '茄投夜市', category: 'nightmarket', area: '龍井區', lat: 24.1928, lon: 120.5428, district: "台中市龍井區茄投路", note: '週三、六' },
+      { name: '靜宜夜市', category: 'nightmarket', area: '沙鹿區', lat: 24.2248, lon: 120.5738, district: "台中市沙鹿區英才路", note: '週一、三、四' },
+      { name: '鹿峰夜市', category: 'nightmarket', area: '沙鹿區', lat: 24.2488, lon: 120.5688, district: "台中市沙鹿區星輝路", note: '週五、六' },
+      { name: '公明夜市', category: 'nightmarket', area: '沙鹿區', lat: 24.2568, lon: 120.6128, district: "台中市沙鹿區忠貞路25號", note: '週四營業' },
+      { name: '梧棲中港觀光夜市', category: 'nightmarket', area: '梧棲區', lat: 24.2498, lon: 120.5388, district: "台中市梧棲區文昌路280號", note: '週二、四、五、六' },
+      { name: '梧棲夜市', category: 'nightmarket', area: '梧棲區', lat: 24.2538, lon: 120.5328, district: "台中市梧棲區文化路一段537號", note: '週二、五' },
+      { name: '清水五權夜市', category: 'nightmarket', area: '清水區', lat: 24.2658, lon: 120.5688, district: "台中市清水區五權路", note: '週三、五、六、日' },
+      { name: '大甲蔣公路夜市', category: 'nightmarket', area: '大甲區', lat: 24.3446, lon: 120.623, district: "台中市大甲區蔣公路", note: '每日營業' },
+      { name: '大甲日南觀光夜市', category: 'nightmarket', area: '大甲區', lat: 24.3988, lon: 120.6488, district: "台中市大甲區黎明路", note: '週三、日' },
+      { name: '大甲興順夜市', category: 'nightmarket', area: '大甲區', lat: 24.3488, lon: 120.6288, district: "台中市大甲區興安路", note: '週四營業' },
+      { name: '大肚夜市', category: 'nightmarket', area: '大肚區', lat: 24.1528, lon: 120.5438, district: "台中市大肚區榮華街24號", note: '週日營業' },
+
+      // === 台中全部火車站（台鐵山線 15 站 + 海線 8 站，共 23 站）===
+      { name: '泰安火車站', category: 'station', area: '后里區', lat: 24.3314, lon: 120.7422, district: '台中市后里區安眉路37-12號', note: '台鐵山線' },
+      { name: '后里火車站', category: 'station', area: '后里區', lat: 24.3092, lon: 120.7330, district: '台中市后里區甲后路一段1號', note: '台鐵山線' },
+      { name: '豐原火車站', category: 'station', area: '豐原區', lat: 24.2544, lon: 120.7230, district: '台中市豐原區中正路1號', note: '台鐵山線' },
+      { name: '栗林火車站', category: 'station', area: '潭子區', lat: 24.2348, lon: 120.7107, district: '台中市潭子區民生街313巷1號', note: '台鐵山線' },
+      { name: '潭子火車站', category: 'station', area: '潭子區', lat: 24.2127, lon: 120.7056, district: '台中市潭子區中山路二段352-1號', note: '台鐵山線' },
+      { name: '頭家厝火車站', category: 'station', area: '潭子區', lat: 24.1956, lon: 120.7039, district: '台中市潭子區頭張東路43巷8號', note: '台鐵山線' },
+      { name: '松竹火車站', category: 'station', area: '北屯區', lat: 24.1806, lon: 120.7019, district: '台中市北屯區舊社巷53-1號', note: '台鐵山線/雙鐵共構' },
+      { name: '太原火車站', category: 'station', area: '北屯區', lat: 24.1645, lon: 120.6999, district: '台中市北屯區東光路665號', note: '台鐵山線' },
+      { name: '精武火車站', category: 'station', area: '東區', lat: 24.1492, lon: 120.6978, district: '台中市東區東光路161號', note: '台鐵山線' },
+      { name: '台中火車站', category: 'station', area: '東區', lat: 24.1368, lon: 120.6850, district: '台中市東區臺灣大道一段1號', note: '台鐵山線' },
+      { name: '五權火車站', category: 'station', area: '南區', lat: 24.1288, lon: 120.6667, district: '台中市南區建國南路二段201號', note: '台鐵山線' },
+      { name: '大慶火車站', category: 'station', area: '南區', lat: 24.1190, lon: 120.6479, district: '台中市南區建國南路一段80號', note: '台鐵山線/雙鐵共構' },
+      { name: '烏日火車站', category: 'station', area: '烏日區', lat: 24.1088, lon: 120.6225, district: '台中市烏日區三民街258號', note: '台鐵山線' },
+      { name: '新烏日火車站', category: 'station', area: '烏日區', lat: 24.1095, lon: 120.6143, district: '台中市烏日區高鐵東一路26號', note: '台鐵山線/三鐵共構' },
+      { name: '成功火車站', category: 'station', area: '烏日區', lat: 24.1142, lon: 120.5902, district: '台中市烏日區中山路三段550號', note: '台鐵山線/成追線' },
+      { name: '日南火車站', category: 'station', area: '大甲區', lat: 24.3981, lon: 120.6543, district: '台中市大甲區中山路二段140巷8號', note: '台鐵海線' },
+      { name: '大甲火車站', category: 'station', area: '大甲區', lat: 24.3444, lon: 120.6271, district: '台中市大甲區中山路一段828號', note: '台鐵海線' },
+      { name: '台中港火車站', category: 'station', area: '清水區', lat: 24.3045, lon: 120.6022, district: '台中市清水區甲南路2號', note: '台鐵海線' },
+      { name: '清水火車站', category: 'station', area: '清水區', lat: 24.2636, lon: 120.5692, district: '台中市清水區中正街115號', note: '台鐵海線' },
+      { name: '沙鹿火車站', category: 'station', area: '沙鹿區', lat: 24.2369, lon: 120.5576, district: '台中市沙鹿區中正街94號', note: '台鐵海線' },
+      { name: '龍井火車站', category: 'station', area: '龍井區', lat: 24.1974, lon: 120.5434, district: '台中市龍井區龍新路1號', note: '台鐵海線' },
+      { name: '大肚火車站', category: 'station', area: '大肚區', lat: 24.1541, lon: 120.5425, district: '台中市大肚區平和街121號', note: '台鐵海線' },
+      { name: '追分火車站', category: 'station', area: '大肚區', lat: 24.1206, lon: 120.5702, district: '台中市大肚區王田里追分街13號', note: '台鐵海線/成追線' },
+
+      // === 熱門景點 (Popular Attractions) ===
+      { name: '勤美誠品草悟道', category: 'attraction', area: '西區', lat: 24.151, lon: 120.6636, district: "台中市西區公益路68號" },
+      { name: '審計新村', category: 'attraction', area: '西區', lat: 24.145, lon: 120.6627, district: "台中市西區民生路368巷" },
+      { name: '台中國家歌劇院', category: 'attraction', area: '西屯區', lat: 24.1627, lon: 120.6403, district: "台中市西屯區惠來路二段101號" },
+      { name: '宮原眼科', category: 'attraction', area: '中區', lat: 24.1378, lon: 120.6835, district: "台中市中區中山路20號" },
+      { name: '彩虹眷村', category: 'attraction', area: '南屯區', lat: 24.1336, lon: 120.6098, district: "台中市南屯區春安路56巷25號" },
+      { name: '高美濕地', category: 'attraction', area: '清水區', lat: 24.3119, lon: 120.5496, district: "台中市清水區美堤街" },
+      { name: '國立自然科學博物館', category: 'attraction', area: '北區', lat: 24.1573, lon: 120.6659, district: "台中市北區館前路1號" },
+      { name: '國立臺灣美術館', category: 'attraction', area: '西區', lat: 24.1408, lon: 120.6628, district: "台中市西區五權西路一段2號" },
+      { name: '水湳中央公園', category: 'attraction', area: '西屯區', lat: 24.1845, lon: 120.6534, district: "台中市西屯區中科路2966號" },
+      { name: '秋紅谷景觀生態公園', category: 'attraction', area: '西屯區', lat: 24.1676, lon: 120.6399, district: "台中市西屯區朝富路30號" },
+      { name: '三井 LaLaport 台中', category: 'attraction', area: '東區', lat: 24.1358, lon: 120.6925, district: "台中市東區進德路600號" },
+      { name: '麗寶樂園 Outlet', category: 'attraction', area: '后里區', lat: 24.3227, lon: 120.698, district: "台中市后里區福容路8號" },
+      { name: '東海大學路思義教堂', category: 'attraction', area: '西屯區', lat: 24.179, lon: 120.6005, district: "台中市西屯區臺灣大道四段1727號" },
+      { name: '高鐵台中站', category: 'attraction', area: '烏日區', lat: 24.1121, lon: 120.6158, district: "台中市烏日區站區二路8號" },
+      // === 熱門百貨與商場 (Department Stores & Popular Malls) ===
+      { name: '漢神洲際購物廣場', category: 'mall', area: '北屯區', lat: 24.1983, lon: 120.6861, district: "台中市北屯區崇德路三段865號", note: '2026新開幕/影城' },
+      { name: '新光三越台中中港店', category: 'mall', area: '西屯區', lat: 24.1651, lon: 120.6436, district: "台中市西屯區臺灣大道三段301號", note: '七期百貨' },
+      { name: 'Top City 台中大遠百', category: 'mall', area: '西屯區', lat: 24.1643, lon: 120.6449, district: "台中市西屯區臺灣大道三段251號", note: '七期百貨/威秀' },
+      { name: '中友百貨', category: 'mall', area: '北區', lat: 24.1523, lon: 120.6845, district: "台中市北區三民路三段161號", note: '一中商圈' },
+      { name: '廣三SOGO百貨', category: 'mall', area: '西區', lat: 24.1527, lon: 120.6606, district: "台中市西區臺灣大道二段459號", note: '科博/草悟道' },
+      { name: '台中站前秀泰生活', category: 'mall', area: '東區', lat: 24.1422, lon: 120.6879, district: "台中市東區南京路76號", note: '站前商場/影城' },
+      { name: '大魯閣新時代購物中心', category: 'mall', area: '東區', lat: 24.1361, lon: 120.6872, district: "台中市東區復興路四段186號", note: '台中車站旁' },
+      { name: 'MITSUI OUTLET PARK 台中港', category: 'mall', area: '梧棲區', lat: 24.2586, lon: 120.5185, district: "台中市梧棲區臺灣大道十段168號", note: '海線Outlet' },
+      { name: '豐原太平洋百貨', category: 'mall', area: '豐原區', lat: 24.2528, lon: 120.7208, district: "台中市豐原區復興路2號", note: '豐原車站旁' },
+      { name: '誠品生活480', category: 'mall', area: '西屯區', lat: 24.1618, lon: 120.6458, district: "台中市西屯區市政路480號", note: '市政商場' },
+      { name: '老虎城購物中心 TIGER CITY', category: 'mall', area: '西屯區', lat: 24.1642, lon: 120.6378, district: "台中市西屯區河南路三段120號", note: '七期商場/影城' },
+      { name: 'PARK2 草悟廣場', category: 'mall', area: '西區', lat: 24.1496, lon: 120.665, district: "台中市西區英才路534號", note: '草悟道市集/餐飲' }
+    ];
+
+    // Structured Local / Official Reference Database (All Taichung Districts: City, Mountain, Tun, Coast)
+    const OFFICIAL_PARKINGS = [
+      // === 台中各大醫院周邊核心停車場與路邊格位 ===
+      {
+        name: "中國醫附醫復健大樓/立夫醫療大樓地下停車場",
+        lat: 24.1562, lon: 120.6808,
+        address: "台中市北區育德路2號",
+        vehicleType: "both",
+        carFee: { weekday: "40 元／小時（依院方就醫/陪病折抵公告）", holiday: "40 元／小時（依院方公告為準）", weekdayNum: 40, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次（依院方公告為準）", holiday: "20 元／次（依院方公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "中國醫藥大學附設醫院交通指引",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中正公園地下停車場（近中國醫附醫）",
+        lat: 24.1544, lon: 120.6816,
+        address: "台中市北區學士路108號地下",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 180 元）", holiday: "40 元／小時（無當日上限）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "650 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中國醫周邊學士路／育德路／五常街路邊汽車格",
+        lat: 24.1572, lon: 120.6801,
+        address: "台中市北區學士路、育德路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "30 元／小時（依路邊收費牌面／時段標示）", holiday: "30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中國醫周邊學士路／健行路／五常街路邊機車格",
+        lat: 24.1569, lon: 120.6812,
+        address: "台中市北區學士路、健行路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "臺中榮總門診大樓/立體停車場",
+        lat: 24.1838, lon: 120.6052,
+        address: "台中市西屯區臺灣大道四段1650號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（就醫/身心障礙依院方優惠）", holiday: "30 元／小時（依院方公告為準）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次（依院方公告為準）", holiday: "20 元／次（依院方公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "1,100 格",
+        source: "臺中榮民總醫院交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "榮總周邊東大路一段／玉門路路邊汽車格",
+        lat: 24.1848, lon: 120.6075,
+        address: "台中市西屯區玉門路、東大路一段路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中山醫附醫汝川大樓/大慶院區停車場",
+        lat: 24.1223, lon: 120.6515,
+        address: "台中市南區建國北路一段110號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 180 元／就醫折抵）", holiday: "30 元／小時（當日上限 180 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "500 格",
+        source: "中山醫學大學附設醫院交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中山醫周邊建國北路一段／文心南路路邊汽車格",
+        lat: 24.1216, lon: 120.6502,
+        address: "台中市南區建國北路一段路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "林新醫院附設地下/周邊停車場",
+        lat: 24.1515, lon: 120.6350,
+        address: "台中市南屯區惠中路三段36號",
+        vehicleType: "both",
+        carFee: { weekday: "40 元／小時（就醫依院方折抵公告為準）", holiday: "40 元／小時（依院方公告為準）", weekdayNum: 40, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "320 格",
+        source: "林新醫院公開交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "部立臺中醫院附設停車場",
+        lat: 24.1418, lon: 120.6754,
+        address: "台中市西區三民路一段199號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "220 格",
+        source: "衛生福利部臺中醫院公告",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大里仁愛醫院附設/東榮路周邊停車場",
+        lat: 24.1134, lon: 120.6830,
+        address: "台中市大里區東榮路483號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "260 格",
+        source: "大里仁愛醫院交通指引",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "台中慈濟醫院第一/第二院區停車場",
+        lat: 24.1972, lon: 120.7206,
+        address: "台中市潭子區豐興路一段88號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "700 格",
+        source: "台中慈濟醫院公開交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "澄清綜合醫院(中港分院)敬義樓/周邊停車場",
+        lat: 24.1794, lon: 120.6165,
+        address: "台中市西屯區臺灣大道四段966號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（就醫依院方折抵公告為準）", holiday: "30 元／小時（依院方公告為準）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "280 格",
+        source: "澄清綜合醫院交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "國軍臺中總醫院院區停車場",
+        lat: 24.1490, lon: 120.7316,
+        address: "台中市太平區中山路二段348號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "免收費／依院方標示", holiday: "免收費／依院方標示", weekdayNum: 0, holidayNum: 0 },
+        capacity: "350 格",
+        source: "國軍臺中總醫院公開資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "亞洲大學附屬醫院附設停車場",
+        lat: 24.0486, lon: 120.6863,
+        address: "台中市霧峰區福新路222號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "400 格",
+        source: "亞洲大學附屬醫院交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "烏日林新醫院附設地下/平面停車場",
+        lat: 24.1066, lon: 120.6184,
+        address: "台中市烏日區榮和路168號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "250 格",
+        source: "烏日林新醫院交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "長安醫院附設/永平路周邊停車場",
+        lat: 24.1448, lon: 120.7143,
+        address: "台中市太平區永平路一段9號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "140 格",
+        source: "長安醫院公開資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "童綜合醫院(梧棲院區)立體/地下停車場",
+        lat: 24.2476, lon: 120.5420,
+        address: "台中市梧棲區臺灣大道八段699號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "600 格",
+        source: "童綜合醫院交通指引",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "光田綜合醫院(向上院區)附設停車場",
+        lat: 24.2126, lon: 120.5696,
+        address: "台中市沙鹿區向上路七段127號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "550 格",
+        source: "光田綜合醫院向上院區交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "部立豐原醫院附設/安康路停車場",
+        lat: 24.2470, lon: 120.7283,
+        address: "台中市豐原區安康路100號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "300 格",
+        source: "衛生福利部豐原醫院公告",
+        confirmedDate: "2026-12-02"
+      },
+
+      // === 火車站周邊停車場補充 ===
+      {
+        name: "大甲火車站前廣場公有停車場",
+        lat: 24.3446, lon: 120.6266,
+        address: "台中市大甲區中山路一段828號前",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "110 格",
+        source: "台鐵局/台中市停車管理處公開資料",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "清水火車站前公有停車場",
+        lat: 24.2638, lon: 120.5688,
+        address: "台中市清水區中正街115號前",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "95 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "追分火車站前公有停車場",
+        lat: 24.1204, lon: 120.5706,
+        address: "台中市大肚區追分街13號前",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 80 元）", holiday: "20 元／小時（當日上限 80 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "65 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "豐原火車站東站立體停車場",
+        lat: 24.2546, lon: 120.7238,
+        address: "台中市豐原區豐勢路一段",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "320 格",
+        source: "台鐵局停車場官方公告",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "后里火車站前公有停車場",
+        lat: 24.3094, lon: 120.7324,
+        address: "台中市后里區甲后路一段1號前",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "120 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "泰安新站橋下公有停車場",
+        lat: 24.3312, lon: 120.7426,
+        address: "台中市后里區安眉路37-12號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 80 元）", holiday: "30 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "90 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "松竹車站雙鐵轉乘停車場",
+        lat: 24.1808, lon: 120.7014,
+        address: "台中市北屯區舊社巷53-1號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "180 格",
+        source: "台中捷運/台鐵轉乘停車場公告",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "太原車站高架橋下停車場",
+        lat: 24.1642, lon: 120.6996,
+        address: "台中市北屯區東光路665號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "150 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-01"
+      },
+      {
+        name: "大慶車站雙鐵轉乘停車場",
+        lat: 24.1192, lon: 120.6475,
+        address: "台中市南區建國南路一段80號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "160 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-01"
+      },
+
+      // === 海線地區（大甲、清水、沙鹿、梧棲、龍井、大肚）===
+      {
+        name: "大甲文昌立體停車場",
+        lat: 24.3468, lon: 120.6215,
+        address: "台中市大甲區文武路116號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "198 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "大甲鎮瀾宮旁蔣公路立體/平面停車場",
+        lat: 24.3443, lon: 120.6242,
+        address: "台中市大甲區蔣公路",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（依現場公告為準）", holiday: "40 元／小時（依現場公告為準）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "在地商圈與停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大甲日南車站前公有停車場",
+        lat: 24.3992, lon: 120.6490,
+        address: "台中市大甲區中山路二段140巷",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "80 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "梧棲中港觀光夜市附設停車場",
+        lat: 24.2490, lon: 120.5380,
+        address: "台中市梧棲區文昌路280號",
+        vehicleType: "both",
+        carFee: { weekday: "非營業日未開放", holiday: "50 元／次", weekdayNum: null, holidayNum: 50 },
+        motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
+        capacity: "250 格",
+        source: "梧棲中港觀光夜市公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "梧棲文化路公有停車場",
+        lat: 24.2530, lon: 120.5332,
+        address: "台中市梧棲區文化路一段",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "95 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "清水五權夜市旁五權路停車場",
+        lat: 24.2652, lon: 120.5688,
+        address: "台中市清水區五權路",
+        vehicleType: "both",
+        carFee: { weekday: "依現場/夜市時段公告為準", holiday: "30 元／次或依現場公告", weekdayNum: null, holidayNum: 30 },
+        motoFee: { weekday: "依現場/夜市時段公告為準", holiday: "20 元／次或依現場公告", weekdayNum: null, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "在地夜市資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "高美濕地第二公有停車場",
+        lat: 24.3098, lon: 120.5515,
+        address: "台中市清水區美堤街",
+        vehicleType: "both",
+        carFee: { weekday: "50 元／次", holiday: "50 元／次", weekdayNum: 50, holidayNum: 50 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "300 格",
+        source: "台中市風景區管理所公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "沙鹿靜宜商圈北勢東路停車場",
+        lat: 24.2248, lon: 120.5742,
+        address: "台中市沙鹿區北勢東路",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 180 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "90 格",
+        source: "停車場官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "沙鹿火車站前立體停車場",
+        lat: 24.2368, lon: 120.5582,
+        address: "台中市沙鹿區中正街95號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "180 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "鹿峰夜市周邊星輝路停車區",
+        lat: 24.2482, lon: 120.5687,
+        address: "台中市沙鹿區星輝路",
+        vehicleType: "both",
+        carFee: { weekday: "非夜市時段依路邊/現場標示", holiday: "依現場夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "非夜市時段依路邊/現場標示", holiday: "依現場夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地夜市資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "東海藝術街國際街公有停車場",
+        lat: 24.1835, lon: 120.5920,
+        address: "台中市龍井區國際街",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "90 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "東海別墅新興路民營停車場",
+        lat: 24.1812, lon: 120.5935,
+        address: "台中市龍井區新興路55巷",
+        vehicleType: "both",
+        carFee: { weekday: "40 元／小時（當日上限 180 元）", holiday: "50 元／小時（無當日上限）", weekdayNum: 40, holidayNum: 50 },
+        motoFee: { weekday: "20 元／次", holiday: "30 元／次", weekdayNum: 20, holidayNum: 30 },
+        capacity: "70 格",
+        source: "停車場現場公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "大肚火車站前公有停車場",
+        lat: 24.1538, lon: 120.5425,
+        address: "台中市大肚區平和街",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "85 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+
+      // === 西屯區（逢甲夜市、歌劇院、中央公園、秋紅谷）===
+      {
+        name: "逢甲商圈文華路機車停車格",
+        lat: 24.1786, lon: 120.6462,
+        address: "台中市西屯區文華路138號旁路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依收費時段/格位標示）", holiday: "20 元／次（依收費時段/格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場格位為準",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "逢甲商圈河北路民營停車場",
+        lat: 24.1782, lon: 120.6485,
+        address: "台中市西屯區河南路二段",
+        vehicleType: "car",
+        carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: null,
+        capacity: "依現場空位為準",
+        source: "逢甲商圈停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "逢甲大學福星地下停車場",
+        lat: 24.1806, lon: 120.6465,
+        address: "台中市西屯區福星路",
+        vehicleType: "both",
+        carFee: { weekday: "40 元／小時（當日上限 200 元）", holiday: "50 元／小時（無當日上限）", weekdayNum: 40, holidayNum: 50 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "120 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "廣西路公有停車場",
+        lat: 24.1765, lon: 120.6455,
+        address: "台中市西屯區廣西路",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "45 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "西屯西安街周邊停車場",
+        lat: 24.1798, lon: 120.6421,
+        address: "台中市西屯區西安街",
+        vehicleType: "car",
+        carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: null,
+        capacity: "依現場空位為準",
+        source: "逢甲商圈停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "台中國家歌劇院地下停車場",
+        lat: 24.1625, lon: 120.6402,
+        address: "台中市西屯區惠來路二段101號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（無當日上限）", holiday: "50 元／小時（無當日上限）", weekdayNum: 30, holidayNum: 50 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "254 格",
+        source: "場館官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "惠來立體停車場",
+        lat: 24.1641, lon: 120.6420,
+        address: "台中市西屯區惠來路二段",
+        vehicleType: "car",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: null,
+        capacity: "320 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "市政公園地下停車場",
+        lat: 24.1588, lon: 120.6435,
+        address: "台中市西屯區文心路二段",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "800 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "秋紅谷周邊朝富路/市政北七路停車格",
+        lat: 24.1672, lon: 120.6392,
+        address: "台中市西屯區朝富路",
+        vehicleType: "both",
+        carFee: { weekday: "依路邊收費牌面公告為準", holiday: "依路邊收費牌面公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場格位標示為準", holiday: "依現場格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場格位為準",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中央公園北側地下停車場",
+        lat: 24.1885, lon: 120.6548,
+        address: "台中市西屯區敦化路二段",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "350 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+
+      // === 北區、北屯區、南屯區 ===
+      {
+        name: "一中水利大樓地下停車場",
+        lat: 24.1489, lon: 120.6844,
+        address: "台中市北區尊賢街7號",
+        vehicleType: "both",
+        carFee: { weekday: "40 元／小時（無當日上限）", holiday: "60 元／小時（無當日上限）", weekdayNum: 40, holidayNum: 60 },
+        motoFee: { weekday: "20 元／次", holiday: "30 元／次", weekdayNum: 20, holidayNum: 30 },
+        capacity: "180 格",
+        source: "停車場官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "一中商圈周邊機車停放區",
+        lat: 24.1495, lon: 120.6851,
+        address: "台中市北區一中街周邊",
+        vehicleType: "motorcycle",
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依各場站/格位公告）", holiday: "依各場站/格位公告為準", weekdayNum: 20, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "一中商圈停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "台中公園地下停車場",
+        lat: 24.1448, lon: 120.6835,
+        address: "台中市北區公園路37-1號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "450 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "科博館博館路地下停車場",
+        lat: 24.1565, lon: 120.6652,
+        address: "台中市北區博館路",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 180 元）", holiday: "40 元／小時（無當日上限）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "310 格",
+        source: "國立自然科學博物館公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "捷運北屯總站轉乘停車場",
+        lat: 24.1848, lon: 120.7072,
+        address: "台中市北屯區敦富東街",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "260 格",
+        source: "台中捷運公司公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "昌平路金谷公有停車場",
+        lat: 24.1708, lon: 120.6872,
+        address: "台中市北屯區昌平路一段",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "110 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "大坑九號步道地震公園停車場",
+        lat: 24.1776, lon: 120.7322,
+        address: "台中市北屯區東山路一段383巷",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "180 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "台中魚市場及漁人町停車場",
+        lat: 24.145, lon: 120.6272,
+        address: "台中市南屯區環中路四段2號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "350 格",
+        source: "漁人町日本星光市集公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "彩虹眷村春安路公有停車場",
+        lat: 24.1330, lon: 120.6105,
+        address: "台中市南屯區春安路",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "70 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+
+      // === 中區、東區、南區、西區 ===
+      {
+        name: "台中車站地下停車場",
+        lat: 24.1370, lon: 120.6855,
+        address: "台中市東區臺灣大道一段1號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 180 元）", holiday: "40 元／小時（當日上限 240 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "300 格",
+        source: "台鐵局停車場官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "台中站前專屬機車停車場",
+        lat: 24.1362, lon: 120.6841,
+        address: "台中市中區建國路",
+        vehicleType: "motorcycle",
+        carFee: null,
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "200 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "中華路大誠立體停車場",
+        lat: 24.1422, lon: 120.6788,
+        address: "台中市中區大誠街58號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "240 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "大魯閣新時代購物中心停車場",
+        lat: 24.1361, lon: 120.6872,
+        address: "台中市東區復興路四段186號",
+        vehicleType: "both",
+        carFee: { weekday: "40 元／小時（消費折抵）", holiday: "50 元／小時（消費折抵）", weekdayNum: 40, holidayNum: 50 },
+        motoFee: { weekday: "20 元／次（消費折抵）", holiday: "20 元／次（消費折抵）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "500 格",
+        source: "停車場官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "三井 LaLaport 台中附設停車場",
+        lat: 24.1358, lon: 120.6925,
+        address: "台中市東區進德路600號",
+        vehicleType: "both",
+        carFee: { weekday: "50 元／小時（消費折抵）", holiday: "60 元／小時（消費折抵）", weekdayNum: 50, holidayNum: 60 },
+        motoFee: { weekday: "20 元／次（消費折抵）", holiday: "20 元／次（消費折抵）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "1,000 格",
+        source: "商場官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "旱溪夜市周邊旱溪東路停車場",
+        lat: 24.1328, lon: 120.7006,
+        address: "台中市東區旱溪東路一段",
+        vehicleType: "both",
+        carFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地夜市資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "忠孝夜市周邊正氣街/忠孝路停車場",
+        lat: 24.1296, lon: 120.6820,
+        address: "台中市南區正氣街",
+        vehicleType: "both",
+        carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地夜市資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大慶夜市附設停車場",
+        lat: 24.1223, lon: 120.6545,
+        address: "台中市南區建國南路一段208號",
+        vehicleType: "both",
+        carFee: { weekday: "非營業日未開放", holiday: "50 元／次", weekdayNum: null, holidayNum: 50 },
+        motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
+        capacity: "200 格",
+        source: "大慶夜市官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "勤美誠品綠園道地下停車場",
+        lat: 24.1510, lon: 120.6635,
+        address: "台中市西區公益路68號",
+        vehicleType: "car",
+        carFee: { weekday: "40 元／小時（消費折抵）", holiday: "60 元／小時（消費折抵）", weekdayNum: 40, holidayNum: 60 },
+        motoFee: null,
+        capacity: "250 格",
+        source: "商場官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "草悟道地下停車場",
+        lat: 24.1498, lon: 120.6648,
+        address: "台中市西區英才路534號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 180 元）", holiday: "40 元／小時（無當日上限）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "220 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "審計新村周邊向上國中地下停車場",
+        lat: 24.1462, lon: 120.6632,
+        address: "台中市西區美村路一段389號",
+        vehicleType: "car",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: null,
+        capacity: "180 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "國美館五權西路地下停車場",
+        lat: 24.1415, lon: 120.6635,
+        address: "台中市西區五權西路一段2號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "210 格",
+        source: "國立臺灣美術館公告",
+        confirmedDate: "2026-11-28"
+      },
+
+      // === 山線地區（豐原、大雅、潭子、后里、東勢、新社、外埔）===
+      {
+        name: "豐原廟東公有停車場",
+        lat: 24.2521, lon: 120.7189,
+        address: "台中市豐原區中正路",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "100 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "葫蘆墩夜市周邊向陽路/豐東路停車場",
+        lat: 24.2558, lon: 120.7280,
+        address: "台中市豐原區豐東路向陽路口",
+        vehicleType: "both",
+        carFee: { weekday: "依現場看板公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場看板公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地夜市資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "八方國際觀光夜市附設停車場",
+        lat: 24.2426, lon: 120.7145,
+        address: "台中市豐原區豐原大道一段165號",
+        vehicleType: "both",
+        carFee: { weekday: "非營業日未開放", holiday: "50 元／次", weekdayNum: null, holidayNum: 50 },
+        motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
+        capacity: "220 格",
+        source: "八方夜市官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "大雅夜市周邊雅潭路四段停車場",
+        lat: 24.2212, lon: 120.6548,
+        address: "台中市大雅區雅潭路四段",
+        vehicleType: "both",
+        carFee: { weekday: "依現場看板公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場看板公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地夜市資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "潭子火車站前公有停車場",
+        lat: 24.2128, lon: 120.7055,
+        address: "台中市潭子區中山路二段",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "140 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "麗寶樂園渡假區室內外停車場",
+        lat: 24.3215, lon: 120.6975,
+        address: "台中市后里區福容路8號",
+        vehicleType: "both",
+        carFee: { weekday: "40 元／小時（當日上限 200 元）", holiday: "50 元／小時（當日上限 250 元）", weekdayNum: 40, holidayNum: 50 },
+        motoFee: { weekday: "30 元／次", holiday: "30 元／次", weekdayNum: 30, holidayNum: 30 },
+        capacity: "3,000 格",
+        source: "麗寶樂園官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "后里夜市停車場（免費）",
+        lat: 24.3082, lon: 120.7145,
+        address: "台中市后里區甲后路355巷21號（中興街115巷旁）",
+        vehicleType: "both",
+        carFee: { weekday: "免費停車（24 小時開放）", holiday: "免費停車（週一、五夜市營業時段車多）", weekdayNum: 0, holidayNum: 0 },
+        motoFee: { weekday: "免費停車（24 小時開放）", holiday: "免費停車（24 小時開放）", weekdayNum: 0, holidayNum: 0 },
+        capacity: "依現場空位為準",
+        source: "Google 地圖與在地夜市公告核實",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "后里復興街旱溝加蓋停車場",
+        lat: 24.3095, lon: 120.7172,
+        address: "台中市后里區復興街",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（每半小時 10 元）", holiday: "20 元／小時（每半小時 10 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "免收費（依現場格位標示）", holiday: "免收費（依現場格位標示）", weekdayNum: 0, holidayNum: 0 },
+        capacity: "依現場空位為準",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "東勢客家文化園區停車場",
+        lat: 24.2575, lon: 120.8285,
+        address: "台中市東勢區中山路1號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "150 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+
+      // === 屯區（太平、大里、霧峰、烏日）===
+      {
+        name: "太平長億公園地下停車場",
+        lat: 24.1230, lon: 120.7170,
+        address: "台中市太平區長億六街",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "160 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "太平東平夜市附設停車場",
+        lat: 24.1365, lon: 120.7155,
+        address: "台中市太平區東平路501號",
+        vehicleType: "both",
+        carFee: { weekday: "非營業日未開放", holiday: "50 元／次", weekdayNum: null, holidayNum: 50 },
+        motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
+        capacity: "180 格",
+        source: "東平夜市官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "大里運動公園地下停車場",
+        lat: 24.1052, lon: 120.6895,
+        address: "台中市大里區國光路二段250號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "280 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "大里塗城商圈周邊停車場",
+        lat: 24.0888, lon: 120.7010,
+        address: "台中市大里區塗城路",
+        vehicleType: "both",
+        carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地商圈停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "霧峰樹仁商圈周邊停車場",
+        lat: 24.0652, lon: 120.6958,
+        address: "台中市霧峰區樹仁路",
+        vehicleType: "both",
+        carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地商圈停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "高鐵台中站立體停車場",
+        lat: 24.1128, lon: 120.6165,
+        address: "台中市烏日區站區二路8號",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 180 元）", holiday: "30 元／小時（當日上限 180 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "1,200 格",
+        source: "台灣高鐵官方公告",
+        confirmedDate: "2026-11-28"
+      },
+      {
+        name: "烏日夜市周邊光日路停車場",
+        lat: 24.1085, lon: 120.6252,
+        address: "台中市烏日區光日路",
+        vehicleType: "both",
+        carFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "在地夜市資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      // === 路邊機車停車格補充（各商圈、夜市、車站與熱門景點）===
+      {
+        name: "逢甲夜市周邊福星路路邊機車格",
+        lat: 24.1792, lon: 120.646,
+        address: "台中市西屯區福星路427號旁路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "一中街／太平路／育才街路邊機車格",
+        lat: 24.1488, lon: 120.6853,
+        address: "台中市北區一中街、太平路、育才街路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中華路／公園路／中正路路邊機車格",
+        lat: 24.1436, lon: 120.6782,
+        address: "台中市中區中華路一段、公園路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "旱溪東路一段／振興路路邊機車格",
+        lat: 24.1318, lon: 120.7002,
+        address: "台中市東區旱溪東路一段路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示（部分時段免收費／計次）", holiday: "依路邊格位標示（夜市時段車多請留意禁停區）", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "忠孝路／正氣街路邊機車格",
+        lat: 24.1290, lon: 120.6818,
+        address: "台中市南區忠孝路、正氣街路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示（依現場公告為準）", holiday: "依路邊格位標示（依現場公告為準）", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "公益路／中興街／草悟道周邊路邊機車格",
+        lat: 24.1507, lon: 120.6641,
+        address: "台中市西區公益路、中興街路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "民生路／美村路一段審計周邊路邊機車格",
+        lat: 24.1453, lon: 120.6629,
+        address: "台中市西區民生路、美村路一段路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "惠來路二段／市政北五路歌劇院周邊路邊機車格",
+        lat: 24.1631, lon: 120.6409,
+        address: "台中市西屯區惠來路二段路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "昌平路一段／崇德路一段路邊機車格",
+        lat: 24.1712, lon: 120.6869,
+        address: "台中市北屯區昌平路一段路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "豐原中正路／信義街廟東周邊路邊機車格",
+        lat: 24.2529, lon: 120.7192,
+        address: "台中市豐原區中正路、信義街路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大甲蔣公路／順天路／文武路路邊機車格",
+        lat: 24.3448, lon: 120.6232,
+        address: "台中市大甲區蔣公路、順天路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "沙鹿中正街／英才路／北勢東路路邊機車格",
+        lat: 24.2251, lon: 120.5738,
+        address: "台中市沙鹿區英才路、北勢東路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "清水五權路／中正街路邊機車格",
+        lat: 24.2648, lon: 120.5685,
+        address: "台中市清水區五權路、中正街路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大里國光路／塗城路路邊機車格",
+        lat: 24.0890, lon: 120.7018,
+        address: "台中市大里區塗城路、國光路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "太平東平路／長億路路邊機車格",
+        lat: 24.1372, lon: 120.7150,
+        address: "台中市太平區東平路、長億路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+
+      // === 全台中各熱門夜市・車站・商圈・景點「汽車路邊停車格」===
+      {
+        name: "逢甲商圈福星路／河南路二段路邊汽車格",
+        lat: 24.1790, lon: 120.6472,
+        address: "台中市西屯區福星路427號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20～30 元／小時（依路邊收費牌面／時段標示）", holiday: "20～30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "台中國家歌劇院周邊惠來路二段／市政北五路路邊汽車格",
+        lat: 24.1629, lon: 120.6408,
+        address: "台中市西屯區惠來路二段101號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "七期百貨周邊市政北七路／惠中路一段路邊汽車格",
+        lat: 24.1648, lon: 120.6442,
+        address: "台中市西屯區市政北七路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "30 元／小時（依路邊收費牌面／時段標示）", holiday: "30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "水湳中央公園周邊經貿路／中科路路邊汽車格",
+        lat: 24.1840, lon: 120.6538,
+        address: "台中市西屯區中科路2966號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "一中商圈精武路／雙十路一段路邊汽車格",
+        lat: 24.1478, lon: 120.6862,
+        address: "台中市北區雙十路一段路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20～30 元／小時（依路邊收費牌面／時段標示）", holiday: "20～30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "科博館周邊館前路／博館路路邊汽車格",
+        lat: 24.1568, lon: 120.6656,
+        address: "台中市北區館前路1號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "草悟道／公益路／英才路路邊汽車格",
+        lat: 24.1504, lon: 120.6644,
+        address: "台中市西區英才路534號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20～30 元／小時（依路邊收費牌面／時段標示）", holiday: "20～30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "審計新村周邊民生路／向上路一段路邊汽車格",
+        lat: 24.1452, lon: 120.6625,
+        address: "台中市西區民生路368巷旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中華路夜市周邊公園路／柳川東路路邊汽車格",
+        lat: 24.1438, lon: 120.6778,
+        address: "台中市中區公園路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "旱溪夜市周邊旱溪東路一段／東英一街路邊汽車格",
+        lat: 24.1322, lon: 120.7003,
+        address: "台中市東區旱溪東路一段路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "依路邊收費牌面標示（部分路段免收費）", holiday: "依路邊收費牌面標示（夜市時段車多）", weekdayNum: null, holidayNum: null },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "忠孝夜市周邊忠孝路／國光路路邊汽車格",
+        lat: 24.1292, lon: 120.6816,
+        address: "台中市南區忠孝路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大慶夜市周邊建國南路一段／東興路一段路邊汽車格",
+        lat: 24.1220, lon: 120.6544,
+        address: "台中市南區建國南路一段208號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "捷運總站夜市周邊敦富路／南興北一路路邊汽車格",
+        lat: 24.1844, lon: 120.7065,
+        address: "台中市北屯區敦富路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "漢神洲際周邊崇德十九路／四平路路邊汽車格",
+        lat: 24.1986, lon: 120.6855,
+        address: "台中市北屯區崇德十九路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "漁人町周邊環中路四段／永春東七路路邊汽車格",
+        lat: 24.1455, lon: 120.6278,
+        address: "台中市南屯區環中路四段2號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "豐原廟東周邊中正路／向陽路路邊汽車格",
+        lat: 24.2524, lon: 120.7195,
+        address: "台中市豐原區向陽路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大里塗城路／成功路路邊汽車格",
+        lat: 24.0886, lon: 120.7014,
+        address: "台中市大里區塗城路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "太平東平路／中山路四段路邊汽車格",
+        lat: 24.1366, lon: 120.7152,
+        address: "台中市太平區東平路501號旁路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "沙鹿靜宜商圈英才路／北勢東路路邊汽車格",
+        lat: 24.2246, lon: 120.5736,
+        address: "台中市沙鹿區英才路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大甲蔣公路／鎮瀾街／文武路路邊汽車格",
+        lat: 24.3446, lon: 120.6234,
+        address: "台中市大甲區文武路路邊",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      // === 補充更多商圈・車站・百貨「路邊機車停車格」 ===
+      {
+        name: "台中火車站／建國路／復興路四段路邊機車格",
+        lat: 24.1365, lon: 120.6856,
+        address: "台中市東區復興路四段186號旁路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "LaLaport 台中周邊進德路／樂業路路邊機車格",
+        lat: 24.1355, lon: 120.6922,
+        address: "台中市東區進德路600號旁路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "七期新光三越／大遠百周邊惠中路一段路邊機車格",
+        lat: 24.1647, lon: 120.6445,
+        address: "台中市西屯區惠中路一段路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "廣三SOGO／美村路一段路邊機車格",
+        lat: 24.1525, lon: 120.6608,
+        address: "台中市西區美村路一段路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "科博館／健行路／博館路路邊機車格",
+        lat: 24.1570, lon: 120.6656,
+        address: "台中市北區博館路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "大慶夜市／建國南路一段路邊機車格",
+        lat: 24.1222, lon: 120.6546,
+        address: "台中市南區建國南路一段208號旁路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示（部分時段免收費／計次）", holiday: "依路邊格位標示（夜市時段車多）", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "捷運總站夜市／敦富路路邊機車格",
+        lat: 24.1845, lon: 120.7066,
+        address: "台中市北屯區敦富路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "漢神洲際／崇德十九路路邊機車格",
+        lat: 24.1984, lon: 120.6858,
+        address: "台中市北屯區崇德十九路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "東海別墅／新興路／臺灣大道四段路邊機車格",
+        lat: 24.1816, lon: 120.5930,
+        address: "台中市龍井區新興路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "烏日觀光夜市／光日路路邊機車格",
+        lat: 24.1084, lon: 120.6256,
+        address: "台中市烏日區光日路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "霧峰樹仁路／中正路路邊機車格",
+        lat: 24.0656, lon: 120.6956,
+        address: "台中市霧峰區樹仁路路邊",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-02"
+      },
+      // === 熱門百貨與商場周邊停車場 ===
+      {
+        name: "漢神洲際購物廣場地下/附設停車場",
+        lat: 24.1983, lon: 120.6861,
+        address: "台中市北屯區崇德路三段865號",
+        vehicleType: "both",
+        carFee: { weekday: "平日憑不限金額發票免費6小時（依現場公告為準）", holiday: "依消費金額折抵（最高折抵6小時，依現場公告為準）", weekdayNum: 0, holidayNum: null },
+        motoFee: { weekday: "當日免費（依現場公告為準）", holiday: "當日免費（依現場公告為準）", weekdayNum: 0, holidayNum: 0 },
+        capacity: "依現場空位為準",
+        source: "漢神洲際購物廣場公開交通資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "新光三越台中中港店地下停車場",
+        lat: 24.1651, lon: 120.6436,
+        address: "台中市西屯區臺灣大道三段301號",
+        vehicleType: "both",
+        carFee: { weekday: "60 元／小時（當日上限 300 元／消費折抵）", holiday: "60 元／小時（當日上限 300 元／消費折抵）", weekdayNum: 60, holidayNum: 60 },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "新光三越與台中百貨停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "台中大遠百地下停車場",
+        lat: 24.1643, lon: 120.6449,
+        address: "台中市西屯區臺灣大道三段251號",
+        vehicleType: "both",
+        carFee: { weekday: "50 元／小時（當日上限 250 元／消費折抵）", holiday: "50 元／小時（當日上限 250 元／消費折抵）", weekdayNum: 50, holidayNum: 50 },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "遠東百貨與台中百貨停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "中友百貨周邊停車場",
+        lat: 24.1520, lon: 120.6842,
+        address: "台中市北區三民路三段161號",
+        vehicleType: "both",
+        carFee: { weekday: "依館內/特約場站公告（消費折抵）", holiday: "依館內/特約場站公告（消費折抵）", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "中友百貨與商圈停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "廣三SOGO本館地下停車場",
+        lat: 24.1524, lon: 120.6604,
+        address: "台中市西區臺灣大道二段459號",
+        vehicleType: "both",
+        carFee: { weekday: "依館內公告（消費滿額最高折抵6小時）", holiday: "依館內公告（消費滿額最高折抵6小時）", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "廣三SOGO官方停車優惠公告",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "台中站前秀泰生活附設停車場",
+        lat: 24.1420, lon: 120.6880,
+        address: "台中市東區南京路76號",
+        vehicleType: "both",
+        carFee: { weekday: "依館內/影城消費折抵公告為準", holiday: "依館內/影城消費折抵公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "站前秀泰商場停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "MITSUI OUTLET PARK 台中港停車場",
+        lat: 24.2586, lon: 120.5185,
+        address: "台中市梧棲區臺灣大道十段168號",
+        vehicleType: "both",
+        carFee: { weekday: "依商場官方停車公告為準", holiday: "依商場官方停車公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "依商場官方停車公告為準", holiday: "依商場官方停車公告為準", weekdayNum: null, holidayNum: null },
+        capacity: "依現場空位為準",
+        source: "MITSUI OUTLET PARK 台中港公開資訊",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "豐原太平洋百貨地下停車場",
+        lat: 24.2526, lon: 120.7206,
+        address: "台中市豐原區復興路2號",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "豐原太平洋百貨停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "誠品生活480周邊停車場",
+        lat: 24.1616, lon: 120.6460,
+        address: "台中市西屯區市政路480號",
+        vehicleType: "both",
+        carFee: { weekday: "依館內／市政周邊場站公告為準", holiday: "依館內／市政周邊場站公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "誠品生活480周邊停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "老虎城購物中心 TIGER CITY 停車場",
+        lat: 24.1640, lon: 120.6376,
+        address: "台中市西屯區河南路三段120號",
+        vehicleType: "both",
+        carFee: { weekday: "依館內／影城消費折抵公告為準", holiday: "依館內／影城消費折抵公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "老虎城購物中心停車資訊整理",
+        confirmedDate: "2026-12-02"
+      },
+      {
+        name: "PARK2 草悟廣場周邊停車場",
+        lat: 24.1496, lon: 120.665,
+        address: "台中市西區英才路534號",
+        vehicleType: "both",
+        carFee: { weekday: "依草悟道／英才路周邊場站公告為準", holiday: "依草悟道／英才路周邊場站公告為準", weekdayNum: null, holidayNum: null },
+        motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依現場空位為準",
+        source: "草悟道商圈停車資訊整理",
+        confirmedDate: "2026-12-02"
+      }
+    ];
+
+    // ==========================================
+    // 2. Utility & Formatting Functions
+    // ==========================================
+    function calcStraightDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatDist(meters) {
+      if (meters == null || isNaN(meters)) return '距離待確認';
+      if (meters < 1000) return `${Math.round(meters)} 公尺 (m)`;
+      return `${(meters / 1000).toFixed(2)} 公里 (km)`;
+    }
+
+    function formatRadiusLabel(meters) {
+      if (meters < 1000) return `${meters} 公尺`;
+      const km = meters / 1000;
+      return `${Number.isInteger(km) ? km : parseFloat(km.toFixed(2))} 公里`;
+    }
+
+    function getFavorites() {
+      try {
+        return JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function toggleFavorite(name) {
+      const list = getFavorites();
+      const idx = list.indexOf(name);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(name);
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(list));
+      } catch (e) {}
+      updateFavBadge();
+
+
+      return idx < 0;
+    }
+
+    let activeMainMode = 'search'; // 'search' | 'favorites'
+    let favTypeFilter = 'all'; // 'all' | 'car' | 'motorcycle'
+
+    function getFavoritePlaces() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(FAV_PLACES_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavoritePlaces(list) {
+      try {
+        localStorage.setItem(FAV_PLACES_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function isPlaceFavorited(place) {
+      if (!place || !place.name) return false;
+      const list = getFavoritePlaces();
+      return list.some(p => p.name === place.name);
+    }
+
+    function addFavoritePlace(place) {
+      if (!place || !place.name) return false;
+      const list = getFavoritePlaces();
+      if (list.some(p => p.name === place.name)) {
+        return false;
+      }
+      list.unshift({
+        name: place.name,
+        address: place.address || '台中市',
+        lat: typeof place.lat === 'number' ? place.lat : null,
+        lon: typeof place.lon === 'number' ? place.lon : null,
+        addedAt: Date.now()
+      });
+      saveFavoritePlaces(list);
+      updateFavBadge();
+      updateCurrentPlaceBookmarkBtn();
+      return true;
+    }
+
+    function removeFavoritePlace(name) {
+      const list = getFavoritePlaces().filter(p => p.name !== name);
+      saveFavoritePlaces(list);
+      updateFavBadge();
+      updateCurrentPlaceBookmarkBtn();
+    }
+
+    function updateCurrentPlaceBookmarkBtn() {
+      const btn = $('bookmarkCurrentPlaceBtn');
+      if (!btn || !currentTarget) return;
+      const saved = isPlaceFavorited(currentTarget);
+      btn.textContent = saved ? '⭐ 已收藏地點' : '☆ 收藏此地點';
+      btn.className = saved
+        ? 'text-xs font-bold px-2.5 py-1 rounded-full border border-amber-300 bg-amber-100 text-amber-800 transition-colors'
+        : 'text-xs font-bold px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-600 hover:bg-amber-50 hover:border-amber-300 transition-colors';
+    }
+
+    function showFavPlaceMsg(msg, type = 'info') {
+      const box = $('favPlaceStatusMsg');
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-blue-50', 'border-blue-200', 'text-blue-700', 'bg-amber-50', 'border-amber-200', 'text-amber-800', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-700');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+      } else if (type === 'warning') {
+        box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+      } else if (type === 'error') {
+        box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-700');
+      } else {
+        box.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-700');
+      }
+      box.innerHTML = msg;
+    }
+
+    function hideFavPlaceMsg() {
+      const box = $('favPlaceStatusMsg');
+      if (box) box.classList.add('hidden');
+    }
+
+    function updateFavBadge() {
+      const parkingCount = getFavorites().length;
+      const placeCount = getFavoritePlaces().length;
+      const totalCount = parkingCount + placeCount;
+      const badge = $('favCountBadge');
+      const navBadge = $('navFavCountBadge');
+      const tabTotalBadge = $('favTabTotalBadge');
+      const placeTotalBadge = $('favPlaceTotalBadge');
+      const clearAllBtn = $('clearAllFavBtn');
+      if (badge) badge.textContent = parkingCount;
+      if (navBadge) navBadge.textContent = totalCount;
+      if (tabTotalBadge) tabTotalBadge.textContent = `${parkingCount} 處車位`;
+      if (placeTotalBadge) placeTotalBadge.textContent = `${placeCount} 個地點`;
+      if (clearAllBtn) clearAllBtn.classList.toggle('hidden', parkingCount === 0);
+      if (activeMainMode === 'favorites') {
+        renderFavoritePlacesList();
+        renderFavoritesTab();
+      }
+    }
+
+    function renderFavoritePlacesList() {
+      const container = $('favoritePlacesListContainer');
+      if (!container) return;
+      const places = getFavoritePlaces();
+
+      if (places.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-6 px-4 bg-slate-50 border border-dashed border-slate-300 rounded-xl space-y-1.5">
+            <div class="text-2xl">📍</div>
+            <p class="text-xs font-extrabold text-slate-700">尚未加入任何常去地點</p>
+            <p class="text-[11px] text-slate-500">可在上方輸入地點名稱／地址，或從熱門選單加入，之後點一下就能快速查車位！</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      places.forEach((place, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-blue-50/30 border border-blue-200/80 hover:border-blue-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        const hasCoords = typeof place.lat === 'number' && typeof place.lon === 'number' && !isNaN(place.lat) && !isNaN(place.lon);
+        const navQuery = hasCoords ? `${place.lat},${place.lon}` : `${place.name} ${place.address || '台中市'}`;
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(navQuery)}`;
+
+        card.innerHTML = `
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-blue-600 text-white shrink-0">地點 #${idx + 1}</span>
+              <h4 class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(place.name)}</h4>
+            </div>
+            <p class="text-xs text-slate-500 truncate">🏠 ${escapeHtml(place.address || '台中市')}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="search-fav-place-btn bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3 py-2 rounded-lg transition-colors shadow-2xs whitespace-nowrap">
+              🔍 搜周邊車位
+            </button>
+            <a href="${navUrl}" target="_blank" rel="noopener" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs px-2.5 py-2 rounded-lg transition-colors whitespace-nowrap">
+              🚀 導航
+            </a>
+            <button type="button" class="remove-fav-place-btn bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs px-2.5 py-2 rounded-lg transition-colors whitespace-nowrap" title="移除此地點">
+              ✕
+            </button>
+          </div>
+        `;
+
+        card.querySelector('.search-fav-place-btn').addEventListener('click', () => {
+          $('destinationInput').value = place.name;
+          const clearBtn = $('clearInputBtn');
+          if (clearBtn) clearBtn.classList.remove('hidden');
+          switchMainMode('search');
+          if (hasCoords) {
+            selectTargetPlace({ name: place.name, lat: place.lat, lon: place.lon, address: place.address || '台中市' });
+          } else {
+            performPlaceSearch();
+          }
+        });
+
+        card.querySelector('.remove-fav-place-btn').addEventListener('click', () => {
+          removeFavoritePlace(place.name);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    async function handleAddFavoritePlaceByInput() {
+      const input = $('favPlaceInput');
+      const query = (input ? input.value : '').trim();
+      const candBox = $('favPlaceCandidates');
+      if (candBox) candBox.classList.add('hidden');
+
+      if (!query) {
+        showFavPlaceMsg('請先輸入地點名稱或地址（例如：逢甲夜市、勤美誠品、台中火車站）。', 'warning');
+        return;
+      }
+
+      const matchedHotspot = HOTSPOTS.find(h => h.name === query || h.name.includes(query) || query.includes(h.name));
+      if (matchedHotspot) {
+        const added = addFavoritePlace({
+          name: matchedHotspot.name,
+          address: matchedHotspot.district,
+          lat: matchedHotspot.lat,
+          lon: matchedHotspot.lon
+        });
+        if (added) {
+          input.value = '';
+          $('clearFavPlaceInputBtn').classList.add('hidden');
+          showFavPlaceMsg(`✅ 已將「<strong>${escapeHtml(matchedHotspot.name)}</strong>」加入我的最愛地點！`, 'success');
+        } else {
+          showFavPlaceMsg(`ℹ️ 「<strong>${escapeHtml(matchedHotspot.name)}</strong>」已經在我的最愛地點中囉！`, 'warning');
+        }
+        return;
+      }
+
+      const addBtn = $('addFavPlaceBtn');
+      addBtn.disabled = true;
+      addBtn.textContent = '定位中…';
+      showFavPlaceMsg('正在定位地點座標，請稍候…', 'info');
+
+      try {
+        const queryTerm = /台中|臺中/i.test(query) ? query : `${query} 台中市`;
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&q=${encodeURIComponent(queryTerm)}`;
+        const res = await fetchWithTimeout(url, { headers: { 'Accept-Language': 'zh-TW' } }, API_TIMEOUT_MS);
+        let candidates = [];
+        if (res.ok) {
+          const data = await res.json();
+          candidates = data.map(item => ({
+            name: item.name || item.display_name.split(',')[0],
+            address: item.display_name,
+            lat: parseFloat(item.lat),
+            lon: parseFloat(item.lon)
+          })).filter(c => !isNaN(c.lat) && !isNaN(c.lon) && c.lat >= 23.85 && c.lat <= 24.60 && c.lon >= 120.25 && c.lon <= 121.15);
+        }
+
+        if (candidates.length === 0) {
+          showFavPlaceMsg('找不到此地點座標，請嘗試輸入更完整的台中地址或從下方熱門地點選單加入。', 'error');
+          return;
+        }
+
+        if (candidates.length === 1) {
+          const added = addFavoritePlace(candidates[0]);
+          input.value = '';
+          $('clearFavPlaceInputBtn').classList.add('hidden');
+          if (added) {
+            showFavPlaceMsg(`✅ 已將「<strong>${escapeHtml(candidates[0].name)}</strong>」加入我的最愛地點！`, 'success');
+          } else {
+            showFavPlaceMsg(`ℹ️ 「<strong>${escapeHtml(candidates[0].name)}</strong>」已經在我的最愛地點中囉！`, 'warning');
+          }
+        } else {
+          hideFavPlaceMsg();
+          candBox.innerHTML = '<div class="text-[11px] font-bold text-slate-600 mb-1">找到多個相符地點，請點擊要加入的地點：</div>';
+          candidates.forEach(c => {
+            const itemBtn = document.createElement('button');
+            itemBtn.type = 'button';
+            itemBtn.className = 'w-full text-left p-2 rounded-lg border border-slate-200 hover:border-blue-500 hover:bg-blue-50/60 transition-all';
+            itemBtn.innerHTML = `
+              <div class="font-bold text-xs text-slate-800">📍 ${escapeHtml(c.name)}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(c.address)}</div>
+            `;
+            itemBtn.addEventListener('click', () => {
+              candBox.classList.add('hidden');
+              const added = addFavoritePlace(c);
+              input.value = '';
+              $('clearFavPlaceInputBtn').classList.add('hidden');
+              if (added) {
+                showFavPlaceMsg(`✅ 已將「<strong>${escapeHtml(c.name)}</strong>」加入我的最愛地點！`, 'success');
+              } else {
+                showFavPlaceMsg(`ℹ️ 「<strong>${escapeHtml(c.name)}</strong>」已經在我的最愛地點中囉！`, 'warning');
+              }
+            });
+            candBox.appendChild(itemBtn);
+          });
+          candBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        showFavPlaceMsg('地點搜尋連線逾時，請稍後再試或從下方熱門地點選單加入。', 'error');
+      } finally {
+        addBtn.disabled = false;
+        addBtn.textContent = '➕ 加入地點';
+      }
+    }
+
+    function switchMainMode(mode) {
+      activeMainMode = mode;
+      const searchBtn = $('tabSearchModeBtn');
+      const favBtn = $('tabFavoritesModeBtn');
+      const searchView = $('searchViewContainer');
+      const favView = $('favoritesViewContainer');
+
+      if (mode === 'favorites') {
+        favBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-white shadow-sm transition-all flex items-center justify-center gap-1.5';
+        const navBadge = $('navFavCountBadge');
+        if (navBadge) navBadge.className = 'text-[11px] font-black px-2 py-0.5 rounded-full bg-white text-amber-700';
+
+        searchBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-blue-50 hover:text-blue-700 transition-all flex items-center justify-center gap-1.5';
+
+        searchView.classList.add('hidden');
+        favView.classList.remove('hidden');
+        renderFavoritesTab();
+      } else {
+        searchBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white shadow-sm transition-all flex items-center justify-center gap-1.5';
+        favBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-amber-50 hover:text-amber-800 transition-all flex items-center justify-center gap-1.5';
+        const navBadge = $('navFavCountBadge');
+        if (navBadge) navBadge.className = 'text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+
+        favView.classList.add('hidden');
+        searchView.classList.remove('hidden');
+      }
+    }
+
+    function findFavoriteItemData(name) {
+      const officialMatch = OFFICIAL_PARKINGS.find(p => p.name === name);
+      if (officialMatch) return { ...officialMatch };
+
+      try {
+        const cacheStore = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        for (const key of Object.keys(cacheStore)) {
+          const entry = cacheStore[key];
+          if (entry && Array.isArray(entry.data)) {
+            const found = entry.data.find(d => d.name === name);
+            if (found) return { ...found };
+          }
+        }
+      } catch (e) {}
+
+      return {
+        name,
+        address: '地址待確認（可透過下方導航或座標定位查看）',
+        vehicleType: 'unknown',
+        carFee: null,
+        motoFee: null,
+        capacity: '依現場公告為準',
+        source: '我的最愛紀錄',
+        confirmedDate: '已收藏'
+      };
+    }
+
+    function renderFavoritesTab() {
+      const container = $('favoritesListContainer');
+      if (!container) return;
+      const favNames = getFavorites();
+
+      if (favNames.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 bg-slate-50 border border-dashed border-slate-300 rounded-2xl space-y-3">
+            <div class="text-3xl">☆</div>
+            <p class="text-sm font-extrabold text-slate-800">目前還沒有收藏任何停車場或路邊格</p>
+            <p class="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">在「搜尋停車場」列表中點擊卡片右上角的 <strong class="text-amber-700">☆ 收藏</strong>，常去的停車場與路邊汽／機車格就會自動出現在這裡！</p>
+            <div class="pt-1">
+              <button type="button" id="goSearchFromEmptyFavBtn" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+                🔍 前往搜尋停車場
+              </button>
+            </div>
+          </div>
+        `;
+        const goBtn = $('goSearchFromEmptyFavBtn');
+        if (goBtn) goBtn.addEventListener('click', () => switchMainMode('search'));
+        return;
+      }
+
+      const items = favNames
+        .map((name, idx) => ({ item: findFavoriteItemData(name), favIndex: idx + 1 }))
+        .filter(({ item }) => {
+          if (favTypeFilter === 'car') {
+            return item.vehicleType === 'car' || item.vehicleType === 'both' || Boolean(item.isStreetCar);
+          }
+          if (favTypeFilter === 'motorcycle') {
+            return item.vehicleType === 'motorcycle' || item.vehicleType === 'both' || Boolean(item.isStreetMoto);
+          }
+          return true;
+        });
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+            <p class="text-xs font-bold text-slate-700">此車種篩選下沒有收藏的場站</p>
+            <button type="button" id="resetFavFilterBtn" class="text-xs font-bold text-blue-600 hover:underline">顯示全部收藏（${favNames.length}）</button>
+          </div>
+        `;
+        const resetBtn = $('resetFavFilterBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            favTypeFilter = 'all';
+            document.querySelectorAll('.fav-filter-chip').forEach(c => {
+              const isAll = c.dataset.favFilter === 'all';
+              c.className = isAll
+                ? 'fav-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-600 border border-blue-200 shadow-2xs transition-all'
+                : 'fav-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all';
+            });
+            renderFavoritesTab();
+          });
+        }
+        return;
+      }
+
+      const tempHolder = document.createElement('div');
+      renderParkingCards(items.map(x => x.item), tempHolder, false);
+
+      container.innerHTML = '';
+      Array.from(tempHolder.children).forEach((card, idx) => {
+        const badgeEl = card.querySelector('h4')?.parentElement?.querySelector('span.bg-slate-800');
+        if (badgeEl) badgeEl.textContent = `★${idx + 1}`;
+
+        if (currentTarget && typeof items[idx].item.lat === 'number' && typeof items[idx].item.lon === 'number') {
+          const distMeters = calcStraightDistance(currentTarget.lat, currentTarget.lon, items[idx].item.lat, items[idx].item.lon);
+          const distLine = card.querySelector('h4')?.parentElement?.nextElementSibling;
+          if (distLine) {
+            distLine.innerHTML = `📍 距離目前目的地「${escapeHtml(currentTarget.name)}」直線約 ${formatDist(distMeters)}`;
+          }
+        } else {
+          const distLine = card.querySelector('h4')?.parentElement?.nextElementSibling;
+          if (distLine) {
+            distLine.innerHTML = `⭐ 已加入我的最愛（可直接使用下方一鍵導航）`;
+          }
+        }
+
+        const favBtn = card.querySelector('.fav-toggle-btn');
+        if (favBtn) {
+          favBtn.addEventListener('click', () => {
+            toggleFavorite(items[idx].item.name);
+          }, { once: true });
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function estimateStayCost(feeObj, hours) {
+      if (!feeObj || !hours || hours <= 0) return null;
+      const calcOne = (text, unitVal) => {
+        if (!text || typeof unitVal !== 'number') return null;
+        if (unitVal === 0 || text.includes('免費') || text.includes('免收費')) return '0 元（免費）';
+        if (text.includes('／次')) return `${unitVal} 元（計次）`;
+        let total = unitVal * hours;
+        const capMatch = text.match(/上限\s*(\d+)\s*元/);
+        if (capMatch) {
+          const cap = parseInt(capMatch[1], 10);
+          if (!isNaN(cap) && total > cap) total = cap;
+        }
+        return `約 ${total} 元`;
+      };
+      const wkEst = calcOne(feeObj.weekday, feeObj.weekdayNum);
+      const holEst = calcOne(feeObj.holiday, feeObj.holidayNum);
+      if (!wkEst && !holEst) return null;
+      return { wkEst, holEst };
+    }
+
+    function formatTimestamp(ts) {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = API_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        return response;
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    function showAlert(msg, type = 'info') {
+      const box = $('statusAlert');
+      box.classList.remove('hidden', 'bg-blue-50', 'border-blue-200', 'text-blue-700', 'bg-amber-50', 'border-amber-200', 'text-amber-700', 'bg-rose-50', 'border-rose-200', 'text-rose-700');
+      if (type === 'error') {
+        box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-700');
+      } else if (type === 'warning') {
+        box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-700');
+      } else {
+        box.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-700');
+      }
+      box.innerHTML = msg;
+    }
+
+    function hideAlert() {
+      $('statusAlert').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 3. Cache & Persistence Helpers
+    // ==========================================
+    function saveCache(targetKey, payload) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        existing[targetKey] = {
+          savedAt: Date.now(),
+          data: payload
+        };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(existing));
+      } catch (e) {
+        console.warn('Cache write failed:', e);
+      }
+    }
+
+    function loadCache(targetKey) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        return existing[targetKey] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // ==========================================
+    // 4. Data Normalization, Reconciliation & Deduplication
+    // ==========================================
+    function normalizeName(name) {
+      return (name || '').replace(/[\s\-_()（）「」]/g, '').toLowerCase();
+    }
+
+    function normalizeAddress(addr) {
+      return (addr || '').replace(/臺/g, '台').replace(/[\s\-_]/g, '').toLowerCase();
+    }
+
+    function parseOsmFees(tags) {
+      let hourlyFee = null;
+      let onceFee = null;
+      let dailyMaxFee = null;
+      let feeNote = null;
+
+      const charge = tags.charge || tags['fee:amount'] || '';
+      if (charge) {
+        const numMatch = charge.match(/(\d+)/);
+        const val = numMatch ? parseInt(numMatch[1], 10) : null;
+        if (val !== null && val > 0) {
+          if (/次|day|次計/i.test(charge)) {
+            onceFee = val;
+          } else {
+            hourlyFee = val;
+          }
+        }
+        feeNote = charge;
+      } else if (tags.fee === 'no') {
+        feeNote = '免費（依現場公告為準）';
+      }
+
+      return { hourlyFee, onceFee, dailyMaxFee, feeNote };
+    }
+
+    function parseOsmVehicle(tags) {
+      const hasCar = tags.motor_vehicle === 'yes' || tags.car === 'yes' || tags.parking;
+      const hasMoto = tags.motorcycle === 'yes' || tags.scooter === 'yes';
+      if (hasMoto && tags.motor_vehicle === 'no') return 'motorcycle';
+      if (hasMoto && hasCar) return 'both';
+      if (tags.motorcycle === 'yes') return 'motorcycle';
+      if (tags.motor_vehicle === 'yes' || tags.car === 'yes') return 'car';
+      return 'unknown';
+    }
+
+    function reconcileAndDeduplicate(officialList, osmList) {
+      const merged = [];
+
+      officialList.forEach(item => {
+        merged.push({
+          ...item,
+          conflictFlag: false,
+          mergeStatus: 'official'
+        });
+      });
+
+      osmList.forEach(osmItem => {
+        const osmNormName = normalizeName(osmItem.name);
+        const osmNormAddr = normalizeAddress(osmItem.address);
+
+        let exactMatch = null;
+        let nameOnlyMatch = null;
+
+        for (const existing of merged) {
+          const exNormName = normalizeName(existing.name);
+          const exNormAddr = normalizeAddress(existing.address);
+          const distBetween = calcStraightDistance(existing.lat, existing.lon, osmItem.lat, osmItem.lon);
+
+          const sameName = osmNormName && exNormName && (osmNormName === exNormName || osmNormName.includes(exNormName) || exNormName.includes(osmNormName));
+          const sameAddr = osmNormAddr && exNormAddr && osmNormAddr !== '周邊路段' && exNormAddr !== '周邊路段' &&
+                           (osmNormAddr === exNormAddr || osmNormAddr.includes(exNormAddr) || exNormAddr.includes(osmNormAddr));
+
+          if (sameName && (sameAddr || distBetween < 80)) {
+            exactMatch = existing;
+            break;
+          } else if (sameName && !sameAddr && distBetween >= 80 && distBetween < 400) {
+            nameOnlyMatch = existing;
+          }
+        }
+
+        if (exactMatch) {
+          if (!exactMatch.capacity && osmItem.capacity) exactMatch.capacity = osmItem.capacity;
+          if (exactMatch.vehicleType === 'unknown' && osmItem.vehicleType !== 'unknown') {
+            exactMatch.vehicleType = osmItem.vehicleType;
+          }
+          exactMatch.source = `${exactMatch.source} / OSM圖資核對`;
+        } else if (nameOnlyMatch) {
+          merged.push({
+            ...osmItem,
+            conflictFlag: true,
+            conflictReason: '同名場站但地址/位置不同，保留獨立顯示（待確認）'
+          });
+        } else {
+          merged.push({
+            ...osmItem,
+            conflictFlag: false
+          });
+        }
+      });
+
+      return merged;
+    }
+
+    function isRecordComplete(item) {
+      const hasAddress = item.address && item.address !== '地址待確認';
+      const hasVehicle = item.vehicleType && item.vehicleType !== 'unknown';
+      const hasFee = Boolean(item.carFee) || Boolean(item.motoFee) || (item.hourlyFee !== null) || (item.onceFee !== null) || (item.dailyMaxFee !== null) || Boolean(item.feeNote);
+      return hasAddress && hasVehicle && hasFee;
+    }
+
+    function computeTotalCostForStay(text, unitVal, hours) {
+      if (typeof unitVal !== 'number' || unitVal < 0) return null;
+      if (unitVal === 0 || (text && (text.includes('免費') || text.includes('免收費')))) return 0;
+      if (text && text.includes('／次')) return unitVal;
+      const effectiveHours = (hours && hours > 0) ? hours : 1;
+      let total = unitVal * effectiveHours;
+      if (text) {
+        const capMatch = text.match(/上限\s*(\d+)\s*元/);
+        if (capMatch) {
+          const cap = parseInt(capMatch[1], 10);
+          if (!isNaN(cap) && total > cap) total = cap;
+        }
+      }
+      return total;
+    }
+
+    function getComparablePrice(item, mode = 'price_auto') {
+      const preferMoto = selectedVehicle === 'motorcycle';
+      const targetFeeObj = preferMoto ? (item.motoFee || item.carFee) : (item.carFee || item.motoFee);
+
+      if (targetFeeObj) {
+        if (mode === 'weekday_price') {
+          const c = computeTotalCostForStay(targetFeeObj.weekday, targetFeeObj.weekdayNum, stayHours);
+          if (c !== null) return c;
+        } else if (mode === 'holiday_price') {
+          const c = computeTotalCostForStay(targetFeeObj.holiday, targetFeeObj.holidayNum, stayHours);
+          if (c !== null) return c;
+        } else {
+          // 'price_auto' 或 'cp_value'：同時考量平日與假日（若只有其一則取該值，兩者皆有則取平均以反映綜合金額）
+          const wk = computeTotalCostForStay(targetFeeObj.weekday, targetFeeObj.weekdayNum, stayHours);
+          const hol = computeTotalCostForStay(targetFeeObj.holiday, targetFeeObj.holidayNum, stayHours);
+          if (wk !== null && hol !== null) return (wk + hol) / 2;
+          if (wk !== null) return wk;
+          if (hol !== null) return hol;
+        }
+      }
+
+      if (item.feeNote && item.feeNote.includes('免費')) return 0;
+      const candidates = [item.hourlyFee, item.onceFee, item.dailyMaxFee].filter(v => typeof v === 'number' && v >= 0);
+      if (candidates.length === 0) return Number.POSITIVE_INFINITY;
+      const base = Math.min(...candidates);
+      const effectiveHours = (stayHours && stayHours > 0) ? stayHours : 1;
+      return item.onceFee != null && base === item.onceFee ? base : base * effectiveHours;
+    }
+
+    // 計算綜合 CP 值指標（分數越低代表越划算＋越近；0~100 綜合推薦指數越高越佳）
+    function getCpMetrics(item) {
+      const price = getComparablePrice(item, 'price_auto');
+      const dist = typeof item.distance === 'number' ? item.distance : 9999;
+      const effectiveHours = (stayHours && stayHours > 0) ? stayHours : 2;
+      const hasKnownPrice = Number.isFinite(price);
+
+      // 將距離換算成等價「步行時間/距離成本」：每 100 公尺約等同 4 元時間成本；若未公開費率則給予合理基準懲罰值 (約等同 35元/hr)
+      const equivalentPrice = hasKnownPrice ? price : (35 * effectiveHours);
+      const distPenalty = (dist / 100) * 4;
+      const rawCostScore = equivalentPrice + distPenalty + (hasKnownPrice ? 0 : 25);
+
+      // 轉換為易讀的 0~100 CP值評分（距離越近、費用越低越高分）
+      const refBudget = Math.max(60, 45 * effectiveHours);
+      const priceScore = hasKnownPrice
+        ? Math.max(0, Math.min(100, 100 - (price / refBudget) * 65))
+        : 35;
+      const distScore = Math.max(0, Math.min(100, 100 - (dist / Math.max(600, selectedRadius)) * 75));
+      const cpRating = Math.round(priceScore * 0.55 + distScore * 0.45);
+
+      return {
+        rawCostScore,
+        cpRating: Math.max(10, Math.min(99, cpRating)),
+        hasKnownPrice,
+        price,
+        dist
+      };
+    }
+
+    // ==========================================
+    // 5. Road Distance Calculation (OSRM Table API + Fallback)
+    // ==========================================
+    async function attachRoadDistances(target, items) {
+      if (items.length === 0) return { items, usedRoadApi: false };
+
+      items.forEach(item => {
+        item.straightDistance = calcStraightDistance(target.lat, target.lon, item.lat, item.lon);
+        item.distance = item.straightDistance;
+        item.isRoadDistance = false;
+      });
+
+      items.sort((a, b) => a.straightDistance - b.straightDistance);
+      const batch = items.slice(0, 25);
+
+      try {
+        const coords = [`${target.lon},${target.lat}`, ...batch.map(i => `${i.lon},${i.lat}`)].join(';');
+        const url = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=distance,duration`;
+        const res = await fetchWithTimeout(url, {}, 5000);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.code === 'Ok' && Array.isArray(data.distances) && Array.isArray(data.distances[0])) {
+            const distRow = data.distances[0];
+            const durRow = data.durations ? data.durations[0] : [];
+            batch.forEach((item, idx) => {
+              const roadMeters = distRow[idx + 1];
+              const roadSec = durRow[idx + 1];
+              if (typeof roadMeters === 'number' && roadMeters > 0) {
+                item.distance = roadMeters;
+                item.durationMin = roadSec ? Math.max(1, Math.round(roadSec / 60)) : null;
+                item.isRoadDistance = true;
+              }
+            });
+            return { items, usedRoadApi: true };
+          }
+        }
+      } catch (e) {
+        console.warn('OSRM road distance fallback to straight distance:', e);
+      }
+
+      return { items, usedRoadApi: false };
+    }
+
+    // ==========================================
+    // 6. UI Initialization & Event Listeners
+    // ==========================================
+    function initUI() {
+      let isHotspotsExpanded = false;
+      function setHotspotsExpanded(expand) {
+        isHotspotsExpanded = expand;
+        const body = $('hotspotsCollapsibleBody');
+        const arrow = $('toggleHotspotsArrow');
+        const label = $('toggleHotspotsLabel').querySelector('span');
+        const btn = $('toggleHotspotsBtn');
+        body.classList.toggle('hidden', !expand);
+        arrow.style.transform = expand ? 'rotate(180deg)' : 'rotate(0deg)';
+        label.textContent = expand ? '收合選單' : '展開選單';
+        btn.setAttribute('aria-expanded', String(expand));
+      }
+
+      $('toggleHotspotsBtn').addEventListener('click', () => {
+        setHotspotsExpanded(!isHotspotsExpanded);
+      });
+
+      let selectedHotspotCategory = 'all';
+      let selectedHotspotRegion = 'all';
+      let hotspotFilterKeyword = '';
+
+      const REGION_MAP = {
+        city: ['西屯區', '北區', '中區', '東區', '南區', '西區', '北屯區', '南屯區'],
+        mountain: ['豐原區', '大雅區', '潭子區', '后里區', '東勢區', '新社區', '外埔區', '石岡區', '和平區'],
+        tun: ['太平區', '大里區', '霧峰區', '烏日區'],
+        coast: ['沙鹿區', '龍井區', '梧棲區', '清水區', '大甲區', '大肚區']
+      };
+
+      function renderHotspotTags() {
+        const tagsContainer = $('quickTagsContainer');
+        tagsContainer.innerHTML = '';
+        const kw = hotspotFilterKeyword.trim().toLowerCase();
+
+        const list = HOTSPOTS.filter(s => {
+          if (selectedHotspotCategory !== 'all' && s.category !== selectedHotspotCategory) return false;
+          if (selectedHotspotRegion !== 'all' && !REGION_MAP[selectedHotspotRegion]?.includes(s.area)) return false;
+          if (kw && !s.name.toLowerCase().includes(kw) && !(s.area && s.area.includes(kw)) && !(s.note && s.note.includes(kw))) return false;
+          return true;
+        });
+
+        if (list.length === 0) {
+          tagsContainer.innerHTML = '<div class="text-xs text-slate-400 py-1">找不到符合篩選條件的夜市或景點，請調整區域或關鍵字。</div>';
+          return;
+        }
+
+        list.forEach(spot => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isHospital = spot.category === 'hospital';
+          const isMall = spot.category === 'mall';
+          const isNightMarket = spot.category === 'nightmarket';
+          const isStation = spot.category === 'station';
+          btn.className = isHospital
+            ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-800 hover:border-rose-300 border border-rose-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+            : isMall
+              ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-violet-50/80 hover:bg-violet-100 hover:text-violet-800 hover:border-violet-300 border border-violet-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+              : isNightMarket
+                ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50/70 hover:bg-amber-100 hover:text-amber-800 hover:border-amber-300 border border-amber-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+                : isStation
+                  ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-sky-50/80 hover:bg-sky-100 hover:text-sky-800 hover:border-sky-300 border border-sky-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+                  : 'inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 border border-slate-200 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95';
+
+          const icon = isHospital ? '🏥' : isMall ? '🏬' : isNightMarket ? '🏮' : isStation ? '🚆' : '🏞️';
+          const areaBadge = spot.area ? `<span class="text-[10px] text-slate-500">[${escapeHtml(spot.area.replace('區',''))}]</span>` : '';
+          const noteClass = isHospital ? 'text-rose-700/85' : isMall ? 'text-violet-700/80' : isStation ? 'text-sky-700/80' : 'text-amber-700/80';
+          const noteHtml = spot.note ? `<span class="text-[10px] ${noteClass} font-normal">(${escapeHtml(spot.note)})</span>` : '';
+          btn.innerHTML = `<span>${icon}</span>${areaBadge}<span>${escapeHtml(spot.name)}</span>${noteHtml}`;
+
+          btn.addEventListener('click', () => {
+            $('destinationInput').value = spot.name;
+            toggleClearBtn();
+            $('placeCandidates').classList.add('hidden');
+            hideAlert();
+            setHotspotsExpanded(false);
+            selectTargetPlace({ name: spot.name, lat: spot.lat, lon: spot.lon, address: spot.district });
+          });
+          tagsContainer.appendChild(btn);
+        });
+      }
+
+      document.querySelectorAll('#hotspotCategoryTabs button').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#hotspotCategoryTabs button').forEach(t => {
+            t.classList.remove('bg-white', 'text-blue-600', 'shadow-xs');
+            t.classList.add('text-slate-600');
+          });
+          tab.classList.add('bg-white', 'text-blue-600', 'shadow-xs');
+          tab.classList.remove('text-slate-600');
+          selectedHotspotCategory = tab.dataset.cat;
+          renderHotspotTags();
+        });
+      });
+
+      $('hotspotRegionFilter').addEventListener('change', e => {
+        selectedHotspotRegion = e.target.value;
+        renderHotspotTags();
+      });
+
+      $('hotspotQuickFilterInput').addEventListener('input', e => {
+        hotspotFilterKeyword = e.target.value;
+        renderHotspotTags();
+      });
+
+      renderHotspotTags();
+
+      const inputEl = $('destinationInput');
+      const clearBtn = $('clearInputBtn');
+      function toggleClearBtn() {
+        clearBtn.classList.toggle('hidden', !inputEl.value.trim());
+      }
+      inputEl.addEventListener('input', toggleClearBtn);
+      clearBtn.addEventListener('click', () => {
+        inputEl.value = '';
+        toggleClearBtn();
+        $('placeCandidates').classList.add('hidden');
+        inputEl.focus();
+      });
+
+      updateFavBadge();
+
+      // Custom Radius Panel & Controls
+      const customPanel = $('customRadiusPanel');
+      const customInput = $('customRadiusInput');
+      const customUnit = $('customRadiusUnit');
+      const customSlider = $('customRadiusSlider');
+      const currentRadiusBadge = $('currentRadiusBadge');
+
+      function updateRadiusBadge(meters, isCustom = false) {
+        const label = formatRadiusLabel(meters);
+        currentRadiusBadge.textContent = isCustom ? `目前：${label}（自訂）` : `目前：${label}`;
+      }
+
+      function syncCustomControlsFromMeters(meters) {
+        const clamped = Math.min(MAX_CUSTOM_RADIUS, Math.max(MIN_CUSTOM_RADIUS, Math.round(meters)));
+        customSlider.value = clamped;
+        if (customUnit.value === 'km') {
+          customInput.value = parseFloat((clamped / 1000).toFixed(2));
+        } else {
+          customInput.value = clamped;
+        }
+      }
+
+      function getMetersFromCustomInput() {
+        const raw = parseFloat(customInput.value);
+        if (isNaN(raw)) return null;
+        const meters = customUnit.value === 'km' ? Math.round(raw * 1000) : Math.round(raw);
+        return Math.min(MAX_CUSTOM_RADIUS, Math.max(MIN_CUSTOM_RADIUS, meters));
+      }
+
+      function applyCustomRadius(triggerSearch = true) {
+        const meters = getMetersFromCustomInput();
+        if (meters === null) {
+          showAlert('請輸入有效的數字距離（100 公尺 ～ 10 公里）！', 'warning');
+          return;
+        }
+        hideAlert();
+        selectedRadius = meters;
+        syncCustomControlsFromMeters(meters);
+        updateRadiusBadge(meters, true);
+        if (triggerSearch && currentTarget) {
+          searchParkingForTarget(currentTarget);
+        }
+      }
+
+      document.querySelectorAll('#radiusOptions button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#radiusOptions button').forEach(b => {
+            b.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+
+          if (btn.dataset.radius === 'custom') {
+            customPanel.classList.remove('hidden');
+            syncCustomControlsFromMeters(selectedRadius);
+            applyCustomRadius(true);
+            customInput.focus();
+          } else {
+            customPanel.classList.add('hidden');
+            selectedRadius = Number(btn.dataset.radius);
+            updateRadiusBadge(selectedRadius, false);
+            if (currentTarget) searchParkingForTarget(currentTarget);
+          }
+        });
+      });
+
+      customUnit.addEventListener('change', () => {
+        if (customUnit.value === 'km') {
+          customInput.min = '0.1';
+          customInput.max = '10';
+          customInput.step = '0.1';
+        } else {
+          customInput.min = '100';
+          customInput.max = '10000';
+          customInput.step = '100';
+        }
+        syncCustomControlsFromMeters(Number(customSlider.value) || selectedRadius);
+      });
+
+      customSlider.addEventListener('input', () => {
+        const meters = Number(customSlider.value);
+        if (customUnit.value === 'km') {
+          customInput.value = parseFloat((meters / 1000).toFixed(2));
+        } else {
+          customInput.value = meters;
+        }
+        updateRadiusBadge(meters, true);
+      });
+
+      customSlider.addEventListener('change', () => {
+        applyCustomRadius(true);
+      });
+
+      $('applyCustomRadiusBtn').addEventListener('click', () => applyCustomRadius(true));
+      customInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyCustomRadius(true);
+        }
+      });
+
+      // Quick Filter Chips & Stay Hours Estimator
+      $('filterFavOnlyBtn').addEventListener('click', () => {
+        filterFavOnly = !filterFavOnly;
+        $('filterFavOnlyBtn').classList.toggle('bg-amber-100', filterFavOnly);
+        $('filterFavOnlyBtn').classList.toggle('border-amber-400', filterFavOnly);
+        $('filterFavOnlyBtn').classList.toggle('text-amber-900', filterFavOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterFreeOnlyBtn').addEventListener('click', () => {
+        filterFreeDiscountOnly = !filterFreeDiscountOnly;
+        $('filterFreeOnlyBtn').classList.toggle('bg-emerald-100', filterFreeDiscountOnly);
+        $('filterFreeOnlyBtn').classList.toggle('border-emerald-400', filterFreeDiscountOnly);
+        $('filterFreeOnlyBtn').classList.toggle('text-emerald-900', filterFreeDiscountOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterStreetCarBtn').addEventListener('click', () => {
+        filterStreetCarOnly = !filterStreetCarOnly;
+        $('filterStreetCarBtn').classList.toggle('bg-sky-100', filterStreetCarOnly);
+        $('filterStreetCarBtn').classList.toggle('border-sky-400', filterStreetCarOnly);
+        $('filterStreetCarBtn').classList.toggle('text-sky-900', filterStreetCarOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterStreetMotoBtn').addEventListener('click', () => {
+        filterStreetMotoOnly = !filterStreetMotoOnly;
+        $('filterStreetMotoBtn').classList.toggle('bg-teal-100', filterStreetMotoOnly);
+        $('filterStreetMotoBtn').classList.toggle('border-teal-400', filterStreetMotoOnly);
+        $('filterStreetMotoBtn').classList.toggle('text-teal-900', filterStreetMotoOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      function syncProximityUI() {
+        const nearBtn = $('filterNearDistBtn');
+        const farBtn = $('filterFarDistBtn');
+        const badge = $('proximityStatusBadge');
+
+        nearBtn.className = distanceProximity === 'near'
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold border border-blue-400 bg-blue-100 text-blue-900 transition-colors'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-blue-50 hover:border-blue-300 transition-colors';
+
+        farBtn.className = distanceProximity === 'far'
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold border border-indigo-400 bg-indigo-100 text-indigo-900 transition-colors'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-indigo-50 hover:border-indigo-300 transition-colors';
+
+        if (badge) {
+          if (distanceProximity === 'near') {
+            badge.textContent = '⚡ 趕時間：優先近點（≤500m）';
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-200 bg-blue-100 text-blue-800';
+          } else if (distanceProximity === 'far') {
+            badge.textContent = '🔭 距離較遠（>500m）';
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-indigo-200 bg-indigo-100 text-indigo-800';
+          } else {
+            badge.className = 'hidden text-[10px] font-bold px-2 py-0.5 rounded-full border';
+          }
+        }
+      }
+
+      $('filterNearDistBtn').addEventListener('click', () => {
+        distanceProximity = (distanceProximity === 'near') ? 'all' : 'near';
+        if (distanceProximity === 'near') {
+          // 趕時間選「距離近」時，自動將排序切回「距離由近到遠」，並若範圍小於 500m 則確保至少 500m
+          selectedSort = 'distance';
+          document.querySelectorAll('#sortOptions button').forEach(b => {
+            const active = b.dataset.sort === 'distance';
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('text-blue-600', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-slate-600', !active);
+          });
+          if (selectedRadius < NEAR_THRESHOLD_METERS) {
+            selectedRadius = NEAR_THRESHOLD_METERS;
+            updateRadiusBadge(selectedRadius, false);
+          }
+        }
+        syncProximityUI();
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterFarDistBtn').addEventListener('click', () => {
+        distanceProximity = (distanceProximity === 'far') ? 'all' : 'far';
+        if (distanceProximity === 'far') {
+          // 選「距離遠」時，若搜尋範圍只有 500m，自動擴大至 3 公里方便查看外圍／較遠場站
+          if (selectedRadius <= NEAR_THRESHOLD_METERS) {
+            selectedRadius = 3000;
+            updateRadiusBadge(selectedRadius, false);
+            document.querySelectorAll('#radiusOptions button').forEach(b => {
+              const active = b.dataset.radius === '3000';
+              b.classList.toggle('bg-white', active);
+              b.classList.toggle('text-blue-600', active);
+              b.classList.toggle('shadow-sm', active);
+              b.classList.toggle('text-slate-600', !active);
+            });
+          }
+        }
+        syncProximityUI();
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('stayHoursSelect').addEventListener('change', e => {
+        stayHours = Number(e.target.value) || 0;
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      document.querySelectorAll('#vehicleOptions button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#vehicleOptions button').forEach(b => {
+            b.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          selectedVehicle = btn.dataset.vehicle;
+          if (currentTarget) searchParkingForTarget(currentTarget);
+        });
+      });
+
+      document.querySelectorAll('#sortOptions button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sortOptions button').forEach(b => {
+            b.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          selectedSort = btn.dataset.sort;
+          if (currentTarget) searchParkingForTarget(currentTarget);
+        });
+      });
+
+      $('searchBtn').addEventListener('click', performPlaceSearch);
+      inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') performPlaceSearch(); });
+
+
+      // Main Mode Tabs (Search vs My Favorites)
+      $('tabSearchModeBtn').addEventListener('click', () => switchMainMode('search'));
+      $('tabFavoritesModeBtn').addEventListener('click', () => switchMainMode('favorites'));
+
+      // Populate Quick Hotspot Selector in My Favorites
+      const quickFavSelect = $('quickFavHotspotSelect');
+      if (quickFavSelect) {
+        const catLabels = { hospital: '🏥 醫院', mall: '🏬 百貨', nightmarket: '🏮 夜市', station: '🚆 車站', attraction: '🏞️ 景點' };
+        HOTSPOTS.forEach((spot, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = `${catLabels[spot.category] || '📍'} [${spot.area.replace('區','')}] ${spot.name}`;
+          quickFavSelect.appendChild(opt);
+        });
+      }
+
+      // Add Favorite Place Input & Buttons
+      const favPlaceInput = $('favPlaceInput');
+      const clearFavPlaceInputBtn = $('clearFavPlaceInputBtn');
+      if (favPlaceInput && clearFavPlaceInputBtn) {
+        favPlaceInput.addEventListener('input', () => {
+          clearFavPlaceInputBtn.classList.toggle('hidden', !favPlaceInput.value.trim());
+        });
+        favPlaceInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleAddFavoritePlaceByInput();
+          }
+        });
+        clearFavPlaceInputBtn.addEventListener('click', () => {
+          favPlaceInput.value = '';
+          clearFavPlaceInputBtn.classList.add('hidden');
+          $('favPlaceCandidates').classList.add('hidden');
+          hideFavPlaceMsg();
+          favPlaceInput.focus();
+        });
+      }
+
+      $('addFavPlaceBtn').addEventListener('click', handleAddFavoritePlaceByInput);
+
+      $('addPresetFavPlaceBtn').addEventListener('click', () => {
+        const sel = $('quickFavHotspotSelect');
+        if (!sel || sel.value === '') {
+          showFavPlaceMsg('請先從下拉選單選擇一個熱門地點！', 'warning');
+          return;
+        }
+        const spot = HOTSPOTS[Number(sel.value)];
+        if (!spot) return;
+        const added = addFavoritePlace({
+          name: spot.name,
+          address: spot.district,
+          lat: spot.lat,
+          lon: spot.lon
+        });
+        if (added) {
+          sel.value = '';
+          showFavPlaceMsg(`✅ 已將「<strong>${escapeHtml(spot.name)}</strong>」加入我的最愛地點！`, 'success');
+        } else {
+          showFavPlaceMsg(`ℹ️ 「<strong>${escapeHtml(spot.name)}</strong>」已經在我的最愛地點中囉！`, 'warning');
+        }
+      });
+
+      // Bookmark current searched place button
+      $('bookmarkCurrentPlaceBtn').addEventListener('click', () => {
+        if (!currentTarget) return;
+        if (isPlaceFavorited(currentTarget)) {
+          removeFavoritePlace(currentTarget.name);
+        } else {
+          addFavoritePlace(currentTarget);
+        }
+      });
+
+      // Favorites Tab Filters & Controls
+      document.querySelectorAll('.fav-filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          favTypeFilter = chip.dataset.favFilter;
+          document.querySelectorAll('.fav-filter-chip').forEach(c => {
+            const active = c.dataset.favFilter === favTypeFilter;
+            c.className = active
+              ? 'fav-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-blue-600 border border-blue-200 shadow-2xs transition-all'
+              : 'fav-filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200/70 border border-slate-200 transition-all';
+          });
+          renderFavoritesTab();
+        });
+      });
+
+      $('favStayHoursSelect').addEventListener('change', e => {
+        stayHours = Number(e.target.value) || 0;
+        const mainSelect = $('stayHoursSelect');
+        if (mainSelect) mainSelect.value = String(stayHours);
+        renderFavoritesTab();
+      });
+
+      $('clearAllFavBtn').addEventListener('click', () => {
+        if (getFavorites().length === 0) return;
+        try {
+          localStorage.setItem(FAV_KEY, '[]');
+        } catch (e) {}
+        updateFavBadge();
+        if (currentTarget && activeMainMode === 'search') {
+          searchParkingForTarget(currentTarget);
+        }
+      });
+
+      $('guideBtn').addEventListener('click', () => $('guideModal').classList.remove('hidden'));
+      $('closeGuideBtn').addEventListener('click', () => $('guideModal').classList.add('hidden'));
+      $('confirmGuideBtn').addEventListener('click', () => $('guideModal').classList.add('hidden'));
+      $('guideModal').addEventListener('click', e => {
+        if (e.target === $('guideModal')) $('guideModal').classList.add('hidden');
+      });
+    }
+
+    // ==========================================
+    // 7. Location Search
+    // ==========================================
+    async function performPlaceSearch() {
+      if (isSearching) return;
+      const query = $('destinationInput').value.trim();
+      if (!query) {
+        showAlert('請先輸入地點名稱或完整地址（例如：逢甲夜市、台中市西屯區文華路）！', 'warning');
+        return;
+      }
+
+      const matchedHotspot = HOTSPOTS.find(h => h.name === query || h.name.includes(query) || query.includes(h.name));
+      if (matchedHotspot) {
+        $('placeCandidates').classList.add('hidden');
+        hideAlert();
+        selectTargetPlace({ name: matchedHotspot.name, lat: matchedHotspot.lat, lon: matchedHotspot.lon, address: matchedHotspot.district });
+        return;
+      }
+
+      isSearching = true;
+      $('searchBtn').disabled = true;
+      $('searchBtn').textContent = '搜尋中…';
+      $('placeCandidates').classList.add('hidden');
+      $('resultsSection').classList.add('hidden');
+      showAlert('正在定位地點座標，請稍候…', 'info');
+
+      try {
+        const queryTerm = /台中|臺中/i.test(query) ? query : `${query} 台中市`;
+        let candidates = [];
+
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&q=${encodeURIComponent(queryTerm)}`;
+        const res = await fetchWithTimeout(url, { headers: { 'Accept-Language': 'zh-TW' } }, API_TIMEOUT_MS);
+
+        if (res.ok) {
+          const data = await res.json();
+          candidates = data.map(item => ({
+            name: item.name || item.display_name.split(',')[0],
+            address: item.display_name,
+            lat: parseFloat(item.lat),
+            lon: parseFloat(item.lon)
+          }));
+        }
+
+        candidates = candidates.filter(c => !isNaN(c.lat) && !isNaN(c.lon) && c.lat >= 23.85 && c.lat <= 24.60 && c.lon >= 120.25 && c.lon <= 121.15);
+
+        if (candidates.length === 0) {
+          showAlert('找不到此地點，請重新輸入（或點選上方台中熱門景點快速查詢）。', 'error');
+          return;
+        }
+
+        hideAlert();
+        if (candidates.length === 1) {
+          selectTargetPlace(candidates[0]);
+        } else {
+          renderCandidates(candidates);
+        }
+
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          showAlert('地點搜尋回應逾時，請檢查網路連線或點選上方熱門景點重新搜尋。', 'error');
+        } else {
+          showAlert('找不到此地點，請重新輸入（或點選上方熱門景點進行測試）。', 'error');
+        }
+      } finally {
+        isSearching = false;
+        $('searchBtn').disabled = false;
+        $('searchBtn').textContent = '搜尋地點';
+      }
+    }
+
+    function renderCandidates(list) {
+      const box = $('placeCandidates');
+      box.innerHTML = '<div class="text-xs font-bold text-slate-600 mb-2">找到多個相符地點，請點擊選擇目的地：</div>';
+      list.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-2.5 bg-white border border-slate-200 rounded-lg hover:border-blue-500 hover:bg-blue-50/50 cursor-pointer transition-all';
+        div.innerHTML = `
+          <div class="font-bold text-sm text-slate-800">📍 ${escapeHtml(item.name)}</div>
+          <div class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(item.address)}</div>
+        `;
+        div.addEventListener('click', () => {
+          box.classList.add('hidden');
+          selectTargetPlace(item);
+        });
+        box.appendChild(div);
+      });
+      box.classList.remove('hidden');
+    }
+
+    function selectTargetPlace(place) {
+      currentTarget = place;
+      updateCurrentPlaceBookmarkBtn();
+      searchParkingForTarget(place);
+    }
+
+    // ==========================================
+    // 8. Core Parking Search, Fallback Cache & Rendering
+    // ==========================================
+    async function searchParkingForTarget(target) {
+      const section = $('resultsSection');
+      const container = $('parkingList');
+      const cacheId = `${target.name}_${target.lat.toFixed(4)}_${target.lon.toFixed(4)}_${selectedRadius}`;
+
+      section.classList.remove('hidden');
+      container.innerHTML = '';
+
+      const radiusLabel = formatRadiusLabel(selectedRadius);
+      $('resultTitle').textContent = `📍 ${target.name} 周邊停車場`;
+      const sortTextMap = {
+        distance: '距離由近到遠',
+        distance_desc: '距離由遠到近',
+        cp_value: '綜合 CP 值最高（兼顧價格與距離）',
+        price_auto: `金額由低到高（${stayHours > 0 ? `停 ${stayHours}hr 試算` : '單位費率'}）`,
+        weekday_price: `平日金額由低到高（${stayHours > 0 ? `停 ${stayHours}hr` : '單位費率'}）`,
+        holiday_price: `假日金額由低到高（${stayHours > 0 ? `停 ${stayHours}hr` : '單位費率'}）`
+      };
+      const proxText = distanceProximity === 'near'
+        ? ' ｜ 距離篩選：⚡ 距離近（≤500m 趕時間）'
+        : (distanceProximity === 'far' ? ' ｜ 距離篩選：🔭 距離遠（>500m）' : '');
+      $('resultSubtitle').textContent = `搜尋範圍：${radiusLabel} ｜ 排序：${sortTextMap[selectedSort] || '距離由近到遠'}${proxText}`;
+      $('resultCount').textContent = '讀取中…';
+      $('distanceMethodTag').textContent = '📏 路徑距離計算中…';
+
+      showAlert('正在檢索周邊停車場並比對資料來源，請稍候…', 'info');
+
+      let osmResults = [];
+      let liveFetchSuccess = false;
+      let fetchErrorReason = null;
+
+      try {
+        const query = `
+          [out:json][timeout:7];
+          (
+            node(around:${selectedRadius},${target.lat},${target.lon})[amenity=parking];
+            way(around:${selectedRadius},${target.lat},${target.lon})[amenity=parking];
+            node(around:${selectedRadius},${target.lat},${target.lon})[parking=street_side];
+          );
+          out center tags;
+        `;
+        const res = await fetchWithTimeout('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ data: query })
+        }, API_TIMEOUT_MS);
+
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.elements)) {
+            liveFetchSuccess = true;
+            const todayStr = new Date().toISOString().slice(0, 10);
+            osmResults = json.elements.map(el => {
+              const t = el.tags || {};
+              const lat = el.lat ?? el.center?.lat;
+              const lon = el.lon ?? el.center?.lon;
+              if (!lat || !lon) return null;
+
+              const streetName = [t['addr:district'], t['addr:street'], t['addr:housenumber']].filter(Boolean).join('');
+              const name = t.name || t['name:zh'] || t['name:en'] || (streetName ? `${streetName}周邊停車區` : `${target.name}周邊停車區`);
+              const { hourlyFee, onceFee, dailyMaxFee, feeNote } = parseOsmFees(t);
+
+              const vType = parseOsmVehicle(t);
+              const baseFeeStr = hourlyFee !== null
+                ? `${hourlyFee} 元／小時${dailyMaxFee !== null ? `（上限 ${dailyMaxFee} 元）` : ''}`
+                : (onceFee !== null ? `${onceFee} 元／次` : (feeNote || null));
+              const numVal = hourlyFee ?? onceFee ?? dailyMaxFee ?? (feeNote && feeNote.includes('免費') ? 0 : null);
+              const singleFeeObj = baseFeeStr ? { weekday: baseFeeStr, holiday: baseFeeStr, weekdayNum: numVal, holidayNum: numVal } : null;
+
+              const isStreetMoto = (vType === 'motorcycle') || (t.parking === 'street_side' && (t.motorcycle === 'yes' || t.scooter === 'yes'));
+              const isStreetCar = !isStreetMoto && (t.parking === 'street_side' && (vType === 'car' || vType === 'both' || vType === 'unknown'));
+              const formattedName = isStreetMoto && !name.includes('機車')
+                ? `${name}（路邊機車格）`
+                : (isStreetCar && !name.includes('汽車格') && !name.includes('路邊') ? `${name}（路邊汽車格）` : name);
+              return {
+                name: formattedName,
+                lat,
+                lon,
+                address: streetName || '地址待確認',
+                vehicleType: vType,
+                isStreetCar,
+                isStreetMoto,
+                hourlyFee,
+                onceFee,
+                dailyMaxFee,
+                carFee: (vType === 'car' || vType === 'both' || vType === 'unknown') ? singleFeeObj : null,
+                motoFee: (vType === 'motorcycle' || vType === 'both') ? singleFeeObj : null,
+                feeNote,
+                capacity: t.capacity ? `${t.capacity} 格` : '未提供',
+                source: 'OpenStreetMap 公開圖資',
+                confirmedDate: todayStr
+              };
+            }).filter(Boolean);
+          }
+        } else {
+          fetchErrorReason = '伺服器回應異常';
+        }
+      } catch (e) {
+        fetchErrorReason = e.name === 'AbortError' ? '搜尋連線逾時' : '網路或圖資來源中斷';
+        console.warn('Overpass fetch failed:', fetchErrorReason, e);
+      }
+
+      const localMatches = OFFICIAL_PARKINGS.filter(fp => {
+        const d = calcStraightDistance(target.lat, target.lon, fp.lat, fp.lon);
+        return d <= selectedRadius + 200;
+      });
+
+      let rawMerged = [];
+      let usedTimestamp = Date.now();
+      let isFromCache = false;
+      let isExpiredCache = false;
+
+      if (liveFetchSuccess || localMatches.length > 0) {
+        rawMerged = reconcileAndDeduplicate(localMatches, osmResults);
+        saveCache(cacheId, rawMerged);
+      } else {
+        const cached = loadCache(cacheId);
+        if (cached && Array.isArray(cached.data) && cached.data.length > 0) {
+          rawMerged = cached.data;
+          usedTimestamp = cached.savedAt;
+          isFromCache = true;
+          isExpiredCache = (Date.now() - cached.savedAt) > CACHE_EXPIRE_MS;
+        } else {
+          $('resultCount').textContent = '0 筆資料';
+          $('distanceMethodTag').textContent = '⚠️ 無法取得資料';
+          showAlert('目前無法取得停車資訊（資料來源連線中斷且無歷史快取資料），請稍後再試。', 'error');
+          renderEmptyState(target, container);
+          return;
+        }
+      }
+
+      const { items: withDistances, usedRoadApi } = await attachRoadDistances(target, rawMerged);
+      $('distanceMethodTag').textContent = usedRoadApi
+        ? '🛣️ 已採用道路路徑距離 (OSRM)'
+        : '📐 採用直線距離估算（道路服務未回應）';
+
+      const maxAllowed = usedRoadApi ? selectedRadius * 1.25 : selectedRadius;
+      const favSet = new Set(getFavorites());
+      const filtered = withDistances.filter(item => {
+        if (item.distance > maxAllowed) return false;
+        if (distanceProximity === 'near' && item.distance > NEAR_THRESHOLD_METERS) return false;
+        if (distanceProximity === 'far' && item.distance <= NEAR_THRESHOLD_METERS) return false;
+        if (filterFavOnly && !favSet.has(item.name)) return false;
+        if (filterFreeDiscountOnly) {
+          const textBlob = JSON.stringify([item.carFee, item.motoFee, item.feeNote]);
+          const hasFreeOrDiscount = /免費|免收費|折抵/.test(textBlob);
+          if (!hasFreeOrDiscount) return false;
+        }
+        if (filterStreetCarOnly) {
+          const isCarBay = Boolean(item.isStreetCar) || ((item.vehicleType === 'car' || item.vehicleType === 'both') && /路邊|汽車格|停車格/.test(item.name + (item.address || '')));
+          if (!isCarBay) return false;
+        }
+        if (filterStreetMotoOnly) {
+          const isMotoBay = Boolean(item.isStreetMoto) || (item.vehicleType === 'motorcycle' && /路邊|機車格|停車格/.test(item.name + (item.address || '')));
+          if (!isMotoBay) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        const aComplete = isRecordComplete(a);
+        const bComplete = isRecordComplete(b);
+        if (aComplete !== bComplete) {
+          return aComplete ? -1 : 1;
+        }
+
+        if (selectedSort === 'cp_value') {
+          const ca = getCpMetrics(a);
+          const cb = getCpMetrics(b);
+          if (Math.abs(ca.rawCostScore - cb.rawCostScore) > 0.1) {
+            return ca.rawCostScore - cb.rawCostScore;
+          }
+          return a.distance - b.distance;
+        } else if (selectedSort === 'price_auto' || selectedSort === 'weekday_price' || selectedSort === 'holiday_price') {
+          const pa = getComparablePrice(a, selectedSort);
+          const pb = getComparablePrice(b, selectedSort);
+          if (pa !== pb) return pa - pb;
+          return a.distance - b.distance;
+        } else if (selectedSort === 'distance_desc') {
+          return b.distance - a.distance;
+        } else {
+          return a.distance - b.distance;
+        }
+      });
+
+      const formattedTime = formatTimestamp(usedTimestamp);
+      $('lastUpdateBadge').textContent = `⏱️ 更新：${formattedTime}`;
+      $('resultTimestamp').textContent = `最後更新：${formattedTime}`;
+
+      if (!liveFetchSuccess && isFromCache) {
+        const expireMsg = isExpiredCache ? '<strong>【資料可能已過期】</strong> ' : '';
+        showAlert(`${expireMsg}即時圖資連線異常（${fetchErrorReason}），已自動載入上一次成功取得的資料（時間：${formattedTime}），請再次確認現場狀況。`, 'warning');
+      } else if (!liveFetchSuccess && localMatches.length > 0) {
+        showAlert(`即時外部圖資連線逾時，目前已顯示「政府公開資料與官方公告」之在地完整資料庫。`, 'warning');
+      } else {
+        hideAlert();
+      }
+
+      $('resultCount').textContent = `共 ${filtered.length} 筆資料`;
+
+      if (filtered.length === 0) {
+        renderEmptyState(target, container);
+        return;
+      }
+
+      renderParkingCards(filtered, container, isExpiredCache);
+    }
+
+    function renderEmptyState(target, container) {
+      const googleMapsSearch = `https://www.google.com/maps/search/停車場/@${target.lat},${target.lon},15z`;
+      const radiusText = formatRadiusLabel(selectedRadius);
+      container.innerHTML = `
+        <div class="text-center py-8 px-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+          <div class="text-2xl">🅿️</div>
+          <p class="text-sm font-bold text-slate-800">沒有搜尋結果</p>
+          <p class="text-xs text-slate-500">在「${escapeHtml(target.name)}」周邊 ${radiusText} 範圍內未找到符合條件的停車場，建議使用「✏️ 自訂」調大搜尋距離或取消上方篩選條件。</p>
+          <div class="pt-1">
+            <a href="${googleMapsSearch}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-blue-600 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-blue-500/20 hover:bg-blue-700 transition-colors">
+              🗺️ 前往 Google 地圖查看周邊停車場
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderParkingCards(list, container, isExpiredCache) {
+      list.forEach((item, index) => {
+        const card = document.createElement('article');
+        const complete = isRecordComplete(item);
+
+        const isPreferredVehicle =
+          selectedVehicle !== 'all' &&
+          (item.vehicleType === selectedVehicle || item.vehicleType === 'both');
+
+        card.className = `rounded-xl p-4 border transition-all space-y-3 ${
+          isPreferredVehicle
+            ? 'bg-blue-50/30 border-blue-300 shadow-sm'
+            : 'bg-white border-slate-200 shadow-sm hover:shadow-md'
+        }`;
+
+        let vehicleBadge = '';
+        if (item.vehicleType === 'both') {
+          const streetTag = (item.isStreetCar || item.isStreetMoto) ? '・路邊格' : '';
+          vehicleBadge = `<span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded-md font-bold">🚗 汽車 ＋ 🛵 機車${streetTag}</span>`;
+        } else if (item.vehicleType === 'car') {
+          const streetTag = item.isStreetCar ? '・路邊格' : '';
+          vehicleBadge = `<span class="bg-sky-50 text-sky-700 border border-sky-200 px-2 py-0.5 rounded-md font-bold">🚗 僅限汽車${streetTag}</span>`;
+        } else if (item.vehicleType === 'motorcycle') {
+          const streetTag = item.isStreetMoto ? '・路邊格' : '';
+          vehicleBadge = `<span class="bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-md font-bold">🛵 僅限機車${streetTag}</span>`;
+        } else {
+          vehicleBadge = `<span class="bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-md font-medium">❓ 車種資訊未提供</span>`;
+        }
+
+        const hasCarFee = Boolean(item.carFee && (item.carFee.weekday || item.carFee.holiday));
+        const hasMotoFee = Boolean(item.motoFee && (item.motoFee.weekday || item.motoFee.holiday));
+        let feeSectionHtml = '';
+
+        if (!hasCarFee && !hasMotoFee && !item.feeNote) {
+          feeSectionHtml = `
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-3 py-2 text-xs text-amber-800 font-bold flex items-center gap-1.5">
+              <span>⚠️ 費率待確認</span>
+              <span class="font-normal text-[11px] text-amber-700">（無公開汽車／機車收費資料，請依現場公告為準）</span>
+            </div>
+          `;
+        } else {
+          const buildVehicleFeeBlock = (titleText, badgeClass, borderClass, feeObj, notSupportedText) => {
+            if (!feeObj) {
+              return `
+                <div class="bg-white/80 rounded-lg p-2.5 border ${borderClass}">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold ${badgeClass}">${titleText}</span>
+                    <span class="text-[10px] font-semibold text-slate-400">${notSupportedText}</span>
+                  </div>
+                </div>
+              `;
+            }
+            const wkText = feeObj.weekday || '未提供';
+            const holText = feeObj.holiday || '依現場公告為準';
+            const est = estimateStayCost(feeObj, stayHours);
+            return `
+              <div class="bg-white rounded-lg p-2.5 border ${borderClass} space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold ${badgeClass}">${titleText}</span>
+                  ${est && (est.wkEst || est.holEst) ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-violet-50 text-violet-700 border border-violet-200">🧮 停 ${stayHours}hr 預估：平日 ${escapeHtml(est.wkEst || '待確認')} / 假日 ${escapeHtml(est.holEst || '待確認')}</span>` : ''}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                  <div class="bg-blue-50/50 border border-blue-100 rounded-md px-2.5 py-1.5">
+                    <div class="text-[10px] font-bold text-blue-700">📅 平日收費</div>
+                    <div class="font-bold text-slate-800 mt-0.5">${escapeHtml(wkText)}</div>
+                  </div>
+                  <div class="bg-rose-50/50 border border-rose-100 rounded-md px-2.5 py-1.5">
+                    <div class="text-[10px] font-bold text-rose-600">🎉 假日收費</div>
+                    <div class="font-bold text-rose-700 mt-0.5">${escapeHtml(holText)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          };
+
+          const carNotSupported = item.vehicleType === 'motorcycle' ? '僅限機車停放' : '未提供汽車費率';
+          const motoNotSupported = item.vehicleType === 'car' ? '僅限汽車停放' : '未提供機車費率';
+
+          feeSectionHtml = `
+            <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 space-y-2">
+              ${buildVehicleFeeBlock('🚗 汽車收費方式', 'text-sky-800', 'border-sky-200/90', item.carFee, carNotSupported)}
+              ${buildVehicleFeeBlock('🛵 機車收費方式', 'text-teal-800', 'border-teal-200/90', item.motoFee, motoNotSupported)}
+            </div>
+          `;
+        }
+
+        const hasValidAddr = item.address && item.address !== '地址待確認';
+        const hasCoords = typeof item.lat === 'number' && typeof item.lon === 'number' && !isNaN(item.lat) && !isNaN(item.lon);
+        // 整理地址（保留門牌，去除「路邊」與多餘括號補充說明，避免 Google Maps 無法解析）
+        const cleanRoadAddr = hasValidAddr
+          ? item.address.split('、')[0].replace(/（.*?）/g, '').replace(/(?:旁)?路邊$/, '').replace(/[前後旁]$/, '').trim()
+          : '';
+        const isStreetBay = Boolean(item.isStreetCar || item.isStreetMoto);
+        // 1. Google 導航：路邊汽車格/機車格優先以「門牌/路段 + 台中市」精準定位到路邊路段；一般停車場優先以「名稱 + 完整地址」
+        const navDestination = isStreetBay
+          ? (cleanRoadAddr ? `${cleanRoadAddr} 台中市` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`))
+          : (hasValidAddr ? `${item.name} ${cleanRoadAddr}` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`));
+        // 2. 座標定位（地圖檢視）：路邊格直接標記該路段門牌位置，一般場站帶入「名稱 + 地址」精準對齊地標
+        const mapSearchQuery = isStreetBay
+          ? (cleanRoadAddr ? `${cleanRoadAddr} 台中市` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`))
+          : (hasValidAddr ? `${item.name} ${cleanRoadAddr}` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`));
+        const travelMode = (selectedVehicle === 'motorcycle' || item.vehicleType === 'motorcycle' || item.isStreetMoto)
+          ? 'two-wheeler'
+          : 'driving';
+        const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(navDestination)}&travelmode=${travelMode}`;
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapSearchQuery)}`;
+        const wazeUrl = hasCoords
+          ? `https://waze.com/ul?ll=${encodeURIComponent(`${item.lat},${item.lon}`)}&navigate=yes`
+          : `https://waze.com/ul?q=${encodeURIComponent(mapSearchQuery)}&navigate=yes`;
+        const distTypeLabel = item.isRoadDistance ? '道路距離' : '直線估算';
+        const durationLabel = item.durationMin ? `（約 ${item.durationMin} 分鐘車程）` : '';
+        const cpInfo = getCpMetrics(item);
+        const isTopCp = selectedSort === 'cp_value' && index === 0 && complete;
+        const isTopCheap = (selectedSort === 'price_auto' || selectedSort === 'weekday_price' || selectedSort === 'holiday_price') && index === 0 && cpInfo.hasKnownPrice;
+        const cpBadgeHtml = selectedSort === 'cp_value'
+          ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${isTopCp ? 'bg-amber-500 text-white shadow-2xs' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${isTopCp ? '🏆 綜合 CP 值冠軍' : `💎 CP 指數 ${cpInfo.cpRating} 分`}</span>`
+          : (isTopCheap ? '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-600 text-white shadow-2xs">💰 目前最省錢</span>' : '');
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-white">#${index + 1}</span>
+                <h4 class="font-bold text-slate-900 text-base leading-snug">${escapeHtml(item.name)}</h4>
+                ${cpBadgeHtml}
+                ${isPreferredVehicle ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">符合偏好車種</span>' : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold text-blue-600">
+                <span>🛣️ ${distTypeLabel}：${formatDist(item.distance)} <span class="font-medium text-slate-500">${durationLabel}</span></span>
+                ${item.distance <= NEAR_THRESHOLD_METERS
+                  ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">⚡ 近點趕時間</span>'
+                  : '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">🔭 較遠外圍</span>'}
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <button type="button" data-fav-name="${escapeHtml(item.name)}" class="fav-toggle-btn text-xs font-bold px-2 py-0.5 rounded-full border transition-colors ${getFavorites().includes(item.name) ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-amber-50'}">
+                ${getFavorites().includes(item.name) ? '⭐ 已收藏' : '☆ 收藏'}
+              </button>
+              ${!complete ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">資料待確認</span>' : ''}
+              ${item.conflictFlag ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-200">同名場站待確認</span>' : ''}
+              ${isExpiredCache ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-200">資料可能已過期</span>' : ''}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            ${vehicleBadge}
+            <span class="bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded-md font-medium">🅿️ 總車位：${escapeHtml(item.capacity)}</span>
+          </div>
+
+          ${feeSectionHtml}
+
+          <div class="text-xs text-slate-600 space-y-1 pt-0.5">
+            <div class="flex items-start gap-1">
+              <span class="shrink-0">🏠</span>
+              <span>地址：${escapeHtml(item.address)}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-400">
+              <span>📚 來源：${escapeHtml(item.source)}</span>
+              <span>🗓️ 確認日期：${escapeHtml(item.confirmedDate)}</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+            <a href="${navUrl}" target="_blank" rel="noopener" class="flex-1 min-w-[120px] bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-2.5 rounded-lg text-center transition-colors shadow-sm shadow-blue-500/20 flex items-center justify-center gap-1">
+              🚀 Google 導航
+            </a>
+            <a href="${mapUrl}" target="_blank" rel="noopener" class="flex-1 min-w-[100px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-lg text-center transition-colors border border-slate-200 flex items-center justify-center gap-1">
+              🗺️ 座標定位
+            </a>
+            <a href="${wazeUrl}" target="_blank" rel="noopener" class="px-3 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs py-2.5 rounded-lg text-center transition-colors border border-sky-200 flex items-center justify-center gap-1" title="用 Waze 導航">
+              🧭 Waze
+            </a>
+          </div>
+        `;
+        const favBtn = card.querySelector('.fav-toggle-btn');
+        if (favBtn) {
+          favBtn.addEventListener('click', () => {
+            const nowFav = toggleFavorite(item.name);
+            favBtn.textContent = nowFav ? '⭐ 已收藏' : '☆ 收藏';
+            favBtn.className = `fav-toggle-btn text-xs font-bold px-2 py-0.5 rounded-full border transition-colors ${nowFav ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-amber-50'}`;
+            if (filterFavOnly && !nowFav && currentTarget) {
+              searchParkingForTarget(currentTarget);
+            }
+          });
+        }
+        container.appendChild(card);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initUI);
+  </script>
+</body>
+</html>
