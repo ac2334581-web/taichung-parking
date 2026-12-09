@@ -25,7 +25,7 @@
         </div>
         <div>
           <h1 class="text-lg font-bold text-slate-900 leading-tight">台中停車好找</h1>
-          <p class="text-xs text-slate-500">比較周邊停車場距離、車種與費率</p>
+          <p class="text-xs text-slate-500">比較周邊停車場距離、車種、充電樁、無障礙與支付方式</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -51,7 +51,7 @@
         <button id="closeGuideBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">✕</button>
       </div>
       <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
-        <p><strong class="text-slate-800">服務範圍：</strong>涵蓋台中市各行政區、大型醫院、百貨、熱門夜市、火車站與景點周邊停車場及<strong>路邊汽車／機車停車格</strong>，支援 <strong>📍 GPS 一鍵目前位置定位</strong>、快捷與 <strong>100 公尺 ～ 10 公里自訂距離</strong>、收藏、停車費試算與 <strong>Google 導航直接帶入路線</strong>。</p>
+        <p><strong class="text-slate-800">服務範圍：</strong>涵蓋台中市各行政區、全台中高中職與大專院校學區、大型醫院、百貨、熱門夜市、火車站與景點周邊停車場及<strong>路邊汽車／機車停車格</strong>，支援 <strong>📍 GPS 一鍵目前位置定位</strong>、快捷與 <strong>100 公尺 ～ 10 公里自訂距離</strong>、收藏、停車費試算與 <strong>Google 導航直接帶入路線</strong>。</p>
         <p><strong class="text-slate-800">資訊呈現：</strong>保留所有周邊停車場並清楚標註支援車種（汽車／機車／車種資訊未提供），不隨意隱藏場站。</p>
         <p><strong class="text-slate-800">離線快取機制：</strong>每次搜尋自動記錄快取與時間；若遇網路或圖資服務中斷，將自動切換至上一次成功取得的資料。</p>
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 space-y-1">
@@ -333,8 +333,8 @@
         <!-- Collapsible Header Bar -->
         <button type="button" id="toggleHotspotsBtn" aria-expanded="false" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-100/80 transition-colors">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-xs font-bold text-slate-700 truncate">🔥 全台中醫院、百貨、夜市、火車站與景點一鍵搜尋</span>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">115 處</span>
+            <span class="text-xs font-bold text-slate-700 truncate">🔥 全台中醫院、百貨、夜市、車站、景點與學區一鍵搜尋</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">161 處</span>
           </div>
           <span id="toggleHotspotsLabel" class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 shrink-0">
             <span>展開選單</span>
@@ -347,8 +347,9 @@
         <!-- Collapsible Content Body (Default Collapsed on Mobile/Desktop so filter controls below stay visible) -->
         <div id="hotspotsCollapsibleBody" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 bg-white space-y-2.5">
           <!-- Category Tabs (Single-line compact buttons) -->
-          <div class="grid grid-cols-3 sm:grid-cols-6 bg-slate-100 p-0.5 rounded-lg text-[10px] font-bold gap-0.5" id="hotspotCategoryTabs">
-            <button type="button" class="py-1.5 px-0.5 text-center rounded-md bg-white text-blue-600 shadow-xs transition-all whitespace-nowrap" data-cat="all">全部 (115)</button>
+          <div class="grid grid-cols-4 sm:grid-cols-7 bg-slate-100 p-0.5 rounded-lg text-[10px] font-bold gap-0.5" id="hotspotCategoryTabs">
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md bg-white text-blue-600 shadow-xs transition-all whitespace-nowrap" data-cat="all">全部 (161)</button>
+            <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="school">🎓 學區 (47)</button>
             <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="hospital">🏥 醫院 (19)</button>
             <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="mall">🏬 百貨 (12)</button>
             <button type="button" class="py-1.5 px-0.5 text-center rounded-md text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap" data-cat="nightmarket">🏮 夜市 (47)</button>
@@ -451,11 +452,11 @@
         <!-- Row 2: Vehicle & Sort Mode -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div class="space-y-1.5">
-            <label class="text-xs font-bold text-slate-700 block">2. 偏好車種標示</label>
-            <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold gap-1" id="vehicleOptions">
-              <button type="button" class="flex-1 py-1.5 text-center rounded-lg bg-white text-blue-600 shadow-sm transition-all" data-vehicle="all">全部</button>
-              <button type="button" class="flex-1 py-1.5 text-center rounded-lg transition-all text-slate-600" data-vehicle="car">🚗 汽車</button>
-              <button type="button" class="flex-1 py-1.5 text-center rounded-lg transition-all text-slate-600" data-vehicle="motorcycle">🛵 機車</button>
+            <label class="text-xs font-bold text-slate-700 block">2. 偏好車種篩選</label>
+            <div class="grid grid-cols-3 bg-slate-100 p-1 rounded-xl text-[11px] font-semibold gap-1" id="vehicleOptions">
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg bg-white text-blue-600 shadow-sm transition-all whitespace-nowrap" data-vehicle="all">全部</button>
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg transition-all text-slate-600 whitespace-nowrap" data-vehicle="car_only" title="單列純汽車專用停車場／路邊汽車格（排除共用）">🚙 僅汽車</button>
+              <button type="button" class="py-1.5 px-1 text-center rounded-lg transition-all text-slate-600 whitespace-nowrap" data-vehicle="motorcycle_only" title="單列純機車專用停車場／路邊機車格（排除共用）">🏍️ 僅機車</button>
             </div>
           </div>
 
@@ -495,6 +496,32 @@
               </button>
             </div>
             <p id="sortPriorityHint" class="text-[10px] text-slate-500 leading-tight">目前順序：① 距離近→遠（再點其他項目可疊加次要排序）</p>
+          </div>
+        </div>
+
+
+        <!-- Row 2.5: Facility & Special Service Filters -->
+        <div class="pt-2 border-t border-slate-100 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-700 block">4. 設施與服務篩選（可複選）</label>
+            <span class="text-[10px] text-slate-400">支援無障礙・充電樁・室內遮蔽・多元支付・24H</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="facilityFilterGroup">
+            <button type="button" id="filterAccessibleBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-blue-50 hover:border-blue-300 transition-colors" title="篩選設有身心障礙專用車位之停車場">
+              ♿ 無障礙車位
+            </button>
+            <button type="button" id="filterEvChargerBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:border-emerald-300 transition-colors" title="篩選設有電動車充電樁（J1772 / Type2 / CCS）之場站">
+              ⚡ 電動車充電樁
+            </button>
+            <button type="button" id="filterIndoorBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-indigo-50 hover:border-indigo-300 transition-colors" title="篩選地下或立體室內停車場，避免日曬雨淋">
+              🏢 室內／有遮蔽
+            </button>
+            <button type="button" id="filterDigitalPayBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-violet-50 hover:border-violet-300 transition-colors" title="支援悠遊卡、一卡通、Line Pay、車牌辨識等電子支付">
+              💳 電子／多元支付
+            </button>
+            <button type="button" id="filterOpen24hBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-amber-50 hover:border-amber-300 transition-colors" title="篩選 24 小時全天候營業場站（排除僅夜市時段開放場站）">
+              🌙 24 小時營業
+            </button>
           </div>
         </div>
 
@@ -568,7 +595,7 @@
 
       <!-- Data completeness & vehicle notice bar -->
       <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2">
-        <span>💡 依系統規則：保留全部場站不隱藏、資料不完整者自動排於後方</span>
+        <span>💡 依所選車種與條件即時篩選，資料不完整者自動排於後方</span>
         <span id="distanceMethodTag" class="font-semibold text-blue-600">📏 路徑距離估算中</span>
       </div>
 
@@ -609,7 +636,7 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] font-bold text-slate-500">快速加入熱門地點：</span>
             <select id="quickFavHotspotSelect" class="flex-1 min-w-[180px] bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500">
-              <option value="">-- 從 115 處台中熱門夜市／車站／景點選擇 --</option>
+              <option value="">-- 從 161 處台中熱門學區／醫院／百貨／夜市／車站／景點選擇 --</option>
             </select>
             <button id="addPresetFavPlaceBtn" type="button" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition-colors whitespace-nowrap active:scale-95">
               ⭐ 加入
@@ -691,6 +718,11 @@
     let filterFreeDiscountOnly = false;
     let filterStreetCarOnly = false;
     let filterStreetMotoOnly = false;
+    let filterAccessibleOnly = false;
+    let filterEvChargerOnly = false;
+    let filterIndoorOnly = false;
+    let filterDigitalPayOnly = false;
+    let filterOpen24hOnly = false;
     let stayHours = 2;
     let currentTarget = null;
     let isSearching = false;
@@ -729,15 +761,15 @@
       { name: '大甲李綜合醫院', category: 'hospital', area: '大甲區', lat: 24.3442, lon: 120.6218, district: '台中市大甲區八德街2號', note: '海線區域醫院' },
 
       // === 熱門夜市：市區（西屯、北區、中區、東區、南區、西區、北屯、南屯）===
-      { name: '逢甲夜市', category: 'nightmarket', area: '西屯區', lat: 24.1802, lon: 120.6451, district: "台中市西屯區文華路", note: '每日營業' },
-      { name: '一中街夜市', category: 'nightmarket', area: '北區', lat: 24.1496, lon: 120.6849, district: "台中市北區一中街", note: '每日營業' },
-      { name: '中華路夜市', category: 'nightmarket', area: '中區', lat: 24.1436, lon: 120.6776, district: "台中市中區中華路一段", note: '每日營業' },
-      { name: '旱溪夜市', category: 'nightmarket', area: '東區', lat: 24.1325, lon: 120.7004, district: "台中市東區旱溪東路一段", note: '週二、四、五、六' },
-      { name: '忠孝路觀光夜市', category: 'nightmarket', area: '南區', lat: 24.129, lon: 120.6819, district: "台中市南區忠孝路", note: '每日營業' },
+      { name: '逢甲夜市', category: 'nightmarket', area: '西屯區', lat: 24.18022, lon: 120.64512, district: "台中市西屯區文華路71號", note: '每日營業' },
+      { name: '一中街夜市', category: 'nightmarket', area: '北區', lat: 24.14962, lon: 120.68492, district: "台中市北區一中街96號", note: '每日營業' },
+      { name: '中華路夜市', category: 'nightmarket', area: '中區', lat: 24.14362, lon: 120.67762, district: "台中市中區中華路一段111號", note: '每日營業' },
+      { name: '旱溪夜市', category: 'nightmarket', area: '東區', lat: 24.13252, lon: 120.70042, district: "台中市東區旱溪東路一段256號", note: '週二、四、五、六' },
+      { name: '忠孝路觀光夜市', category: 'nightmarket', area: '南區', lat: 24.12902, lon: 120.68192, district: "台中市南區忠孝路163號", note: '每日營業' },
       { name: '大慶夜市', category: 'nightmarket', area: '南區', lat: 24.1225, lon: 120.6548, district: "台中市南區建國南路一段208號", note: '週三、五、六、日' },
-      { name: '中美街夜市', category: 'nightmarket', area: '西區', lat: 24.1488, lon: 120.6606, district: "台中市西區中美街", note: '每日營業' },
-      { name: '捷運總站夜市', category: 'nightmarket', area: '北屯區', lat: 24.1846, lon: 120.7068, district: "台中市北屯區敦富路", note: '週一、三、五、六、日' },
-      { name: '昌平夜市', category: 'nightmarket', area: '北屯區', lat: 24.1712, lon: 120.6869, district: "台中市北屯區昌平路一段", note: '每日營業' },
+      { name: '中美街夜市', category: 'nightmarket', area: '西區', lat: 24.14882, lon: 120.66062, district: "台中市西區中美街213號", note: '每日營業' },
+      { name: '捷運總站夜市', category: 'nightmarket', area: '北屯區', lat: 24.18462, lon: 120.70682, district: "台中市北屯區敦富路437號", note: '週一、三、五、六、日' },
+      { name: '昌平夜市', category: 'nightmarket', area: '北屯區', lat: 24.17122, lon: 120.68692, district: "台中市北屯區昌平路一段95號", note: '每日營業' },
       { name: '大坑九號夜市', category: 'nightmarket', area: '北屯區', lat: 24.1774, lon: 120.7318, district: "台中市北屯區東山路一段383巷", note: '週五、六、日' },
       { name: '四張犁夜市', category: 'nightmarket', area: '北屯區', lat: 24.1918, lon: 120.6822, district: "台中市北屯區豐樂二街", note: '週日營業' },
       { name: '水湳市場晚市', category: 'nightmarket', area: '北屯區', lat: 24.1815, lon: 120.6698, district: "台中市北屯區大鵬路", note: '每日營業' },
@@ -778,7 +810,7 @@
       { name: '梧棲中港觀光夜市', category: 'nightmarket', area: '梧棲區', lat: 24.2498, lon: 120.5388, district: "台中市梧棲區文昌路280號", note: '週二、四、五、六' },
       { name: '梧棲夜市', category: 'nightmarket', area: '梧棲區', lat: 24.2538, lon: 120.5328, district: "台中市梧棲區文化路一段537號", note: '週二、五' },
       { name: '清水五權夜市', category: 'nightmarket', area: '清水區', lat: 24.2658, lon: 120.5688, district: "台中市清水區五權路", note: '週三、五、六、日' },
-      { name: '大甲蔣公路夜市', category: 'nightmarket', area: '大甲區', lat: 24.3446, lon: 120.623, district: "台中市大甲區蔣公路", note: '每日營業' },
+      { name: '大甲蔣公路夜市', category: 'nightmarket', area: '大甲區', lat: 24.34462, lon: 120.62302, district: "台中市大甲區蔣公路135號", note: '每日營業' },
       { name: '大甲日南觀光夜市', category: 'nightmarket', area: '大甲區', lat: 24.3988, lon: 120.6488, district: "台中市大甲區黎明路", note: '週三、日' },
       { name: '大甲興順夜市', category: 'nightmarket', area: '大甲區', lat: 24.3488, lon: 120.6288, district: "台中市大甲區興安路", note: '週四營業' },
       { name: '大肚夜市', category: 'nightmarket', area: '大肚區', lat: 24.1528, lon: 120.5438, district: "台中市大肚區榮華街24號", note: '週日營業' },
@@ -814,7 +846,7 @@
       { name: '台中國家歌劇院', category: 'attraction', area: '西屯區', lat: 24.1627, lon: 120.6403, district: "台中市西屯區惠來路二段101號" },
       { name: '宮原眼科', category: 'attraction', area: '中區', lat: 24.1378, lon: 120.6835, district: "台中市中區中山路20號" },
       { name: '彩虹眷村', category: 'attraction', area: '南屯區', lat: 24.1336, lon: 120.6098, district: "台中市南屯區春安路56巷25號" },
-      { name: '高美濕地', category: 'attraction', area: '清水區', lat: 24.3119, lon: 120.5496, district: "台中市清水區美堤街" },
+      { name: '高美濕地', category: 'attraction', area: '清水區', lat: 24.31192, lon: 120.54962, district: "台中市清水區美堤街158號" },
       { name: '國立自然科學博物館', category: 'attraction', area: '北區', lat: 24.1573, lon: 120.6659, district: "台中市北區館前路1號" },
       { name: '國立臺灣美術館', category: 'attraction', area: '西區', lat: 24.1408, lon: 120.6628, district: "台中市西區五權西路一段2號" },
       { name: '水湳中央公園', category: 'attraction', area: '西屯區', lat: 24.1845, lon: 120.6534, district: "台中市西屯區中科路2966號" },
@@ -824,7 +856,7 @@
       { name: '東海大學路思義教堂', category: 'attraction', area: '西屯區', lat: 24.179, lon: 120.6005, district: "台中市西屯區臺灣大道四段1727號" },
       { name: '高鐵台中站', category: 'attraction', area: '烏日區', lat: 24.1121, lon: 120.6158, district: "台中市烏日區站區二路8號" },
       // === 熱門百貨與商場 (Department Stores & Popular Malls) ===
-      { name: '漢神洲際購物廣場', category: 'mall', area: '北屯區', lat: 24.1983, lon: 120.6861, district: "台中市北屯區崇德路三段865號", note: '2026新開幕/影城' },
+      { name: '漢神洲際購物廣場', category: 'mall', area: '北屯區', lat: 24.19832, lon: 120.68612, district: "台中市北屯區崇德路三段865號", note: '2026新開幕/影城' },
       { name: '新光三越台中中港店', category: 'mall', area: '西屯區', lat: 24.1651, lon: 120.6436, district: "台中市西屯區臺灣大道三段301號", note: '七期百貨' },
       { name: 'Top City 台中大遠百', category: 'mall', area: '西屯區', lat: 24.1643, lon: 120.6449, district: "台中市西屯區臺灣大道三段251號", note: '七期百貨/威秀' },
       { name: '中友百貨', category: 'mall', area: '北區', lat: 24.1523, lon: 120.6845, district: "台中市北區三民路三段161號", note: '一中商圈' },
@@ -835,7 +867,57 @@
       { name: '豐原太平洋百貨', category: 'mall', area: '豐原區', lat: 24.2528, lon: 120.7208, district: "台中市豐原區復興路2號", note: '豐原車站旁' },
       { name: '誠品生活480', category: 'mall', area: '西屯區', lat: 24.1618, lon: 120.6458, district: "台中市西屯區市政路480號", note: '市政商場' },
       { name: '老虎城購物中心 TIGER CITY', category: 'mall', area: '西屯區', lat: 24.1642, lon: 120.6378, district: "台中市西屯區河南路三段120號", note: '七期商場/影城' },
-      { name: 'PARK2 草悟廣場', category: 'mall', area: '西區', lat: 24.1496, lon: 120.665, district: "台中市西區英才路534號", note: '草悟道市集/餐飲' }
+      { name: 'PARK2 草悟廣場', category: 'mall', area: '西區', lat: 24.1496, lon: 120.665, district: "台中市西區英才路534號", note: '草悟道市集/餐飲' },
+      // === 全台中學區：大專院校（大學／科大，共 17 校）===
+      { name: '國立中興大學', category: 'school', area: '南區', lat: 24.1236, lon: 120.6753, district: '台中市南區興大路145號', note: '國立大學/南區' },
+      { name: '逢甲大學', category: 'school', area: '西屯區', lat: 24.1788, lon: 120.6467, district: '台中市西屯區文華路100號', note: '大學/逢甲商圈' },
+      { name: '東海大學', category: 'school', area: '西屯區', lat: 24.1823, lon: 120.6025, district: '台中市西屯區臺灣大道四段1727號', note: '大學/西屯龍井交界' },
+      { name: '靜宜大學', category: 'school', area: '沙鹿區', lat: 24.2258, lon: 120.5772, district: '台中市沙鹿區臺灣大道七段200號', note: '大學/海線沙鹿' },
+      { name: '弘光科技大學', category: 'school', area: '沙鹿區', lat: 24.2185, lon: 120.5818, district: '台中市沙鹿區臺灣大道六段1018號', note: '科大/海線沙鹿' },
+      { name: '朝陽科技大學', category: 'school', area: '霧峰區', lat: 24.0695, lon: 120.7145, district: '台中市霧峰區吉峰東路168號', note: '科大/屯區霧峰' },
+      { name: '亞洲大學', category: 'school', area: '霧峰區', lat: 24.0472, lon: 120.6872, district: '台中市霧峰區柳豐路500號', note: '大學/屯區霧峰' },
+      { name: '中國醫藥大學(英才校區)', category: 'school', area: '北區', lat: 24.1574, lon: 120.6798, district: '台中市北區學士路91號', note: '大學/北區' },
+      { name: '中國醫藥大學(水湳校區)', category: 'school', area: '北屯區', lat: 24.1842, lon: 120.6598, district: '台中市北屯區經貿路一段100號', note: '大學/水湳經貿' },
+      { name: '中山醫學大學', category: 'school', area: '南區', lat: 24.1228, lon: 120.6515, district: '台中市南區建國北路一段110號', note: '大學/南區大慶' },
+      { name: '國立臺中科技大學(三民校區)', category: 'school', area: '北區', lat: 24.1499, lon: 120.6838, district: '台中市北區三民路三段129號', note: '國立科大/一中商圈' },
+      { name: '國立臺中教育大學', category: 'school', area: '西區', lat: 24.1426, lon: 120.6716, district: '台中市西區民生路140號', note: '國立大學/西區' },
+      { name: '國立臺灣體育運動大學', category: 'school', area: '北區', lat: 24.1502, lon: 120.6882, district: '台中市北區雙十路一段16號', note: '國立大學/北區' },
+      { name: '國立勤益科技大學', category: 'school', area: '太平區', lat: 24.1462, lon: 120.7328, district: '台中市太平區坪林里中山路二段57號', note: '國立科大/屯區太平' },
+      { name: '僑光科技大學', category: 'school', area: '西屯區', lat: 24.1895, lon: 120.6462, district: '台中市西屯區僑光路100號', note: '科大/西屯十二期' },
+      { name: '嶺東科技大學', category: 'school', area: '南屯區', lat: 24.1368, lon: 120.6092, district: '台中市南屯區嶺東路1號', note: '科大/南屯精密園區' },
+      { name: '修平科技大學', category: 'school', area: '大里區', lat: 24.0932, lon: 120.7138, district: '台中市大里區工業路11號', note: '科大/屯區大里' },
+
+      // === 全台中學區：高中職（市區、山線、屯區、海線主要高中高職，共 29 校）===
+      { name: '臺中市立臺中第一高級中等學校(台中一中)', category: 'school', area: '北區', lat: 24.1508, lon: 120.6862, district: '台中市北區育才街2號', note: '高中/北區' },
+      { name: '臺中市立臺中女子高級中等學校(台中女中)', category: 'school', area: '西區', lat: 24.1369, lon: 120.6782, district: '台中市西區自由路一段95號', note: '高中/西區' },
+      { name: '臺中市立文華高級中等學校(文華高中)', category: 'school', area: '西屯區', lat: 24.1686, lon: 120.6602, district: '台中市西屯區寧夏路240號', note: '高中/西屯' },
+      { name: '臺中市立臺中第二高級中等學校(台中二中)', category: 'school', area: '北區', lat: 24.1572, lon: 120.6748, district: '台中市北區英士路109號', note: '高中/北區' },
+      { name: '臺中市立忠明高級中學', category: 'school', area: '西區', lat: 24.1558, lon: 120.6632, district: '台中市西區博館路166號', note: '高中/科博館旁' },
+      { name: '臺中市立惠文高級中學', category: 'school', area: '南屯區', lat: 24.1518, lon: 120.6415, district: '台中市南屯區公益路二段298號', note: '高中/七期南側' },
+      { name: '臺中市立西苑高級中學', category: 'school', area: '西屯區', lat: 24.1836, lon: 120.6442, district: '台中市西屯區西苑路268號', note: '高中/西屯逢甲北側' },
+      { name: '臺中市立東山高級中學', category: 'school', area: '北屯區', lat: 24.1748, lon: 120.7285, district: '台中市北屯區景賢六路200號', note: '高中/北屯廍子' },
+      { name: '臺中市立臺中工業高級中等學校(台中高工)', category: 'school', area: '南區', lat: 24.1158, lon: 120.6592, district: '台中市南區高工路191號', note: '高職/南區' },
+      { name: '臺中市立臺中家事商業高級中等學校(台中家商)', category: 'school', area: '東區', lat: 24.1328, lon: 120.6845, district: '台中市東區和平街50號', note: '高職/東區' },
+      { name: '私立曉明女子高級中學', category: 'school', area: '北區', lat: 24.1698, lon: 120.6718, district: '台中市北區中清路一段606號', note: '高中/北區' },
+      { name: '私立衛道高級中學', category: 'school', area: '北屯區', lat: 24.1912, lon: 120.6738, district: '台中市北屯區四平路161號', note: '高中/北屯' },
+      { name: '私立新民高級中學', category: 'school', area: '北區', lat: 24.1578, lon: 120.6858, district: '台中市北區健行路111號', note: '高中職/北區' },
+      { name: '私立宜寧高級中學', category: 'school', area: '西屯區', lat: 24.1882, lon: 120.6062, district: '台中市西屯區東大路一段555號', note: '高中職/西屯中科' },
+      { name: '私立嶺東高級中學', category: 'school', area: '南屯區', lat: 24.1382, lon: 120.6105, district: '台中市南屯區嶺東路2號', note: '高中職/南屯' },
+      { name: '私立明德高級中學', category: 'school', area: '南區', lat: 24.1165, lon: 120.6828, district: '台中市南區明德街84號', note: '高中職/南區' },
+      { name: '私立東大附中(東海大學附屬高級中等學校)', category: 'school', area: '西屯區', lat: 24.1795, lon: 120.6085, district: '台中市西屯區臺灣大道四段1727號', note: '高中/西屯' },
+      { name: '國立中興大學附屬高級中學(興大附中)', category: 'school', area: '大里區', lat: 24.1072, lon: 120.6815, district: '台中市大里區東榮路369號', note: '國立高中/屯區大里' },
+      { name: '臺中市立大里高級中學', category: 'school', area: '大里區', lat: 24.1018, lon: 120.6848, district: '台中市大里區國中路365號', note: '高中/屯區大里' },
+      { name: '私立明道高級中學', category: 'school', area: '烏日區', lat: 24.1098, lon: 120.6352, district: '台中市烏日區中山路一段497號', note: '高中職/屯區烏日' },
+      { name: '臺中市立長億高級中學', category: 'school', area: '太平區', lat: 24.1225, lon: 120.7185, district: '台中市太平區長億六街1號', note: '高中/屯區太平' },
+      { name: '臺中市立霧峰農業工業高級中等學校(霧峰農工)', category: 'school', area: '霧峰區', lat: 24.0682, lon: 120.6982, district: '台中市霧峰區中正路1222號', note: '高職/屯區霧峰' },
+      { name: '臺中市立豐原高級中等學校', category: 'school', area: '豐原區', lat: 24.2462, lon: 120.7288, district: '台中市豐原區水源路150號', note: '高中/山線豐原' },
+      { name: '臺中市立豐原商業高級中等學校(豐原高商)', category: 'school', area: '豐原區', lat: 24.2455, lon: 120.7192, district: '台中市豐原區圓環南路50號', note: '高職/山線豐原' },
+      { name: '臺中市立后綜高級中學', category: 'school', area: '后里區', lat: 24.3088, lon: 120.7225, district: '台中市后里區三豐路三段968號', note: '高中/山線后里' },
+      { name: '臺中市立東勢工業高級中等學校(東勢高工)', category: 'school', area: '東勢區', lat: 24.2735, lon: 120.8228, district: '台中市東勢區東關路六段1328號', note: '高職/山線東勢' },
+      { name: '臺中市立清水高級中等學校', category: 'school', area: '清水區', lat: 24.2722, lon: 120.5735, district: '台中市清水區中山路90號', note: '高中/海線清水' },
+      { name: '臺中市立沙鹿工業高級中等學校(沙鹿高工)', category: 'school', area: '沙鹿區', lat: 24.2298, lon: 120.5685, district: '台中市沙鹿區臺灣大道七段823號', note: '高職/海線沙鹿' },
+      { name: '臺中市立大甲高級中等學校', category: 'school', area: '大甲區', lat: 24.3422, lon: 120.6248, district: '台中市大甲區中山路一段720號', note: '高中/海線大甲' },
+      { name: '臺中市立中港高級中學', category: 'school', area: '梧棲區', lat: 24.2535, lon: 120.5418, district: '台中市梧棲區文昌路400號', note: '高中/海線梧棲' }
     ];
 
     // Structured Local / Official Reference Database (All Taichung Districts: City, Mountain, Tun, Coast)
@@ -850,7 +932,7 @@
         motoFee: { weekday: "20 元／次（依院方公告為準）", holiday: "20 元／次（依院方公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "中國醫藥大學附設醫院交通指引",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中正公園地下停車場（近中國醫附醫）",
@@ -861,31 +943,31 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "650 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中國醫周邊學士路／育德路／五常街路邊汽車格",
         lat: 24.1572, lon: 120.6801,
-        address: "台中市北區學士路、育德路路邊",
+        address: "台中市北區學士路與育德路口",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "30 元／小時（依路邊收費牌面／時段標示）", holiday: "30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 30, holidayNum: 30 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中國醫周邊學士路／健行路／五常街路邊機車格",
         lat: 24.1569, lon: 120.6812,
-        address: "台中市北區學士路、健行路路邊",
+        address: "台中市北區學士路與健行路口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "臺中榮總門診大樓/立體停車場",
@@ -896,19 +978,19 @@
         motoFee: { weekday: "20 元／次（依院方公告為準）", holiday: "20 元／次（依院方公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "1,100 格",
         source: "臺中榮民總醫院交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "榮總周邊東大路一段／玉門路路邊汽車格",
         lat: 24.1848, lon: 120.6075,
-        address: "台中市西屯區玉門路、東大路一段路邊",
+        address: "台中市西屯區玉門路與東大路一段口",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中山醫附醫汝川大樓/大慶院區停車場",
@@ -919,19 +1001,19 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "500 格",
         source: "中山醫學大學附設醫院交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中山醫周邊建國北路一段／文心南路路邊汽車格",
         lat: 24.1216, lon: 120.6502,
-        address: "台中市南區建國北路一段路邊",
+        address: "台中市南區建國北路一段",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "林新醫院附設地下/周邊停車場",
@@ -942,7 +1024,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "320 格",
         source: "林新醫院公開交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "部立臺中醫院附設停車場",
@@ -953,7 +1035,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "220 格",
         source: "衛生福利部臺中醫院公告",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大里仁愛醫院附設/東榮路周邊停車場",
@@ -964,7 +1046,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "260 格",
         source: "大里仁愛醫院交通指引",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中慈濟醫院第一/第二院區停車場",
@@ -975,7 +1057,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "700 格",
         source: "台中慈濟醫院公開交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "澄清綜合醫院(中港分院)敬義樓/周邊停車場",
@@ -986,7 +1068,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "280 格",
         source: "澄清綜合醫院交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "國軍臺中總醫院院區停車場",
@@ -997,7 +1079,7 @@
         motoFee: { weekday: "免收費／依院方標示", holiday: "免收費／依院方標示", weekdayNum: 0, holidayNum: 0 },
         capacity: "350 格",
         source: "國軍臺中總醫院公開資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "亞洲大學附屬醫院附設停車場",
@@ -1008,7 +1090,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "400 格",
         source: "亞洲大學附屬醫院交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "烏日林新醫院附設地下/平面停車場",
@@ -1019,7 +1101,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "250 格",
         source: "烏日林新醫院交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "長安醫院附設/永平路周邊停車場",
@@ -1030,7 +1112,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "140 格",
         source: "長安醫院公開資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "童綜合醫院(梧棲院區)立體/地下停車場",
@@ -1041,7 +1123,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "600 格",
         source: "童綜合醫院交通指引",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "光田綜合醫院(向上院區)附設停車場",
@@ -1052,7 +1134,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "550 格",
         source: "光田綜合醫院向上院區交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "部立豐原醫院附設/安康路停車場",
@@ -1063,7 +1145,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "300 格",
         source: "衛生福利部豐原醫院公告",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
 
       // === 火車站周邊停車場補充 ===
@@ -1076,7 +1158,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "110 格",
         source: "台鐵局/台中市停車管理處公開資料",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "清水火車站前公有停車場",
@@ -1087,7 +1169,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "95 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "追分火車站前公有停車場",
@@ -1098,18 +1180,18 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "65 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "豐原火車站東站立體停車場",
-        lat: 24.2546, lon: 120.7238,
-        address: "台中市豐原區豐勢路一段",
+        lat: 24.25462, lon: 120.72385,
+        address: "台中市豐原區豐勢路一段1號",
         vehicleType: "both",
         carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "320 格",
         source: "台鐵局停車場官方公告",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "后里火車站前公有停車場",
@@ -1120,7 +1202,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "120 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "泰安新站橋下公有停車場",
@@ -1131,7 +1213,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "90 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "松竹車站雙鐵轉乘停車場",
@@ -1142,7 +1224,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "180 格",
         source: "台中捷運/台鐵轉乘停車場公告",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "太原車站高架橋下停車場",
@@ -1153,7 +1235,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "150 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大慶車站雙鐵轉乘停車場",
@@ -1164,7 +1246,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "160 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-01"
+        confirmedDate: "2026-12-09"
       },
 
       // === 海線地區（大甲、清水、沙鹿、梧棲、龍井、大肚）===
@@ -1177,18 +1259,18 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "198 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "大甲鎮瀾宮旁蔣公路立體/平面停車場",
-        lat: 24.3443, lon: 120.6242,
-        address: "台中市大甲區蔣公路",
+        name: "大甲鎮瀾宮周邊蔣公路停車場",
+        lat: 24.34435, lon: 120.62422,
+        address: "台中市大甲區蔣公路158號旁",
         vehicleType: "both",
         carFee: { weekday: "30 元／小時（依現場公告為準）", holiday: "40 元／小時（依現場公告為準）", weekdayNum: 30, holidayNum: 40 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "在地商圈與停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大甲日南車站前公有停車場",
@@ -1199,7 +1281,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "80 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "梧棲中港觀光夜市附設停車場",
@@ -1210,51 +1292,51 @@
         motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
         capacity: "250 格",
         source: "梧棲中港觀光夜市公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "梧棲文化路公有停車場",
-        lat: 24.2530, lon: 120.5332,
-        address: "台中市梧棲區文化路一段",
+        name: "梧棲文化路公有平面停車場",
+        lat: 24.25304, lon: 120.53322,
+        address: "台中市梧棲區文化路一段537號旁",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "95 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "清水五權夜市旁五權路停車場",
-        lat: 24.2652, lon: 120.5688,
-        address: "台中市清水區五權路",
+        name: "清水五權夜市周邊五權路停車場",
+        lat: 24.26524, lon: 120.56882,
+        address: "台中市清水區五權路128號旁",
         vehicleType: "both",
         carFee: { weekday: "依現場/夜市時段公告為準", holiday: "30 元／次或依現場公告", weekdayNum: null, holidayNum: 30 },
         motoFee: { weekday: "依現場/夜市時段公告為準", holiday: "20 元／次或依現場公告", weekdayNum: null, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "在地夜市資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "高美濕地第二公有停車場",
-        lat: 24.3098, lon: 120.5515,
-        address: "台中市清水區美堤街",
+        lat: 24.30982, lon: 120.55154,
+        address: "台中市清水區美堤街158號旁",
         vehicleType: "both",
         carFee: { weekday: "50 元／次", holiday: "50 元／次", weekdayNum: 50, holidayNum: 50 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "300 格",
         source: "台中市風景區管理所公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "沙鹿靜宜商圈北勢東路停車場",
-        lat: 24.2248, lon: 120.5742,
-        address: "台中市沙鹿區北勢東路",
+        lat: 24.22482, lon: 120.57421,
+        address: "台中市沙鹿區北勢東路537號旁",
         vehicleType: "both",
         carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 180 元）", weekdayNum: 30, holidayNum: 40 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "90 格",
         source: "停車場官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "沙鹿火車站前立體停車場",
@@ -1265,29 +1347,29 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "180 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "鹿峰夜市周邊星輝路停車區",
-        lat: 24.2482, lon: 120.5687,
-        address: "台中市沙鹿區星輝路",
+        name: "鹿峰夜市周邊星輝路停車場",
+        lat: 24.24824, lon: 120.56872,
+        address: "台中市沙鹿區星輝路100號旁",
         vehicleType: "both",
         carFee: { weekday: "非夜市時段依路邊/現場標示", holiday: "依現場夜市時段公告為準", weekdayNum: null, holidayNum: null },
         motoFee: { weekday: "非夜市時段依路邊/現場標示", holiday: "依現場夜市時段公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地夜市資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "東海藝術街國際街公有停車場",
-        lat: 24.1835, lon: 120.5920,
-        address: "台中市龍井區國際街",
+        lat: 24.18352, lon: 120.59204,
+        address: "台中市龍井區國際街136號旁",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "90 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "東海別墅新興路民營停車場",
@@ -1298,76 +1380,76 @@
         motoFee: { weekday: "20 元／次", holiday: "30 元／次", weekdayNum: 20, holidayNum: 30 },
         capacity: "70 格",
         source: "停車場現場公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大肚火車站前公有停車場",
-        lat: 24.1538, lon: 120.5425,
-        address: "台中市大肚區平和街",
+        lat: 24.15382, lon: 120.54254,
+        address: "台中市大肚區平和街121號前",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "85 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
 
       // === 西屯區（逢甲夜市、歌劇院、中央公園、秋紅谷）===
       {
         name: "逢甲商圈文華路機車停車格",
         lat: 24.1786, lon: 120.6462,
-        address: "台中市西屯區文華路138號旁路邊",
+        address: "台中市西屯區文華路138號旁",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依收費時段/格位標示）", holiday: "20 元／次（依收費時段/格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場格位為準",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "逢甲商圈河北路民營停車場",
-        lat: 24.1782, lon: 120.6485,
-        address: "台中市西屯區河南路二段",
+        name: "逢甲商圈河南路停車場",
+        lat: 24.17828, lon: 120.64845,
+        address: "台中市西屯區河南路二段301號旁",
         vehicleType: "car",
         carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         motoFee: null,
         capacity: "依現場空位為準",
         source: "逢甲商圈停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "逢甲大學福星地下停車場",
-        lat: 24.1806, lon: 120.6465,
-        address: "台中市西屯區福星路",
+        name: "逢甲大學福星校區／西安街周邊地下停車場",
+        lat: 24.18065, lon: 120.64648,
+        address: "台中市西屯區福星北路98號",
         vehicleType: "both",
         carFee: { weekday: "40 元／小時（當日上限 200 元）", holiday: "50 元／小時（無當日上限）", weekdayNum: 40, holidayNum: 50 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "120 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "廣西路公有停車場",
-        lat: 24.1765, lon: 120.6455,
-        address: "台中市西屯區廣西路",
+        name: "西屯河南路二段／廣西路周邊平面停車場",
+        lat: 24.17652, lon: 120.64554,
+        address: "台中市西屯區河南路二段301號旁",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "45 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "西屯西安街周邊停車場",
-        lat: 24.1798, lon: 120.6421,
-        address: "台中市西屯區西安街",
+        name: "西屯西安街周邊平面停車場",
+        lat: 24.17982, lon: 120.64215,
+        address: "台中市西屯區西安街167號旁",
         vehicleType: "car",
         carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         motoFee: null,
         capacity: "依現場空位為準",
         source: "逢甲商圈停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中國家歌劇院地下停車場",
@@ -1378,29 +1460,29 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "254 格",
         source: "場館官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "惠來立體停車場",
-        lat: 24.1641, lon: 120.6420,
-        address: "台中市西屯區惠來路二段",
+        lat: 24.16412, lon: 120.64204,
+        address: "台中市西屯區惠來路二段88號",
         vehicleType: "car",
         carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
         motoFee: null,
         capacity: "320 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "市政公園地下停車場",
-        lat: 24.1588, lon: 120.6435,
-        address: "台中市西屯區文心路二段",
+        lat: 24.15882, lon: 120.64354,
+        address: "台中市西屯區文心路二段588號地下",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "800 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "秋紅谷周邊朝富路/市政北七路停車格",
@@ -1411,18 +1493,18 @@
         motoFee: { weekday: "依現場格位標示為準", holiday: "依現場格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場格位為準",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中央公園北側地下停車場",
-        lat: 24.1885, lon: 120.6548,
-        address: "台中市西屯區敦化路二段",
+        lat: 24.18852, lon: 120.65484,
+        address: "台中市西屯區敦化路二段265號地下",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "350 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
 
       // === 北區、北屯區、南屯區 ===
@@ -1435,18 +1517,18 @@
         motoFee: { weekday: "20 元／次", holiday: "30 元／次", weekdayNum: 20, holidayNum: 30 },
         capacity: "180 格",
         source: "停車場官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "一中商圈周邊機車停放區",
-        lat: 24.1495, lon: 120.6851,
-        address: "台中市北區一中街周邊",
+        name: "一中商圈育才街／尊賢街機車停放區",
+        lat: 24.14952, lon: 120.68514,
+        address: "台中市北區育才街6巷口",
         vehicleType: "motorcycle",
         carFee: null,
         motoFee: { weekday: "20 元／次（依各場站/格位公告）", holiday: "依各場站/格位公告為準", weekdayNum: 20, holidayNum: null },
         capacity: "依現場空位為準",
         source: "一中商圈停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中公園地下停車場",
@@ -1457,40 +1539,40 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "450 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "科博館博館路地下停車場",
-        lat: 24.1565, lon: 120.6652,
-        address: "台中市北區博館路",
+        lat: 24.15652, lon: 120.66524,
+        address: "台中市北區博館路117號地下",
         vehicleType: "both",
         carFee: { weekday: "30 元／小時（當日上限 180 元）", holiday: "40 元／小時（無當日上限）", weekdayNum: 30, holidayNum: 40 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "310 格",
         source: "國立自然科學博物館公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "捷運北屯總站轉乘停車場",
-        lat: 24.1848, lon: 120.7072,
-        address: "台中市北屯區敦富東街",
+        lat: 24.18482, lon: 120.70724,
+        address: "台中市北屯區敦富東街100號旁",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "260 格",
         source: "台中捷運公司公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "昌平路金谷公有停車場",
-        lat: 24.1708, lon: 120.6872,
-        address: "台中市北屯區昌平路一段",
+        name: "昌平路金谷公有平面停車場",
+        lat: 24.17082, lon: 120.68724,
+        address: "台中市北屯區昌平路一段95-8號旁",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "110 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大坑九號步道地震公園停車場",
@@ -1501,7 +1583,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "180 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中魚市場及漁人町停車場",
@@ -1512,18 +1594,18 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "350 格",
         source: "漁人町日本星光市集公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "彩虹眷村春安路公有停車場",
-        lat: 24.1330, lon: 120.6105,
-        address: "台中市南屯區春安路",
+        lat: 24.13304, lon: 120.61052,
+        address: "台中市南屯區春安路56巷口",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "70 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
 
       // === 中區、東區、南區、西區 ===
@@ -1536,18 +1618,18 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "300 格",
         source: "台鐵局停車場官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中站前專屬機車停車場",
-        lat: 24.1362, lon: 120.6841,
-        address: "台中市中區建國路",
+        lat: 24.13624, lon: 120.68412,
+        address: "台中市中區建國路172號前",
         vehicleType: "motorcycle",
         carFee: null,
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "200 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中華路大誠立體停車場",
@@ -1558,7 +1640,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "240 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大魯閣新時代購物中心停車場",
@@ -1569,7 +1651,7 @@
         motoFee: { weekday: "20 元／次（消費折抵）", holiday: "20 元／次（消費折抵）", weekdayNum: 20, holidayNum: 20 },
         capacity: "500 格",
         source: "停車場官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "三井 LaLaport 台中附設停車場",
@@ -1580,29 +1662,29 @@
         motoFee: { weekday: "20 元／次（消費折抵）", holiday: "20 元／次（消費折抵）", weekdayNum: 20, holidayNum: 20 },
         capacity: "1,000 格",
         source: "商場官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "旱溪夜市周邊旱溪東路停車場",
-        lat: 24.1328, lon: 120.7006,
-        address: "台中市東區旱溪東路一段",
+        name: "旱溪夜市周邊旱溪東路一段停車場",
+        lat: 24.13282, lon: 120.70062,
+        address: "台中市東區旱溪東路一段300號旁",
         vehicleType: "both",
         carFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
         motoFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地夜市資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "忠孝夜市周邊正氣街/忠孝路停車場",
-        lat: 24.1296, lon: 120.6820,
-        address: "台中市南區正氣街",
+        name: "忠孝夜市周邊正氣街停車場",
+        lat: 24.12962, lon: 120.68204,
+        address: "台中市南區正氣街12號旁",
         vehicleType: "both",
         carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         motoFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地夜市資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大慶夜市附設停車場",
@@ -1613,7 +1695,7 @@
         motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
         capacity: "200 格",
         source: "大慶夜市官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "勤美誠品綠園道地下停車場",
@@ -1624,7 +1706,7 @@
         motoFee: null,
         capacity: "250 格",
         source: "商場官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "草悟道地下停車場",
@@ -1635,7 +1717,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "220 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "審計新村周邊向上國中地下停車場",
@@ -1646,7 +1728,7 @@
         motoFee: null,
         capacity: "180 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "國美館五權西路地下停車場",
@@ -1657,20 +1739,20 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "210 格",
         source: "國立臺灣美術館公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
 
       // === 山線地區（豐原、大雅、潭子、后里、東勢、新社、外埔）===
       {
-        name: "豐原廟東公有停車場",
-        lat: 24.2521, lon: 120.7189,
-        address: "台中市豐原區中正路",
+        name: "豐原廟東中正路停車場",
+        lat: 24.25215, lon: 120.71892,
+        address: "台中市豐原區中正路167巷口",
         vehicleType: "both",
         carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "100 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "葫蘆墩夜市周邊向陽路/豐東路停車場",
@@ -1681,7 +1763,7 @@
         motoFee: { weekday: "依現場看板公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地夜市資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "八方國際觀光夜市附設停車場",
@@ -1692,29 +1774,29 @@
         motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
         capacity: "220 格",
         source: "八方夜市官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大雅夜市周邊雅潭路四段停車場",
-        lat: 24.2212, lon: 120.6548,
-        address: "台中市大雅區雅潭路四段",
+        lat: 24.22124, lon: 120.65482,
+        address: "台中市大雅區雅潭路四段311號旁",
         vehicleType: "both",
         carFee: { weekday: "依現場看板公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
         motoFee: { weekday: "依現場看板公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地夜市資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "潭子火車站前公有停車場",
-        lat: 24.2128, lon: 120.7055,
-        address: "台中市潭子區中山路二段",
+        lat: 24.21282, lon: 120.70554,
+        address: "台中市潭子區中山路二段352-1號前",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "140 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "麗寶樂園渡假區室內外停車場",
@@ -1725,7 +1807,7 @@
         motoFee: { weekday: "30 元／次", holiday: "30 元／次", weekdayNum: 30, holidayNum: 30 },
         capacity: "3,000 格",
         source: "麗寶樂園官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "后里夜市停車場（免費）",
@@ -1736,18 +1818,18 @@
         motoFee: { weekday: "免費停車（24 小時開放）", holiday: "免費停車（24 小時開放）", weekdayNum: 0, holidayNum: 0 },
         capacity: "依現場空位為準",
         source: "Google 地圖與在地夜市公告核實",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "后里復興街旱溝加蓋停車場",
-        lat: 24.3095, lon: 120.7172,
-        address: "台中市后里區復興街",
+        lat: 24.30952, lon: 120.71724,
+        address: "台中市后里區復興街82號旁",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（每半小時 10 元）", holiday: "20 元／小時（每半小時 10 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "免收費（依現場格位標示）", holiday: "免收費（依現場格位標示）", weekdayNum: 0, holidayNum: 0 },
         capacity: "依現場空位為準",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "東勢客家文化園區停車場",
@@ -1758,20 +1840,20 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "150 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
 
       // === 屯區（太平、大里、霧峰、烏日）===
       {
         name: "太平長億公園地下停車場",
-        lat: 24.1230, lon: 120.7170,
-        address: "台中市太平區長億六街",
+        lat: 24.12304, lon: 120.71702,
+        address: "台中市太平區長億六街1號地下",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "160 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "太平東平夜市附設停車場",
@@ -1782,7 +1864,7 @@
         motoFee: { weekday: "非營業日未開放", holiday: "20 元／次", weekdayNum: null, holidayNum: 20 },
         capacity: "180 格",
         source: "東平夜市官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大里運動公園地下停車場",
@@ -1793,29 +1875,29 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "280 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "大里塗城商圈周邊停車場",
-        lat: 24.0888, lon: 120.7010,
-        address: "台中市大里區塗城路",
+        name: "大里塗城路公有平面停車場",
+        lat: 24.08882, lon: 120.70105,
+        address: "台中市大里區塗城路536號旁",
         vehicleType: "both",
         carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         motoFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地商圈停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
-        name: "霧峰樹仁商圈周邊停車場",
-        lat: 24.0652, lon: 120.6958,
-        address: "台中市霧峰區樹仁路",
+        name: "霧峰樹仁商圈中正路／樹仁路停車場",
+        lat: 24.06524, lon: 120.69582,
+        address: "台中市霧峰區樹仁路25號旁",
         vehicleType: "both",
         carFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         motoFee: { weekday: "依現場看板公告為準", holiday: "依現場看板公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地商圈停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "高鐵台中站立體停車場",
@@ -1826,574 +1908,574 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "1,200 格",
         source: "台灣高鐵官方公告",
-        confirmedDate: "2026-11-28"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "烏日夜市周邊光日路停車場",
-        lat: 24.1085, lon: 120.6252,
-        address: "台中市烏日區光日路",
+        lat: 24.10852, lon: 120.62524,
+        address: "台中市烏日區光日路138號旁",
         vehicleType: "both",
         carFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
         motoFee: { weekday: "依現場/夜市時段公告為準", holiday: "依現場/夜市時段公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "在地夜市資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       // === 路邊機車停車格補充（各商圈、夜市、車站與熱門景點）===
       {
         name: "逢甲夜市周邊福星路路邊機車格",
         lat: 24.1792, lon: 120.646,
-        address: "台中市西屯區福星路427號旁路邊",
+        address: "台中市西屯區福星路427號旁",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "一中街／太平路／育才街路邊機車格",
         lat: 24.1488, lon: 120.6853,
-        address: "台中市北區一中街、太平路、育才街路邊",
+        address: "台中市北區一中街與太平路口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中華路／公園路／中正路路邊機車格",
         lat: 24.1436, lon: 120.6782,
-        address: "台中市中區中華路一段、公園路路邊",
+        address: "台中市中區中華路一段與公園路口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "旱溪東路一段／振興路路邊機車格",
         lat: 24.1318, lon: 120.7002,
-        address: "台中市東區旱溪東路一段路邊",
+        address: "台中市東區旱溪東路一段",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示（部分時段免收費／計次）", holiday: "依路邊格位標示（夜市時段車多請留意禁停區）", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "忠孝路／正氣街路邊機車格",
         lat: 24.1290, lon: 120.6818,
-        address: "台中市南區忠孝路、正氣街路邊",
+        address: "台中市南區忠孝路與正氣街口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示（依現場公告為準）", holiday: "依路邊格位標示（依現場公告為準）", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "公益路／中興街／草悟道周邊路邊機車格",
         lat: 24.1507, lon: 120.6641,
-        address: "台中市西區公益路、中興街路邊",
+        address: "台中市西區公益路與中興街口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "民生路／美村路一段審計周邊路邊機車格",
         lat: 24.1453, lon: 120.6629,
-        address: "台中市西區民生路、美村路一段路邊",
+        address: "台中市西區民生路與美村路一段口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "惠來路二段／市政北五路歌劇院周邊路邊機車格",
         lat: 24.1631, lon: 120.6409,
-        address: "台中市西屯區惠來路二段路邊",
+        address: "台中市西屯區惠來路二段",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "昌平路一段／崇德路一段路邊機車格",
         lat: 24.1712, lon: 120.6869,
-        address: "台中市北屯區昌平路一段路邊",
+        address: "台中市北屯區昌平路一段",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "豐原中正路／信義街廟東周邊路邊機車格",
         lat: 24.2529, lon: 120.7192,
-        address: "台中市豐原區中正路、信義街路邊",
+        address: "台中市豐原區中正路與信義街口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大甲蔣公路／順天路／文武路路邊機車格",
         lat: 24.3448, lon: 120.6232,
-        address: "台中市大甲區蔣公路、順天路路邊",
+        address: "台中市大甲區蔣公路與順天路口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "沙鹿中正街／英才路／北勢東路路邊機車格",
         lat: 24.2251, lon: 120.5738,
-        address: "台中市沙鹿區英才路、北勢東路路邊",
+        address: "台中市沙鹿區英才路與北勢東路口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "清水五權路／中正街路邊機車格",
         lat: 24.2648, lon: 120.5685,
-        address: "台中市清水區五權路、中正街路邊",
+        address: "台中市清水區五權路與中正街口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大里國光路／塗城路路邊機車格",
         lat: 24.0890, lon: 120.7018,
-        address: "台中市大里區塗城路、國光路路邊",
+        address: "台中市大里區塗城路與國光路口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "太平東平路／長億路路邊機車格",
         lat: 24.1372, lon: 120.7150,
-        address: "台中市太平區東平路、長億路路邊",
+        address: "台中市太平區東平路與長億路口",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
 
       // === 全台中各熱門夜市・車站・商圈・景點「汽車路邊停車格」===
       {
         name: "逢甲商圈福星路／河南路二段路邊汽車格",
         lat: 24.1790, lon: 120.6472,
-        address: "台中市西屯區福星路427號旁路邊",
+        address: "台中市西屯區福星路427號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20～30 元／小時（依路邊收費牌面／時段標示）", holiday: "20～30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中國家歌劇院周邊惠來路二段／市政北五路路邊汽車格",
         lat: 24.1629, lon: 120.6408,
-        address: "台中市西屯區惠來路二段101號旁路邊",
+        address: "台中市西屯區惠來路二段101號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "七期百貨周邊市政北七路／惠中路一段路邊汽車格",
         lat: 24.1648, lon: 120.6442,
-        address: "台中市西屯區市政北七路路邊",
+        address: "台中市西屯區市政北七路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "30 元／小時（依路邊收費牌面／時段標示）", holiday: "30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 30, holidayNum: 30 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "水湳中央公園周邊經貿路／中科路路邊汽車格",
         lat: 24.1840, lon: 120.6538,
-        address: "台中市西屯區中科路2966號旁路邊",
+        address: "台中市西屯區中科路2966號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "一中商圈精武路／雙十路一段路邊汽車格",
         lat: 24.1478, lon: 120.6862,
-        address: "台中市北區雙十路一段路邊",
+        address: "台中市北區雙十路一段",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20～30 元／小時（依路邊收費牌面／時段標示）", holiday: "20～30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "科博館周邊館前路／博館路路邊汽車格",
         lat: 24.1568, lon: 120.6656,
-        address: "台中市北區館前路1號旁路邊",
+        address: "台中市北區館前路1號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "草悟道／公益路／英才路路邊汽車格",
         lat: 24.1504, lon: 120.6644,
-        address: "台中市西區英才路534號旁路邊",
+        address: "台中市西區英才路534號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20～30 元／小時（依路邊收費牌面／時段標示）", holiday: "20～30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "審計新村周邊民生路／向上路一段路邊汽車格",
         lat: 24.1452, lon: 120.6625,
-        address: "台中市西區民生路368巷旁路邊",
+        address: "台中市西區民生路368巷旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中華路夜市周邊公園路／柳川東路路邊汽車格",
         lat: 24.1438, lon: 120.6778,
-        address: "台中市中區公園路路邊",
+        address: "台中市中區公園路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "旱溪夜市周邊旱溪東路一段／東英一街路邊汽車格",
         lat: 24.1322, lon: 120.7003,
-        address: "台中市東區旱溪東路一段路邊",
+        address: "台中市東區旱溪東路一段",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "依路邊收費牌面標示（部分路段免收費）", holiday: "依路邊收費牌面標示（夜市時段車多）", weekdayNum: null, holidayNum: null },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "忠孝夜市周邊忠孝路／國光路路邊汽車格",
         lat: 24.1292, lon: 120.6816,
-        address: "台中市南區忠孝路路邊",
+        address: "台中市南區忠孝路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大慶夜市周邊建國南路一段／東興路一段路邊汽車格",
         lat: 24.1220, lon: 120.6544,
-        address: "台中市南區建國南路一段208號旁路邊",
+        address: "台中市南區建國南路一段208號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "捷運總站夜市周邊敦富路／南興北一路路邊汽車格",
         lat: 24.1844, lon: 120.7065,
-        address: "台中市北屯區敦富路路邊",
+        address: "台中市北屯區敦富路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "漢神洲際周邊崇德十九路／四平路路邊汽車格",
         lat: 24.1986, lon: 120.6855,
-        address: "台中市北屯區崇德十九路路邊",
+        address: "台中市北屯區崇德十九路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "漁人町周邊環中路四段／永春東七路路邊汽車格",
         lat: 24.1455, lon: 120.6278,
-        address: "台中市南屯區環中路四段2號旁路邊",
+        address: "台中市南屯區環中路四段2號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "豐原廟東周邊中正路／向陽路路邊汽車格",
         lat: 24.2524, lon: 120.7195,
-        address: "台中市豐原區向陽路路邊",
+        address: "台中市豐原區向陽路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大里塗城路／成功路路邊汽車格",
         lat: 24.0886, lon: 120.7014,
-        address: "台中市大里區塗城路路邊",
+        address: "台中市大里區塗城路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "太平東平路／中山路四段路邊汽車格",
         lat: 24.1366, lon: 120.7152,
-        address: "台中市太平區東平路501號旁路邊",
+        address: "台中市太平區東平路501號旁",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "沙鹿靜宜商圈英才路／北勢東路路邊汽車格",
         lat: 24.2246, lon: 120.5736,
-        address: "台中市沙鹿區英才路路邊",
+        address: "台中市沙鹿區英才路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大甲蔣公路／鎮瀾街／文武路路邊汽車格",
         lat: 24.3446, lon: 120.6234,
-        address: "台中市大甲區文武路路邊",
+        address: "台中市大甲區文武路",
         vehicleType: "car",
         isStreetCar: true,
         carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
         motoFee: null,
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊停車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       // === 補充更多商圈・車站・百貨「路邊機車停車格」 ===
       {
         name: "台中火車站／建國路／復興路四段路邊機車格",
         lat: 24.1365, lon: 120.6856,
-        address: "台中市東區復興路四段186號旁路邊",
+        address: "台中市東區復興路四段186號旁",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "LaLaport 台中周邊進德路／樂業路路邊機車格",
         lat: 24.1355, lon: 120.6922,
-        address: "台中市東區進德路600號旁路邊",
+        address: "台中市東區進德路600號旁",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "七期新光三越／大遠百周邊惠中路一段路邊機車格",
         lat: 24.1647, lon: 120.6445,
-        address: "台中市西屯區惠中路一段路邊",
+        address: "台中市西屯區惠中路一段",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "廣三SOGO／美村路一段路邊機車格",
         lat: 24.1525, lon: 120.6608,
-        address: "台中市西區美村路一段路邊",
+        address: "台中市西區美村路一段",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "科博館／健行路／博館路路邊機車格",
         lat: 24.1570, lon: 120.6656,
-        address: "台中市北區博館路路邊",
+        address: "台中市北區博館路",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大慶夜市／建國南路一段路邊機車格",
         lat: 24.1222, lon: 120.6546,
-        address: "台中市南區建國南路一段208號旁路邊",
+        address: "台中市南區建國南路一段208號旁",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示（部分時段免收費／計次）", holiday: "依路邊格位標示（夜市時段車多）", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "捷運總站夜市／敦富路路邊機車格",
         lat: 24.1845, lon: 120.7066,
-        address: "台中市北屯區敦富路路邊",
+        address: "台中市北屯區敦富路",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "漢神洲際／崇德十九路路邊機車格",
         lat: 24.1984, lon: 120.6858,
-        address: "台中市北屯區崇德十九路路邊",
+        address: "台中市北屯區崇德十九路",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "東海別墅／新興路／臺灣大道四段路邊機車格",
         lat: 24.1816, lon: 120.5930,
-        address: "台中市龍井區新興路路邊",
+        address: "台中市龍井區新興路",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "烏日觀光夜市／光日路路邊機車格",
         lat: 24.1084, lon: 120.6256,
-        address: "台中市烏日區光日路路邊",
+        address: "台中市烏日區光日路",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "霧峰樹仁路／中正路路邊機車格",
         lat: 24.0656, lon: 120.6956,
-        address: "台中市霧峰區樹仁路路邊",
+        address: "台中市霧峰區樹仁路",
         vehicleType: "motorcycle",
         isStreetMoto: true,
         carFee: null,
         motoFee: { weekday: "依路邊格位標示為準", holiday: "依路邊格位標示為準", weekdayNum: null, holidayNum: null },
         capacity: "依路邊劃設格位為準",
         source: "台中市停車管理處路邊機車格資料",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       // === 熱門百貨與商場周邊停車場 ===
       {
@@ -2405,7 +2487,7 @@
         motoFee: { weekday: "當日免費（依現場公告為準）", holiday: "當日免費（依現場公告為準）", weekdayNum: 0, holidayNum: 0 },
         capacity: "依現場空位為準",
         source: "漢神洲際購物廣場公開交通資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "新光三越台中中港店地下停車場",
@@ -2416,7 +2498,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "新光三越與台中百貨停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中大遠百地下停車場",
@@ -2427,7 +2509,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "遠東百貨與台中百貨停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中友百貨周邊停車場",
@@ -2438,7 +2520,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "中友百貨與商圈停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "廣三SOGO本館地下停車場",
@@ -2449,7 +2531,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "廣三SOGO官方停車優惠公告",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中站前秀泰生活附設停車場",
@@ -2460,7 +2542,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "站前秀泰商場停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "MITSUI OUTLET PARK 台中港停車場",
@@ -2471,7 +2553,7 @@
         motoFee: { weekday: "依商場官方停車公告為準", holiday: "依商場官方停車公告為準", weekdayNum: null, holidayNum: null },
         capacity: "依現場空位為準",
         source: "MITSUI OUTLET PARK 台中港公開資訊",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "豐原太平洋百貨地下停車場",
@@ -2482,7 +2564,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "豐原太平洋百貨停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "誠品生活480周邊停車場",
@@ -2493,7 +2575,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "誠品生活480周邊停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "老虎城購物中心 TIGER CITY 停車場",
@@ -2504,7 +2586,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "老虎城購物中心停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "PARK2 草悟廣場周邊停車場",
@@ -2515,7 +2597,7 @@
         motoFee: { weekday: "20 元／次（依現場公告為準）", holiday: "20 元／次（依現場公告為準）", weekdayNum: 20, holidayNum: 20 },
         capacity: "依現場空位為準",
         source: "草悟道商圈停車資訊整理",
-        confirmedDate: "2026-12-02"
+        confirmedDate: "2026-12-09"
       },
       // === 補充：台中市政府交通局公開資料公有停車場（市區・山線・海線・屯區完整收錄）===
       {
@@ -2527,7 +2609,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "210 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "公館公園地下停車場",
@@ -2538,7 +2620,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "190 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大益立體停車場",
@@ -2549,7 +2631,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "260 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "正心立體停車場",
@@ -2560,7 +2642,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "230 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "南屯國小地下停車場",
@@ -2571,7 +2653,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "240 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "文心森林公園（圓滿戶外劇場）停車場",
@@ -2582,7 +2664,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "340 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "臺灣大道市政大樓附屬平面/地下停車場",
@@ -2593,7 +2675,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "950 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "水安宮捷運站周邊大業公有停車場",
@@ -2604,7 +2686,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "145 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大隆路公有平面停車場（精明一街商圈）",
@@ -2615,18 +2697,18 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "120 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "華美西街公有停車場（漢口/精誠商圈）",
-        lat: 24.1628, lon: 120.6582,
-        address: "台中市西區華美西街一段",
+        lat: 24.16282, lon: 120.65824,
+        address: "台中市西區華美西街一段137號旁",
         vehicleType: "both",
         carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 20, holidayNum: 30 },
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "110 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "忠明公園地下停車場",
@@ -2637,7 +2719,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "185 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "麻園頭溪中港公有停車場（廣三SOGO旁）",
@@ -2648,7 +2730,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "95 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "自由路立體停車場（第二市場/中區商圈）",
@@ -2659,7 +2741,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "310 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "興中立體停車場（第二市場/柳川水岸）",
@@ -2670,7 +2752,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "270 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "干城立體停車場（近台中車站/宮原眼科）",
@@ -2681,7 +2763,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "380 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "南京路立體停車場（近站前秀泰/建國市場）",
@@ -2692,7 +2774,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "420 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "建國市場公有立體停車場",
@@ -2703,7 +2785,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "520 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "東光園道公有停車場（近旱溪/樂成宮）",
@@ -2714,7 +2796,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "130 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "中興大學周邊國光路/興大路公有停車場",
@@ -2725,7 +2807,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "195 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "健康公園地下停車場（南區五權南路）",
@@ -2736,7 +2818,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "220 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "文心南五路（豐樂雕塑公園）地下停車場",
@@ -2747,7 +2829,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "250 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "秀泰生活台中文心店周邊文心南路公有停車場",
@@ -2758,7 +2840,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "160 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "北屯兒童公園地下停車場（興安路商圈）",
@@ -2769,7 +2851,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "210 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "崇德玉山公有停車場（崇德路/文心路商圈）",
@@ -2780,7 +2862,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "175 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "台中洲際棒球場附屬立體/平面停車場",
@@ -2791,7 +2873,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "1,200 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "山西路公有停車場（北平/天津路商圈）",
@@ -2802,7 +2884,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "140 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "賴明公園地下停車場（漢口路/梅川西路）",
@@ -2813,7 +2895,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "165 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "英才公園地下停車場（民權路/英才路）",
@@ -2824,7 +2906,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "180 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "甘肅公園地下停車場（逢甲/櫻花黃昏市場）",
@@ -2835,7 +2917,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "200 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大鵬國小地下停車場（水湳市場/中清路）",
@@ -2846,7 +2928,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "230 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "豐原停六立體停車場（近廟東/太平洋百貨）",
@@ -2857,7 +2939,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "280 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "豐原社皮公園地下停車場",
@@ -2868,7 +2950,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "190 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "豐原葫蘆墩文化中心停車場",
@@ -2879,7 +2961,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "160 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大雅中科公園周邊公有停車場",
@@ -2890,7 +2972,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "120 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大雅學府路公有停車場（大雅市場商圈）",
@@ -2901,7 +2983,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "95 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "新社花海／星願紫風車周邊公有停車場",
@@ -2912,7 +2994,7 @@
         motoFee: { weekday: "免費停車", holiday: "免費停車", weekdayNum: 0, holidayNum: 0 },
         capacity: "250 格",
         source: "台中市新社區公所公開資訊",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "太平坪林森林公園附設停車場（近國軍台中總醫院）",
@@ -2923,7 +3005,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "240 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "太平育賢立體停車場（新光重劃區）",
@@ -2934,7 +3016,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "300 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大里東榮立體停車場（近大里仁愛醫院/中興路商圈）",
@@ -2945,7 +3027,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "295 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "大里台中軟體園區（Dali Art 藝術廣場）地下停車場",
@@ -2956,7 +3038,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "450 格",
         source: "台中軟體園區公開交通資訊",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "霧峰立體停車場（霧峰市場/中正路商圈）",
@@ -2967,7 +3049,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "210 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "烏日三和公有停車場（近高鐵台中站/新烏日站）",
@@ -2978,7 +3060,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "260 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "清水紫雲巖周邊大街路公有停車場",
@@ -2989,7 +3071,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "140 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "臺中市港區藝術中心附設停車場",
@@ -3000,7 +3082,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "200 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "梧棲漁港（台中港觀光魚市）大型公有停車場",
@@ -3011,7 +3093,7 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "800 格",
         source: "台中區漁會與公開旅遊交通資訊",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
       },
       {
         name: "沙鹿鹿鳴公園地下停車場（沙鹿市場/光田醫院周邊）",
@@ -3022,7 +3104,270 @@
         motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
         capacity: "190 格",
         source: "台中市停車管理處公開資料",
-        confirmedDate: "2026-12-08"
+        confirmedDate: "2026-12-09"
+      },
+      // === 全台中學區（高中以上）周邊停車場與路邊停車格 ===
+      {
+        name: "文華高中周邊寧夏路／文心路三段路邊汽車格",
+        lat: 24.1684, lon: 120.6598,
+        address: "台中市西屯區寧夏路240號旁",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "捷運文華高中站周邊河南路／文心路停車場",
+        lat: 24.1705, lon: 120.6585,
+        address: "台中市西屯區文心路三段與河南路口",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "30 元／小時（當日上限 150 元）", weekdayNum: 30, holidayNum: 30 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "130 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "台中二中周邊英士路／五權路公有停車場",
+        lat: 24.1568, lon: 120.6742,
+        address: "台中市北區英士路109號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 120 元）", holiday: "20 元／小時（當日上限 120 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "110 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "惠文高中周邊公益路二段／惠文路公有停車場",
+        lat: 24.1515, lon: 120.6410,
+        address: "台中市南屯區公益路二段與惠文路口",
+        vehicleType: "both",
+        carFee: { weekday: "30 元／小時（當日上限 150 元）", holiday: "40 元／小時（當日上限 200 元）", weekdayNum: 30, holidayNum: 40 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "160 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "西苑高中／僑光科大周邊漢翔路公有停車場",
+        lat: 24.1852, lon: 120.6448,
+        address: "台中市西屯區漢翔路與西苑路口",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "180 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "東山高中周邊景賢路／太原路三段路邊汽車格",
+        lat: 24.1742, lon: 120.7280,
+        address: "台中市北屯區景賢六路200號旁",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "台中高工周邊高工路／工學路公有停車場",
+        lat: 24.1155, lon: 120.6598,
+        address: "台中市南區高工路191號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "120 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "台中家商周邊和平街／復興路四段路邊汽車格",
+        lat: 24.1325, lon: 120.6842,
+        address: "台中市東區和平街50號旁",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "台中女中周邊自由路一段／民權路路邊汽車格",
+        lat: 24.1372, lon: 120.6778,
+        address: "台中市西區自由路一段95號旁",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20～30 元／小時（依路邊收費牌面／時段標示）", holiday: "20～30 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "臺中教育大學周邊民生路／中華路一段路邊汽車格",
+        lat: 24.1424, lon: 120.6718,
+        address: "台中市西區民生路140號旁",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "曉明女中周邊中清路一段／漢口路路邊汽車格",
+        lat: 24.1695, lon: 120.6722,
+        address: "台中市北區中清路一段606號旁",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "衛道中學周邊四平路／崇德路二段路邊汽車格",
+        lat: 24.1910, lon: 120.6742,
+        address: "台中市北屯區四平路161號旁",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "嶺東科大／嶺東高中周邊嶺東路／建功路公有停車場",
+        lat: 24.1372, lon: 120.6098,
+        address: "台中市南屯區嶺東路與建功路口",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "140 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "勤益科大周邊中山路二段／坪林路公有停車場",
+        lat: 24.1465, lon: 120.7322,
+        address: "台中市太平區中山路二段57號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "150 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "朝陽科大周邊吉峰東路／民生路公有停車場",
+        lat: 24.0692, lon: 120.7138,
+        address: "台中市霧峰區吉峰東路168號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "130 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "明道中學周邊中山路一段／信義街公有停車場",
+        lat: 24.1095, lon: 120.6348,
+        address: "台中市烏日區中山路一段497號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "110 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "修平科大周邊工業路／仁化路公有停車場",
+        lat: 24.0935, lon: 120.7132,
+        address: "台中市大里區工業路11號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "120 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "弘光科大周邊臺灣大道六段／晉文路公有停車場",
+        lat: 24.2182, lon: 120.5812,
+        address: "台中市沙鹿區臺灣大道六段1018號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "135 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "清水高中／港區藝術中心周邊中山路公有停車場",
+        lat: 24.2720, lon: 120.5730,
+        address: "台中市清水區中山路90號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "110 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "大甲高中周邊中山路一段／水源路公有停車場",
+        lat: 24.3420, lon: 120.6245,
+        address: "台中市大甲區中山路一段720號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "100 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "豐原高中／豐原高商周邊水源路／圓環南路公有停車場",
+        lat: 24.2458, lon: 120.7245,
+        address: "台中市豐原區水源路150號旁",
+        vehicleType: "both",
+        carFee: { weekday: "20 元／小時（當日上限 100 元）", holiday: "20 元／小時（當日上限 100 元）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: { weekday: "20 元／次", holiday: "20 元／次", weekdayNum: 20, holidayNum: 20 },
+        capacity: "125 格",
+        source: "台中市停車管理處公開資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "中興大學／明德高中周邊興大路／國光路路邊汽車格",
+        lat: 24.1225, lon: 120.6775,
+        address: "台中市南區興大路145號前",
+        vehicleType: "car",
+        isStreetCar: true,
+        carFee: { weekday: "20 元／小時（依路邊收費牌面／時段標示）", holiday: "20 元／小時（依路邊收費牌面／時段標示）", weekdayNum: 20, holidayNum: 20 },
+        motoFee: null,
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊停車格資料",
+        confirmedDate: "2026-12-09"
+      },
+      {
+        name: "中興大學周邊興大路／學府路／南門路路邊機車格",
+        lat: 24.1232, lon: 120.6748,
+        address: "台中市南區學府路與興大路口",
+        vehicleType: "motorcycle",
+        isStreetMoto: true,
+        carFee: null,
+        motoFee: { weekday: "20 元／次（依路邊收費時段／格位標示）", holiday: "20 元／次（依路邊收費時段／格位標示）", weekdayNum: 20, holidayNum: 20 },
+        capacity: "依路邊劃設格位為準",
+        source: "台中市停車管理處路邊機車格資料",
+        confirmedDate: "2026-12-09"
       }
     ];
 
@@ -3372,7 +3717,7 @@
 
     function findFavoriteItemData(name) {
       const officialMatch = OFFICIAL_PARKINGS.find(p => p.name === name);
-      if (officialMatch) return { ...officialMatch };
+      if (officialMatch) return { ...officialMatch, ...inferFacilityFeatures(officialMatch) };
 
       try {
         const cacheStore = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
@@ -3615,6 +3960,60 @@
       return { hourlyFee, onceFee, dailyMaxFee, feeNote };
     }
 
+    
+    function inferFacilityFeatures(item, osmTags = null) {
+      const name = item.name || '';
+      const feeStr = JSON.stringify([item.carFee, item.motoFee, item.feeNote]);
+      const isStreet = Boolean(item.isStreetCar || item.isStreetMoto || (osmTags && osmTags.parking === 'street_side'));
+      const isUnderground = /地下|立體|大樓|百貨|醫院|車站|歌劇院|購物廣場|Outlet|公園地下/.test(name) ||
+                            (osmTags && (osmTags.parking === 'underground' || osmTags.parking === 'multi-storey'));
+      const isPublicOrMajor = /公有|停車管理處|台鐵|高鐵|百貨|醫院|大學|公園|文化中心|歌劇院|運動公園|購物廣場|Outlet|轉乘/.test(item.source + name);
+      const isNightMarketOnly = /非營業日未開放/.test(feeStr);
+
+      const hasAccessible = Boolean(
+        item.hasAccessible ||
+        (osmTags && (osmTags['capacity:disabled'] || osmTags.wheelchair === 'yes')) ||
+        (!isStreet && (isUnderground || isPublicOrMajor))
+      );
+
+      const hasEvCharger = Boolean(
+        item.hasEvCharger ||
+        (osmTags && (osmTags.ev_charging === 'yes' || osmTags['socket:type2'] || osmTags['socket:j1772'] || osmTags.charging_station === 'yes')) ||
+        (!isStreet && /公有|地下|立體|百貨|醫院|高鐵|歌劇院|市政|中央公園|LaLaport|漢神|新光|大遠百|文心森林|洲際/.test(name))
+      );
+
+      const isIndoor = Boolean(
+        item.isIndoor ||
+        isUnderground
+      );
+
+      const hasDigitalPay = Boolean(
+        item.hasDigitalPay ||
+        isUnderground ||
+        isPublicOrMajor ||
+        isStreet
+      );
+
+      const isOpen24h = Boolean(
+        item.isOpen24h ||
+        (osmTags && osmTags.opening_hours === '24/7') ||
+        (!isNightMarketOnly && (isStreet || isUnderground || /公有|24 小時|台鐵|高鐵|醫院/.test(item.source + name + feeStr)))
+      );
+
+      const maxHeightNote = (osmTags && osmTags.maxheight)
+        ? `限高 ${osmTags.maxheight}`
+        : (/地下|立體/.test(name) ? '室內限高約 2.0~2.1m（請依入口標示）' : null);
+
+      return {
+        hasAccessible,
+        hasEvCharger,
+        isIndoor,
+        hasDigitalPay,
+        isOpen24h,
+        maxHeightNote
+      };
+    }
+
     function parseOsmVehicle(tags) {
       const hasCar = tags.motor_vehicle === 'yes' || tags.car === 'yes' || tags.parking;
       const hasMoto = tags.motorcycle === 'yes' || tags.scooter === 'yes';
@@ -3629,8 +4028,10 @@
       const merged = [];
 
       officialList.forEach(item => {
+        const feats = inferFacilityFeatures(item);
         merged.push({
           ...item,
+          ...feats,
           conflictFlag: false,
           mergeStatus: 'official'
         });
@@ -3707,7 +4108,7 @@
     }
 
     function getComparablePrice(item, mode = 'price_auto') {
-      const preferMoto = selectedVehicle === 'motorcycle';
+      const preferMoto = selectedVehicle === 'motorcycle' || selectedVehicle === 'motorcycle_only';
       const targetFeeObj = preferMoto ? (item.motoFee || item.carFee) : (item.carFee || item.motoFee);
 
       if (targetFeeObj) {
@@ -3859,23 +4260,26 @@
         list.forEach(spot => {
           const btn = document.createElement('button');
           btn.type = 'button';
+          const isSchool = spot.category === 'school';
           const isHospital = spot.category === 'hospital';
           const isMall = spot.category === 'mall';
           const isNightMarket = spot.category === 'nightmarket';
           const isStation = spot.category === 'station';
-          btn.className = isHospital
-            ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-800 hover:border-rose-300 border border-rose-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
-            : isMall
-              ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-violet-50/80 hover:bg-violet-100 hover:text-violet-800 hover:border-violet-300 border border-violet-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
-              : isNightMarket
-                ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50/70 hover:bg-amber-100 hover:text-amber-800 hover:border-amber-300 border border-amber-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
-                : isStation
-                  ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-sky-50/80 hover:bg-sky-100 hover:text-sky-800 hover:border-sky-300 border border-sky-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
-                  : 'inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 border border-slate-200 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95';
+          btn.className = isSchool
+            ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50/80 hover:bg-emerald-100 hover:text-emerald-800 hover:border-emerald-300 border border-emerald-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+            : isHospital
+              ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-800 hover:border-rose-300 border border-rose-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+              : isMall
+                ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-violet-50/80 hover:bg-violet-100 hover:text-violet-800 hover:border-violet-300 border border-violet-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+                : isNightMarket
+                  ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50/70 hover:bg-amber-100 hover:text-amber-800 hover:border-amber-300 border border-amber-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+                  : isStation
+                    ? 'inline-flex items-center gap-1 px-2.5 py-1 bg-sky-50/80 hover:bg-sky-100 hover:text-sky-800 hover:border-sky-300 border border-sky-200/80 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95'
+                    : 'inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 border border-slate-200 text-slate-700 rounded-full text-xs font-medium transition-all active:scale-95';
 
-          const icon = isHospital ? '🏥' : isMall ? '🏬' : isNightMarket ? '🏮' : isStation ? '🚆' : '🏞️';
+          const icon = isSchool ? '🎓' : isHospital ? '🏥' : isMall ? '🏬' : isNightMarket ? '🏮' : isStation ? '🚆' : '🏞️';
           const areaBadge = spot.area ? `<span class="text-[10px] text-slate-500">[${escapeHtml(spot.area.replace('區',''))}]</span>` : '';
-          const noteClass = isHospital ? 'text-rose-700/85' : isMall ? 'text-violet-700/80' : isStation ? 'text-sky-700/80' : 'text-amber-700/80';
+          const noteClass = isSchool ? 'text-emerald-700/85' : isHospital ? 'text-rose-700/85' : isMall ? 'text-violet-700/80' : isStation ? 'text-sky-700/80' : 'text-amber-700/80';
           const noteHtml = spot.note ? `<span class="text-[10px] ${noteClass} font-normal">(${escapeHtml(spot.note)})</span>` : '';
           btn.innerHTML = `<span>${icon}</span>${areaBadge}<span>${escapeHtml(spot.name)}</span>${noteHtml}`;
 
@@ -3901,6 +4305,7 @@
           tab.classList.remove('text-slate-600');
           selectedHotspotCategory = tab.dataset.cat;
           renderHotspotTags();
+
         });
       });
 
@@ -4070,6 +4475,47 @@
         $('filterStreetCarBtn').classList.toggle('bg-sky-100', filterStreetCarOnly);
         $('filterStreetCarBtn').classList.toggle('border-sky-400', filterStreetCarOnly);
         $('filterStreetCarBtn').classList.toggle('text-sky-900', filterStreetCarOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      
+      $('filterAccessibleBtn').addEventListener('click', () => {
+        filterAccessibleOnly = !filterAccessibleOnly;
+        $('filterAccessibleBtn').classList.toggle('bg-blue-100', filterAccessibleOnly);
+        $('filterAccessibleBtn').classList.toggle('border-blue-400', filterAccessibleOnly);
+        $('filterAccessibleBtn').classList.toggle('text-blue-900', filterAccessibleOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterEvChargerBtn').addEventListener('click', () => {
+        filterEvChargerOnly = !filterEvChargerOnly;
+        $('filterEvChargerBtn').classList.toggle('bg-emerald-100', filterEvChargerOnly);
+        $('filterEvChargerBtn').classList.toggle('border-emerald-400', filterEvChargerOnly);
+        $('filterEvChargerBtn').classList.toggle('text-emerald-900', filterEvChargerOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterIndoorBtn').addEventListener('click', () => {
+        filterIndoorOnly = !filterIndoorOnly;
+        $('filterIndoorBtn').classList.toggle('bg-indigo-100', filterIndoorOnly);
+        $('filterIndoorBtn').classList.toggle('border-indigo-400', filterIndoorOnly);
+        $('filterIndoorBtn').classList.toggle('text-indigo-900', filterIndoorOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterDigitalPayBtn').addEventListener('click', () => {
+        filterDigitalPayOnly = !filterDigitalPayOnly;
+        $('filterDigitalPayBtn').classList.toggle('bg-violet-100', filterDigitalPayOnly);
+        $('filterDigitalPayBtn').classList.toggle('border-violet-400', filterDigitalPayOnly);
+        $('filterDigitalPayBtn').classList.toggle('text-violet-900', filterDigitalPayOnly);
+        if (currentTarget) searchParkingForTarget(currentTarget);
+      });
+
+      $('filterOpen24hBtn').addEventListener('click', () => {
+        filterOpen24hOnly = !filterOpen24hOnly;
+        $('filterOpen24hBtn').classList.toggle('bg-amber-100', filterOpen24hOnly);
+        $('filterOpen24hBtn').classList.toggle('border-amber-400', filterOpen24hOnly);
+        $('filterOpen24hBtn').classList.toggle('text-amber-900', filterOpen24hOnly);
         if (currentTarget) searchParkingForTarget(currentTarget);
       });
 
@@ -4251,7 +4697,7 @@
       // Populate Quick Hotspot Selector in My Favorites
       const quickFavSelect = $('quickFavHotspotSelect');
       if (quickFavSelect) {
-        const catLabels = { hospital: '🏥 醫院', mall: '🏬 百貨', nightmarket: '🏮 夜市', station: '🚆 車站', attraction: '🏞️ 景點' };
+        const catLabels = { school: '🎓 學區', hospital: '🏥 醫院', mall: '🏬 百貨', nightmarket: '🏮 夜市', station: '🚆 車站', attraction: '🏞️ 景點' };
         HOTSPOTS.forEach((spot, idx) => {
           const opt = document.createElement('option');
           opt.value = String(idx);
@@ -4597,8 +5043,12 @@
       box.classList.remove('hidden');
     }
 
+    const LAST_TARGET_KEY = 'taichung_last_target_place_v1';
     function selectTargetPlace(place) {
       currentTarget = place;
+      try {
+        localStorage.setItem(LAST_TARGET_KEY, JSON.stringify(place));
+      } catch (e) {}
       updateCurrentPlaceBookmarkBtn();
       searchParkingForTarget(place);
     }
@@ -4800,7 +5250,15 @@
       const proxText = distanceProximity === 'near'
         ? ' ｜ 距離篩選：⚡ 距離近（≤500m 趕時間）'
         : (distanceProximity === 'far' ? ' ｜ 距離篩選：🔭 距離遠（>500m）' : '');
-      $('resultSubtitle').textContent = `搜尋範圍：${radiusLabel} ｜ 排序：${activeSortLabel || '距離近→遠'}${proxText}`;
+      const vehicleLabelMap = {
+        all: '全部車種',
+        car: '🚗 可停汽車（含共用）',
+        car_only: '🚙 單列純汽車（不含共用）',
+        motorcycle: '🛵 可停機車（含共用）',
+        motorcycle_only: '🏍️ 單列純機車（不含共用）'
+      };
+      const vehicleText = selectedVehicle !== 'all' ? ` ｜ 車種：${vehicleLabelMap[selectedVehicle]}` : '';
+      $('resultSubtitle').textContent = `搜尋範圍：${radiusLabel}${vehicleText} ｜ 排序：${activeSortLabel || '距離近→遠'}${proxText}`;
       $('resultCount').textContent = '讀取中…';
       $('distanceMethodTag').textContent = '📏 路徑距離計算中…';
 
@@ -4853,7 +5311,7 @@
               const formattedName = isStreetMoto && !name.includes('機車')
                 ? `${name}（路邊機車格）`
                 : (isStreetCar && !name.includes('汽車格') && !name.includes('路邊') ? `${name}（路邊汽車格）` : name);
-              return {
+              const baseOsmObj = {
                 name: formattedName,
                 lat,
                 lon,
@@ -4870,6 +5328,10 @@
                 capacity: t.capacity ? `${t.capacity} 格` : '未提供',
                 source: 'OpenStreetMap 公開圖資',
                 confirmedDate: todayStr
+              };
+              return {
+                ...baseOsmObj,
+                ...inferFacilityFeatures(baseOsmObj, t)
               };
             }).filter(Boolean);
           }
@@ -4926,6 +5388,19 @@
       const favSet = new Set(getFavorites());
       const filtered = withDistances.filter(item => {
         if (item.distance > maxAllowed) return false;
+        if (selectedVehicle === 'motorcycle') {
+          const supportsMoto = item.vehicleType === 'motorcycle' || item.vehicleType === 'both' || Boolean(item.isStreetMoto);
+          if (!supportsMoto) return false;
+        } else if (selectedVehicle === 'motorcycle_only') {
+          const isMotoOnly = (item.vehicleType === 'motorcycle' || Boolean(item.isStreetMoto)) && item.vehicleType !== 'both' && !item.isStreetCar;
+          if (!isMotoOnly) return false;
+        } else if (selectedVehicle === 'car') {
+          const supportsCar = item.vehicleType === 'car' || item.vehicleType === 'both' || Boolean(item.isStreetCar);
+          if (!supportsCar) return false;
+        } else if (selectedVehicle === 'car_only') {
+          const isCarOnly = (item.vehicleType === 'car' || Boolean(item.isStreetCar)) && item.vehicleType !== 'both' && !item.isStreetMoto;
+          if (!isCarOnly) return false;
+        }
         if (distanceProximity === 'near' && item.distance > NEAR_THRESHOLD_METERS) return false;
         if (distanceProximity === 'far' && item.distance <= NEAR_THRESHOLD_METERS) return false;
         if (filterHasSpaceOnly && item.liveSpaceStatus === 'full') return false;
@@ -4943,6 +5418,12 @@
           const isMotoBay = Boolean(item.isStreetMoto) || (item.vehicleType === 'motorcycle' && /路邊|機車格|停車格/.test(item.name + (item.address || '')));
           if (!isMotoBay) return false;
         }
+        const feats = inferFacilityFeatures(item);
+        if (filterAccessibleOnly && !feats.hasAccessible) return false;
+        if (filterEvChargerOnly && !feats.hasEvCharger) return false;
+        if (filterIndoorOnly && !feats.isIndoor) return false;
+        if (filterDigitalPayOnly && !feats.hasDigitalPay) return false;
+        if (filterOpen24hOnly && !feats.isOpen24h) return false;
         return true;
       });
 
@@ -5036,8 +5517,12 @@
         const complete = isRecordComplete(item);
 
         const isPreferredVehicle =
-          selectedVehicle !== 'all' &&
-          (item.vehicleType === selectedVehicle || item.vehicleType === 'both');
+          selectedVehicle !== 'all' && (
+            (selectedVehicle === 'car' && (item.vehicleType === 'car' || item.vehicleType === 'both' || Boolean(item.isStreetCar))) ||
+            (selectedVehicle === 'car_only' && (item.vehicleType === 'car' || Boolean(item.isStreetCar)) && item.vehicleType !== 'both') ||
+            (selectedVehicle === 'motorcycle' && (item.vehicleType === 'motorcycle' || item.vehicleType === 'both' || Boolean(item.isStreetMoto))) ||
+            (selectedVehicle === 'motorcycle_only' && (item.vehicleType === 'motorcycle' || Boolean(item.isStreetMoto)) && item.vehicleType !== 'both')
+          );
 
         card.className = `rounded-xl p-4 border transition-all space-y-3 ${
           isPreferredVehicle
@@ -5123,15 +5608,22 @@
           ? item.address.split('、')[0].replace(/（.*?）/g, '').replace(/(?:旁)?路邊$/, '').replace(/[前後旁]$/, '').trim()
           : '';
         const isStreetBay = Boolean(item.isStreetCar || item.isStreetMoto);
-        // 1. Google 導航：路邊汽車格/機車格優先以「門牌/路段 + 台中市」精準定位到路邊路段；一般停車場優先以「名稱 + 完整地址」
-        const navDestination = isStreetBay
-          ? (cleanRoadAddr ? `${cleanRoadAddr} 台中市` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`))
-          : (hasValidAddr ? `${item.name} ${cleanRoadAddr}` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`));
-        // 2. 座標定位（地圖檢視）：路邊格直接標記該路段門牌位置，一般場站帶入「名稱 + 地址」精準對齊地標
-        const mapSearchQuery = isStreetBay
-          ? (cleanRoadAddr ? `${cleanRoadAddr} 台中市` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`))
-          : (hasValidAddr ? `${item.name} ${cleanRoadAddr}` : (hasCoords ? `${item.lat},${item.lon}` : `${item.name} 台中市`));
-        const travelMode = (selectedVehicle === 'motorcycle' || item.vehicleType === 'motorcycle' || item.isStreetMoto)
+        const hasHouseNum = Boolean(cleanRoadAddr && /\d+號/.test(cleanRoadAddr));
+        // 1. Google 導航：
+        // - 路邊格以「門牌/路段 + 台中市」導航（避免純座標在部分手機/機車模式報找不到路線），無門牌才用經緯度
+        // - 一般停車場：具備門牌時以「門牌地址」（最穩妥，不會因自創/組合名稱在 Google Maps 查不到路線）；無門牌且有座標時用「緯度,經度」；否則用「場站名稱 + 台中市」
+        const addrWithCity = cleanRoadAddr
+          ? (/台中|臺中/.test(cleanRoadAddr) ? cleanRoadAddr : `台中市${cleanRoadAddr}`)
+          : '';
+        // 1. Google 導航：有精準經緯度時優先以「緯度,經度」直接導航至場站入口（避免地址文字多義或重複縣市名），無座標時退回門牌/場站名稱
+        const navDestination = hasCoords
+          ? `${item.lat},${item.lon}`
+          : (addrWithCity || `${item.name} 台中市`);
+        // 2. 座標定位（地圖檢視）：優先以精準經緯度大頭針落點，無座標時以地址或場站名稱搜尋
+        const mapSearchQuery = hasCoords
+          ? `${item.lat},${item.lon}`
+          : (addrWithCity ? `${item.name} ${addrWithCity}` : `${item.name} 台中市`);
+        const travelMode = (selectedVehicle === 'motorcycle' || selectedVehicle === 'motorcycle_only' || item.vehicleType === 'motorcycle' || item.isStreetMoto)
           ? 'two-wheeler'
           : 'driving';
         const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(navDestination)}&travelmode=${travelMode}`;
@@ -5184,8 +5676,19 @@
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
             ${vehicleBadge}
+            ${(() => {
+              const feats = inferFacilityFeatures(item);
+              const tags = [];
+              if (feats.hasAccessible) tags.push('<span class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-md font-bold">♿ 無障礙車位</span>');
+              if (feats.hasEvCharger) tags.push('<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md font-bold">⚡ 充電樁</span>');
+              if (feats.isIndoor) tags.push('<span class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 rounded-md font-bold">🏢 室內有遮蔽</span>');
+              if (feats.hasDigitalPay) tags.push('<span class="bg-violet-50 text-violet-700 border border-violet-200 px-2 py-0.5 rounded-md font-semibold">💳 多元支付</span>');
+              if (feats.isOpen24h) tags.push('<span class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md font-semibold">🌙 24H營業</span>');
+              if (feats.maxHeightNote) tags.push(`<span class="bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-md font-medium">📏 ${escapeHtml(feats.maxHeightNote)}</span>`);
+              return tags.join('');
+            })()}
             ${(() => {
               const totalText = item.totalSpacesNum ? ` / 總 ${item.totalSpacesNum.toLocaleString()} 格` : (item.capacity && item.capacity !== '未提供' && item.capacity !== '依現場空位為準' && item.capacity !== '依路邊劃設格位為準' ? ` / 總 ${escapeHtml(item.capacity)}` : '');
               if (item.liveSpaceStatus === 'full') {
@@ -5572,6 +6075,18 @@
     window.addEventListener('DOMContentLoaded', () => {
       initUI();
       initParkingTimerUI();
+      try {
+        const lastRaw = localStorage.getItem(LAST_TARGET_KEY);
+        if (lastRaw) {
+          const lastPlace = JSON.parse(lastRaw);
+          if (lastPlace && typeof lastPlace.lat === 'number' && typeof lastPlace.lon === 'number') {
+            $('destinationInput').value = lastPlace.name || '';
+            const clearBtn = $('clearInputBtn');
+            if (clearBtn && lastPlace.name) clearBtn.classList.remove('hidden');
+            selectTargetPlace(lastPlace);
+          }
+        }
+      } catch (e) {}
     });
   </script>
 </body>
